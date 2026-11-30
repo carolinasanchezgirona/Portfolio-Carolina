@@ -133,7 +133,7 @@
  function init(){
   const d=$("#clinic-patient-dialog");if(!d)return;
   const tryAttach=()=>{
-   const slot=$("#clinic-panel-evaluacion"); if(!slot||$("#adhd-assessment-module"))return;
+   const slot=$("#clinic-specialized-evaluations") || $("#clinic-panel-evaluacion"); if(!slot||$("#adhd-assessment-module"))return;
    region=h("section",undefined,"adhd-module");region.id="adhd-assessment-module";
    const head=h("div",undefined,"adhd-head");head.append(h("div","EVALUACIONES · TDAH ADULTO","adhd-eyebrow"),h("h3","Proceso de evaluación"));
    head.append(h("p","Anamnesis, entrevistas y pruebas en consulta. Abre el PDF original y guarda aquí el registro profesional de resultados."));
