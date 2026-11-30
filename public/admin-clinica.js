@@ -1582,6 +1582,7 @@
       ...(anamnesisFreeField ? {anamnesis_free_text: anamnesisFreeField.value} : {}),
       ...(treatmentFreeField ? {treatment_free_text: treatmentFreeField.value} : {}),
       ...Object.fromEntries(assessmentNarratives.filter(item => item.field).map(item => [item.key,item.field.value])),
+      ...($("#clinic-personal-payment-methods") ? {administrative_payment_methods: $("#clinic-personal-payment-methods").value.trim()} : {}),
       ...(pendingFollowup ? {followup_entries: [...followupEntries(currentPatient), pendingFollowup]} : {}),
     };
   }
@@ -2701,6 +2702,8 @@
 
   function fillPatientPersonalData(patient) {
     els.personalFullName.value = patient.full_name || "";
+    const paymentField = $("#clinic-personal-payment-methods");
+    if (paymentField) paymentField.value = clinicalProfile(patient).administrative_payment_methods || "";
     els.personalBirthDate.value = patient.birth_date || "";
     els.personalAge.value = patientAge(patient.birth_date);
     els.personalNationalId.value = patient.national_id || "";
@@ -2800,14 +2803,18 @@
     // Privacy by default: never expose the full patient directory on entry.
     // Require a meaningful search before revealing any patient record.
     els.patientList.replaceChildren();
+    const showDirectory = Boolean($("#clinic-show-directory")?.checked);
     if (term.length < 2) {
+      if (!showDirectory) {
       els.patientList.append(create("div", "clinic-empty clinic-private-search-empty",
         "Escribe al menos 2 caracteres del nombre, código de ficha, teléfono o correo para buscar un paciente. El listado permanece oculto por privacidad."));
       return;
+      }
     }
     const includeArchived = Boolean(els.showArchived?.checked);
     const filtered = patients.filter((patient) => {
       if (patient.status === "archived" && !includeArchived) return false;
+      if (showDirectory && term.length < 2) return true;
       const externalText = patientExternalVisits(patient.id)
         .map((item) => `${item.insurance_provider} ${item.external_provider} ${externalCenterLabel(item.center)} ${item.visit_date || ""} ${item.visit_time || ""}`)
         .join(" ");
@@ -2824,7 +2831,22 @@
       const visits = patientExternalVisits(patient.id);
       const card = create("article", "clinic-patient-card" + (patient.status === "archived" ? " is-archived" : ""));
       const body = create("div");
-      body.append(create("h3", "", patient.public_code), create("p", "", "Identidad oculta en el listado general"));
+      body.append(create("h3", "", patient.full_name || patient.public_code), create("p", "", patient.public_code));
+      const data = create("div", "clinic-directory-data");
+      const birth = patient.birth_date && Number.isFinite(Date.parse(patient.birth_date)) ? dateShort.format(new Date(patient.birth_date+"T00:00:00")) : "No consta";
+      const next = bookings.filter(b => ["confirmed","pending"].includes(b.status) && Date.parse(b.starts_at) > Date.now()).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at))[0];
+      const values = [
+        ["Nacimiento", birth + (patientAge(patient.birth_date) ? " · "+patientAge(patient.birth_date)+" años" : "")],
+        ["Correo", patient.email || "No consta"],
+        ["Móvil", patient.phone || "No consta"],
+        ["Forma de pago habitual", clinicalProfile(patient).administrative_payment_methods || "No registrada"],
+        ["Próxima cita propia", next ? dateShort.format(new Date(next.starts_at))+" · "+timeFormat.format(new Date(next.starts_at))+" · "+statusLabel(next.status) : "Sin próxima cita"]
+      ];
+      for (const [label,value] of values) {
+        const cell = create("div");
+        cell.append(create("span","clinic-directory-label",label),create("span","clinic-directory-value",value));
+        data.append(cell);
+      }
       if (patient.status === "archived") body.append(create("span", "clinic-archived-badge", "Archivado"));
       if (visits[0]) {
         body.append(create("p", "", `${visits[0].external_provider} · ${externalCenterLabel(visits[0].center)} · ${visits[0].insurance_provider} · ${externalVisitWhen(visits[0])}`));
@@ -2833,7 +2855,8 @@
       const button = create("button", "clinic-secondary", "Abrir ficha");
       button.type = "button";
       button.addEventListener("click", () => openPatient(patient));
-      card.append(body, summary, button);
+      card.classList.add("clinic-directory-card");
+      card.append(body, data, button);
       els.patientList.append(card);
     });
   }
@@ -3246,6 +3269,7 @@
   els.viewToday.addEventListener("click", () => setView("today"));
   els.viewPatients.addEventListener("click", () => setView("patients"));
   els.patientSearch.addEventListener("input", () => renderPatients(els.patientSearch.value));
+  $("#clinic-show-directory")?.addEventListener("change", () => renderPatients(els.patientSearch.value));
   els.newPatient?.addEventListener("click", () => {
     els.newPatientForm.reset();
     els.newPatientMessage.textContent = "";
