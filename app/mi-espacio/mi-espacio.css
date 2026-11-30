@@ -356,7 +356,7 @@
 .space-patient-material summary{padding:15px}
 .space-patient-material-body{padding:0 15px 15px}
 }
-.space-access-form[hidden],.space-primary[hidden],.space-access[hidden],.space-shell[hidden]{ display:none !important; }
+.space-access-form[hidden],.space-primary[hidden],.space-access[hidden],.space-shell[hidden],.space-patient-materials[hidden]{ display:none !important; }
 .space-access-form h2{ margin:0 0 4px; color:var(--space-ink); font-size:1.3rem; }
 .space-access-form input{ width:100%; }
 .space-access-form input[type="password"]{ letter-spacing:.05em; }
@@ -657,7 +657,8 @@ body.space-print-patient-material :is(
     .space-safety,.space-info-note,.space-view[data-space-panel="therapy"]>.space-grid,
     .space-view[data-space-panel="therapy"]>.space-card,
     .space-view[data-space-panel="therapy"]>aside,
-    .space-view[data-space-panel="therapy"]>.space-section[aria-labelledby="space-shared-files-title"]
+    .space-therapy-index,.space-goals-section,#space-shared-files,
+    .space-materials-section>p
   ){ display:none!important; }
 body.space-print-patient-material .space-shell,body.space-print-patient-material .space-content,body.space-print-patient-material .space-view[data-space-panel="therapy"],body.space-print-patient-material #space-patient-materials{
     display:block!important;max-width:none!important;min-height:0!important;

@@ -291,13 +291,19 @@ async function sendPasswordLink(email: string, purpose: string) {
   const internalEmail = patientAuthEmail(patient.id);
   let type: "invite" | "recovery" = purpose === "reset" ? "recovery" : "invite";
   let generated = await makeAuthRequest("/admin/generate_link", { type, email: internalEmail }, SERVICE_ROLE_KEY);
+  // An eligible patient may request recovery before completing their first
+  // access. Provision an invitation instead of silently reporting a sent email.
+  if (!generated.ok && type === "recovery" && generated.status === 404) {
+    type = "invite";
+    generated = await makeAuthRequest("/admin/generate_link", { type, email: internalEmail }, SERVICE_ROLE_KEY);
+  }
   if (!generated.ok && type === "invite" && generated.status === 422) {
     type = "recovery";
     generated = await makeAuthRequest("/admin/generate_link", { type, email: internalEmail }, SERVICE_ROLE_KEY);
   }
   if (!generated.ok) {
     console.error("[portal-password] Link generation failed", generated.status);
-    return json(generic);
+    return json({ error: "Servicio temporalmente no disponible. Vuelve a solicitar el enlace en unos minutos." }, 503);
   }
   const info = await generated.json().catch(() => ({})) as Record<string, unknown>;
   const properties = (info.properties && typeof info.properties === "object")

@@ -20,7 +20,7 @@ test("Patient opens an entire private PDF alongside its editable fields", () => 
   assert.match(portal, /textContent = "Abrir y responder"/);
   assert.match(portal, /navigateToView\("therapy"\)/);
   assert.doesNotMatch(portal, /import\("\/vendor\/pdfjs\/pdf\.mjs"\)/);
-  assert.match(patientPage, /mi-espacio\.js\?v=20261111-cuadernos-secciones-1/);
+  assert.match(patientPage, /mi-espacio\.js\?v=20261130-material-access-1/);
 });
 
 test("Original file stays private and PDF embedding is restricted to same origin", () => {

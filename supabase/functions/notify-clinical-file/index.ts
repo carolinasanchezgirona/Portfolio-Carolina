@@ -6,7 +6,7 @@ const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const BREVO_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
 const OWNER_ID = "9d2cfdb1-fed6-4f76-b47a-d58507eb14f2";
 const APP_ORIGIN = "https://carolinasanchezgirona.com";
-const PORTAL_URL = APP_ORIGIN + "/mi-espacio/";
+const PORTAL_URL = APP_ORIGIN + "/mi-espacio/?vista=terapia";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CORS = {
   "Access-Control-Allow-Origin": APP_ORIGIN,
@@ -45,7 +45,7 @@ async function updateNotice(documentId: string, sharedAt: string, data: Record<s
 }
 
 function emailMessage() {
-  const message = "Tienes una nueva comunicación disponible en tu espacio privado. Para consultarla, entra con tus credenciales habituales.";
+  const message = "Tienes nuevo material disponible en Mi terapia, dentro de Mis documentos. Entra con tu correo y contraseña. Si es tu primer acceso, pulsa «Tu primer acceso» para configurar la contraseña.";
   const html = '<!doctype html><html lang="es"><body style="margin:0;background:#f5f8fb;font-family:Arial,sans-serif;color:#173A5E">' +
     '<div style="max-width:600px;margin:0 auto;padding:26px 16px"><div style="background:#fff;border:1px solid #dce7ef;border-radius:16px;padding:28px">' +
     '<h1 style="font-size:22px">Tienes una novedad en Mi espacio</h1>' +

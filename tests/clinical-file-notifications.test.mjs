@@ -21,7 +21,7 @@ test("notification content never leaks a file name, document title or clinical n
   const body = mailer.split("function emailMessage() {")[1]?.split("Deno.serve(")[0];
   assert.ok(body);
   assert.match(body, /Tienes una novedad en Mi espacio/);
-  assert.match(mailer, /const PORTAL_URL = APP_ORIGIN \+ "\/mi-espacio\/"/);
+  assert.match(mailer, /const PORTAL_URL = APP_ORIGIN \+ "\/mi-espacio\/\?vista=terapia"/);
   assert.doesNotMatch(body, /doc\.|documentId|recipient|mime_type|title:|patient_note|attachments/);
   assert.match(mailer, /"X-Mailin-Track-Opens": "0"/);
   assert.match(mailer, /"X-Mailin-Track-Clicks": "0"/);

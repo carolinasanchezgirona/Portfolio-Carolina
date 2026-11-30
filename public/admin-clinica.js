@@ -2166,6 +2166,11 @@
         create("span", "clinic-material-state" + (isShared ? " opened" : ""), isShared ? "Compartido en Mi espacio" : "Solo archivo clínico")
       );
       if (isShared) {
+        if (!String(patient.email || "").trim()) {
+          const warning = create("span", "clinic-material-state", "No se puede enviar el aviso: falta el correo en los datos del paciente.");
+          warning.setAttribute("role", "status");
+          info.append(warning);
+        }
         const noticeLabels = {
           sending: "Aviso en proceso · entrega sin confirmar",
           sent: "Aceptado por Brevo · entrega sin confirmar",
@@ -2174,7 +2179,9 @@
           bounced: "Correo rechazado por el destinatario",
           blocked: "Correo bloqueado por el proveedor"
         };
-        const label = notice ? (noticeLabels[notice.status] || "Estado del correo no disponible") : "Sin aviso por correo";
+        const label = notice?.status === "failed" && notice.error_code === "missing_email"
+          ? "Aviso no enviado: faltaba el correo del paciente"
+          : notice ? (noticeLabels[notice.status] || "Estado del correo no disponible") : "Sin aviso por correo";
         const stamp = notice?.delivered_at || notice?.sent_at || notice?.claimed_at;
         const dated = stamp && !Number.isNaN(Date.parse(stamp)) ? " · " + new Date(stamp).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" }) : "";
         const state = create("span", "clinic-material-state", label + dated);

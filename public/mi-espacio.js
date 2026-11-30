@@ -1155,20 +1155,22 @@
     const otherFiles = files.filter(file => !workbookFileIds.has(String(file.id)));
 
     const fileCount = document.getElementById("space-shared-file-count");
-    if (fileCount) fileCount.textContent = otherFiles.length === 1
-      ? "1 archivo" : otherFiles.length + " archivos";
+    const workbookCount = materials.length + standaloneWorkbooks.length;
+    const totalCount = workbookCount + otherFiles.length;
+    if (fileCount) fileCount.textContent = totalCount === 1
+      ? "1 material disponible" : totalCount + " materiales disponibles";
     if (patientFiles) {
       patientFiles.replaceChildren();
-      if (!otherFiles.length) {
+      patientFiles.hidden = !otherFiles.length && workbookCount > 0;
+      if (!totalCount) {
         const empty = document.createElement("div");
         empty.className = "space-empty";
-        empty.textContent = "No hay otros documentos ni audios compartidos.";
+        empty.textContent = "No tienes materiales compartidos en este momento.";
         patientFiles.append(empty);
       } else {
         otherFiles.forEach(file => patientFiles.append(createPatientFile(file)));
       }
     }
-    const workbookCount = materials.length + standaloneWorkbooks.length;
     const count = document.getElementById("space-material-count");
     if (count) count.textContent = workbookCount === 1
       ? "1 cuaderno disponible" : workbookCount + " cuadernos disponibles";
@@ -1184,12 +1186,8 @@
 
     if (patientMaterials) {
       patientMaterials.replaceChildren();
-      if (!workbookCount) {
-        const empty = document.createElement("div");
-        empty.className = "space-empty";
-        empty.textContent = "No tienes cuadernos disponibles en este momento.";
-        patientMaterials.append(empty);
-      } else {
+      patientMaterials.hidden = !workbookCount;
+      if (workbookCount) {
         materials.forEach((item, index) => patientMaterials.append(createPatientMaterial(item, index)));
         standaloneWorkbooks.forEach(file => patientMaterials.append(createPatientFile(file)));
       }

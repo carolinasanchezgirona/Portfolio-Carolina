@@ -154,7 +154,8 @@ export default function MiEspacioPage() {
                 <div><p className="space-eyebrow">Archivos de tu consulta</p><h3 id="space-shared-files-title">Mis documentos</h3></div>
                 <span id="space-shared-file-count" className="space-pill">Acceso privado</span>
               </div>
-              <p>Consulta o descarga los documentos y audios compartidos contigo.</p>
+              <p>Consulta tus cuadernos, documentos y audios compartidos. Abre cada material para leerlo o descargarlo.</p>
+              <div id="space-patient-materials" className="space-patient-materials" aria-live="polite" />
               <div id="space-shared-files" className="space-patient-materials">
                 <div className="space-empty">Inicia sesión para acceder a tus archivos.</div>
               </div>
@@ -223,7 +224,7 @@ export default function MiEspacioPage() {
       </aside>
 
       <Script src="/patient-video.js?v=20261009-1" strategy="afterInteractive" />
-      <Script src="/mi-espacio.js?v=20261111-cuadernos-secciones-1" strategy="afterInteractive" />
+      <Script src="/mi-espacio.js?v=20261130-material-access-1" strategy="afterInteractive" />
       <Script src="/patient-consents.js?v=20261125-pending-1" strategy="afterInteractive" />
       <Script src="/patient-goal-process.js?v=20261109-1" strategy="afterInteractive" />
     </main>
