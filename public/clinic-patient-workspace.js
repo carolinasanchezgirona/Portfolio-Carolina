@@ -7,7 +7,8 @@
   const note = document.querySelector("#clinic-delete-patient-note");
   if (!page || !form || !note || form.querySelector("#clinic-patient-workspace-nav")) return;
 
-  const select = q => form.querySelector(q);
+  let workspace;
+  const select = q => form.querySelector(q) || workspace?.querySelector(q);
   const record = select(".clinic-record-sections");
   const details = record ? Array.from(record.children).filter(x => x.matches("details.clinic-record-section")) : [];
   const tools = select(".clinic-patient-tools-grid");
@@ -59,7 +60,7 @@
   navigation.setAttribute("aria-label", "Apartados de la ficha clínica");
   navigation.setAttribute("role", "tablist");
 
-  const workspace = document.createElement("div");
+  workspace = document.createElement("div");
   workspace.id = "clinic-patient-workspace";
   workspace.className = "clinic-patient-workspace";
   const panels = new Map();
