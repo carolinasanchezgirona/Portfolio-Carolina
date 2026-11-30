@@ -580,7 +580,7 @@
   }
   function mount() {
     if (root) return true;
-    const panel=document.querySelector("#clinic-panel-anamnesis");
+    const panel=document.querySelector("#clinic-specialized-evaluations") || document.querySelector("#clinic-panel-anamnesis");
     const dialog=document.querySelector("#clinic-patient-dialog");
     if (!panel||!dialog) return false;
     root=node("section",null,"am-module");root.id="clinic-anamnesis-module";
