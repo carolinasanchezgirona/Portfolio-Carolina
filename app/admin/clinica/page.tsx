@@ -102,13 +102,14 @@ export default function AdminClinicaPage() {
             <div>
               <p className="clinic-eyebrow">Dememoria</p>
               <h2>Pacientes</h2>
-              <p className="clinic-section-description">Base clínica, búsqueda y acceso a fichas.</p>
+              <p className="clinic-section-description">Directorio de pacientes, datos de contacto y próximas citas.</p>
             </div>
             <div className="clinic-patients-actions">
               <div className="clinic-search-field">
                 <span className="clinic-search-icon" aria-hidden="true">⌕</span>
                 <input id="clinic-patient-search" aria-label="Buscar pacientes" type="search" placeholder="Buscar por nombre, código, teléfono o correo" autoComplete="off" />
               </div>
+              <label className="clinic-archived-toggle"><input id="clinic-show-directory" type="checkbox" /> Mostrar todos los pacientes</label>
               <label className="clinic-archived-toggle"><input id="clinic-show-archived" type="checkbox" /> Mostrar archivados</label>
               <button id="clinic-new-patient" className="clinic-primary" type="button">+ Nuevo paciente</button>
               <PatientBulkImport />
@@ -220,6 +221,9 @@ export default function AdminClinicaPage() {
               </label>
               <label>Correo
                 <input id="clinic-personal-email" type="email" autoComplete="email" />
+              </label>
+              <label>Formas de pago habituales
+                <input id="clinic-personal-payment-methods" type="text" placeholder="Efectivo, Bizum, transferencia, tarjeta…" />
               </label>
               <label className="clinic-full">Dirección
                 <input id="clinic-personal-address" type="text" autoComplete="street-address" placeholder="Opcional" />
@@ -869,7 +873,7 @@ export default function AdminClinicaPage() {
       <Script src="/clinic-neuro-weekly-composer.js?v=20261010-logic-4" strategy="afterInteractive" />
       <Script src="/clinic-neuro-catalog-browser.js?v=20261010-catalog-2" strategy="afterInteractive" />
       <Script src="/clinic-import-activity.js?v=20261018-1" strategy="afterInteractive" />
-      <Script src="/admin-clinica.js?v=20261130-assessment-2" strategy="afterInteractive" />
+      <Script src="/admin-clinica.js?v=20261130-directory-1" strategy="afterInteractive" />
       <Script src="/clinical-smart-intake.js?v=20261128-narratives-2" strategy="afterInteractive" />
       <Script src="/admin-clinica-audit-fixes.js?v=20260915-1" strategy="afterInteractive" />
       <Script src="/clinic-readable-history.js?v=20261116-direct-edit-1" strategy="afterInteractive" />
