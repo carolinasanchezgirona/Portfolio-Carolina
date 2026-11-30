@@ -156,11 +156,40 @@ test("Situación actual y tratamiento admiten texto libre sin frases de inicio",
   vm.runInNewContext(admin.slice(start,end),context);
   assert.equal(context.treatmentNarrative({clinical_profile:{}}),"");
   const profile={therapeutic_goals:"Dato anterior",clinical_evolution_summary:"Seguimiento"};
-  assert.equal(context.treatmentNarrative({clinical_profile:profile}),"Objetivos terapéuticos:\nDato anterior\n\nEvolución clínica:\nSeguimiento");
+  assert.equal(context.treatmentNarrative({clinical_profile:profile}),"Evolución clínica:\nSeguimiento");
   profile.treatment_free_text="Nuevo registro";
   assert.equal(context.treatmentNarrative({clinical_profile:profile}),"Nuevo registro");
   assert.equal(profile.therapeutic_goals,"Dato anterior");
   assert.match(admin,/treatment_free_text: treatmentFreeField.value/);
-  assert.match(workspace,/add\("tratamiento",goals\)/);
+  assert.match(workspace,/add\("tratamiento",legacyGoals\)/);
   assert.match(workspace,/add\("sesiones",history\)/);
+});
+
+test("Evaluación y diagnóstico: tres narrativas preservan los datos originales y respetan ediciones vacías",()=>{
+  const page=read("app/admin/clinica/page.tsx");
+  const admin=read("public/admin-clinica.js");
+  for(const id of ["clinic-exploration-free-text","clinic-evaluation-free-text","clinic-diagnosis-free-text"]){
+    const markup=page.match(new RegExp('<textarea id="'+id+'"[^>]*>'))?.[0];
+    assert.ok(markup);
+    assert.doesNotMatch(markup,/placeholder|defaultValue/);
+    assert.ok(workspace.includes(id));
+  }
+  const start=admin.indexOf("  const assessmentNarratives =");
+  const end=admin.indexOf("  const followupEntry",start);
+  assert.ok(start>=0 && end>start);
+  const context={$:()=>null,clinicalProfile:p=>p?.clinical_profile||{},clinicalProfileSchema:[
+    {key:"clinical_examination",label:"Exploración"},
+    {key:"psychometric_assessment",label:"Psicometría"},
+    {key:"diagnoses",label:"Diagnóstico"},
+    {key:"prognosis",label:"Pronóstico"}
+  ]};
+  vm.runInNewContext(admin.slice(start,end)+"\nthis.items=assessmentNarratives;",context);
+  const patient={clinical_profile:{clinical_examination:"Dato A",psychometric_assessment:"Dato B",diagnoses:"Dato C",prognosis:"Dato D"}};
+  assert.equal(context.assessmentNarrative(patient,context.items[0]),"Exploración:\nDato A");
+  assert.equal(context.assessmentNarrative(patient,context.items[1]),"Psicometría:\nDato B");
+  assert.equal(context.assessmentNarrative(patient,context.items[2]),"Diagnóstico:\nDato C\n\nPronóstico:\nDato D");
+  patient.clinical_profile.diagnosis_free_text="";
+  assert.equal(context.assessmentNarrative(patient,context.items[2]),"");
+  assert.equal(patient.clinical_profile.diagnoses,"Dato C");
+  assert.match(admin,/Object.fromEntries\(assessmentNarratives.filter\(item => item.field\)/);
 });
