@@ -293,6 +293,9 @@ export default function AdminClinicaPage() {
             <details className="clinic-record-section">
               <summary><span>Evaluación y diagnóstico</span><small>Exploración clínica, pruebas e hipótesis</small></summary>
               <div className="clinic-record-section-body clinic-form-grid">
+                <label className="clinic-full">Exploración clínica · escritura libre<textarea id="clinic-exploration-free-text" rows={12} /></label>
+                <label className="clinic-full">Evaluación · escritura libre<textarea id="clinic-evaluation-free-text" rows={12} /></label>
+                <label className="clinic-full">Diagnóstico y pronóstico · escritura libre<textarea id="clinic-diagnosis-free-text" rows={12} /></label>
                 <label className="clinic-full">Exploración clínica<textarea id="clinic-clinical-examination" rows={4} placeholder="Estado emocional, conducta, discurso, pensamiento, percepción, cognición, insight y otros hallazgos relevantes…" /></label>
                 <label>Evaluación psicométrica<textarea id="clinic-psychometric-assessment" rows={4} placeholder="Prueba, fecha, puntuaciones, interpretación clínica y limitaciones…" /></label>
                 <label>Evaluación neuropsicológica<textarea id="clinic-neuropsych-assessment" rows={4} placeholder="Funciones exploradas, pruebas administradas, resultados, perfil cognitivo e interpretación…" /></label>
