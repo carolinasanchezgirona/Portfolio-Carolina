@@ -141,6 +141,18 @@
   const anamnesisFreeField = $("#clinic-anamnesis-free-text");
   const treatmentLegacyFields = clinicalProfileSchema.filter(field => field.group === "Tratamiento y evolución");
   const treatmentFreeField = $("#clinic-treatment-free-text");
+  const assessmentNarratives = [
+    { key:"exploration_free_text", id:"clinic-exploration-free-text", label:"Exploración clínica", legacy:["clinical_examination","risk_safety","clinical_observations"] },
+    { key:"evaluation_free_text", id:"clinic-evaluation-free-text", label:"Evaluación", legacy:["psychometric_assessment","neuropsychological_assessment"] },
+    { key:"diagnosis_free_text", id:"clinic-diagnosis-free-text", label:"Diagnóstico y pronóstico", legacy:["diagnoses","diagnostic_hypotheses","differential_diagnosis","prognosis","current_clinical_problems","predisposing_factors","precipitating_factors","perpetuating_factors","protective_factors","integrative_formulation"] }
+  ].map(item => ({...item, field:$("#"+item.id)}));
+  function assessmentNarrative(patient, item) {
+    const profile = clinicalProfile(patient);
+    if (typeof profile[item.key] === "string") return profile[item.key];
+    return item.legacy.map(key => clinicalProfileSchema.find(field => field.key === key))
+      .filter(field => field && String(profile[field.key] ?? "").trim())
+      .map(field => field.label + ":\n" + String(profile[field.key])).join("\n\n");
+  }
   const followupEntry = $("#clinic-followup-entry");
   const followupSave = $("#clinic-followup-save");
   const followupStatus = $("#clinic-followup-status");
@@ -200,7 +212,7 @@
   // Shared, read-only list of clinical headings for historical and print views.
   // No patient data is exposed here and no stored content is transformed.
   window.ClinicClinicalProfileSchema = Object.freeze(
-    [...clinicalProfileSchema, {key:"anamnesis_free_text",label:"Anamnesis libre",group:"Historia y antecedentes"},{key:"treatment_free_text",label:"Tratamiento (texto libre)",group:"Tratamiento y evolución"}].map(({ key, label, group }) => Object.freeze({ key, label, group }))
+    [...clinicalProfileSchema, ...assessmentNarratives.map(({key,label}) => ({key,label,group:"Evaluación y diagnóstico"})), {key:"anamnesis_free_text",label:"Anamnesis libre",group:"Historia y antecedentes"},{key:"treatment_free_text",label:"Tratamiento (texto libre)",group:"Tratamiento y evolución"}].map(({ key, label, group }) => Object.freeze({ key, label, group }))
   );
 
   let session = null;
@@ -1560,6 +1572,7 @@
     });
     if (anamnesisFreeField) anamnesisFreeField.value = anamnesisNarrative(patient);
     if (treatmentFreeField) treatmentFreeField.value = treatmentNarrative(patient);
+    for (const item of assessmentNarratives) if (item.field) item.field.value = assessmentNarrative(patient,item);
     renderFollowup(patient);
   }
   function clinicalProfilePayload(pendingFollowup = null) {
@@ -1568,12 +1581,18 @@
       ...Object.fromEntries(clinicalProfileSchema.filter((field) => clinicalProfileFields[field.key]).map((field) => [field.key, clinicalProfileFields[field.key].value.trim() || null])),
       ...(anamnesisFreeField ? {anamnesis_free_text: anamnesisFreeField.value} : {}),
       ...(treatmentFreeField ? {treatment_free_text: treatmentFreeField.value} : {}),
+      ...Object.fromEntries(assessmentNarratives.filter(item => item.field).map(item => [item.key,item.field.value])),
       ...(pendingFollowup ? {followup_entries: [...followupEntries(currentPatient), pendingFollowup]} : {}),
     };
   }
   function clinicalProfilePrintHtml(patient) {
     const profile = clinicalProfile(patient);
     const groups = [...new Set(clinicalProfileSchema.map((field) => field.group))];
+    const narrativeKeys = new Set(assessmentNarratives.flatMap(item => item.legacy));
+    const narrativeHtml = assessmentNarratives.map(item => {
+      const value = assessmentNarrative(patient,item);
+      return value.trim() ? `<section class="entry"><h2>${escapeHtml(item.label)}</h2><div class="text">${escapeHtml(value)}</div></section>` : "";
+    }).join("");
     return groups.map((group) => {
       if (group === "Historia y antecedentes") {
         const text = anamnesisNarrative(patient);
@@ -1589,10 +1608,10 @@
         return goals + treatment + (notes ? `<section class="entry"><h2>Seguimiento clínico</h2>${notes}</section>` : "");
       }
       const entries = clinicalProfileSchema
-        .filter((field) => field.group === group && profile[field.key])
+        .filter((field) => field.group === group && profile[field.key] && !narrativeKeys.has(field.key))
         .map((field) => `<h3>${escapeHtml(field.label)}</h3><div class="text">${escapeHtml(profile[field.key])}</div>`)
         .join("");
-      return entries ? `<section class="entry"><h2>${escapeHtml(group)}</h2>${entries}</section>` : "";
+      return (group === "Evaluación y diagnóstico" ? narrativeHtml : "") + (entries ? `<section class="entry"><h2>${escapeHtml(group)}</h2>${entries}</section>` : "");
     }).join("");
   }
   function reportTypeLabel(type) {
