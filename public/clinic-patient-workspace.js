@@ -246,7 +246,7 @@
   if (quicknav) quicknav.hidden = true;
   // The original controls stay in the same form; no duplicated IDs or data stores.
   for (const panel of panels.values()) {
-    for (const detail of panel.querySelectorAll(":scope > details.clinic-record-section")) detail.open = true;
+    for (const detail of panel.querySelectorAll(":scope > details.clinic-record-section")) detail.open = detail.id !== "clinic-specialized-evaluations";
   }
   if (record && !record.children.length) record.remove();
   if (tools && !tools.children.length) tools.remove();
