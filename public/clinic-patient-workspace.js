@@ -155,6 +155,22 @@
   moveFields("historia",["clinic-diagnoses","clinic-diagnostic-hypotheses","clinic-differential-diagnosis","clinic-prognosis"]);
   add("historia",details[2]);
   add("exploracion",details[4]);
+  for (const [panelId,freeId,legacyIds] of [
+    ["exploracion","clinic-exploration-free-text",["clinic-clinical-examination","clinic-risk-safety","clinic-clinical-observations"]],
+    ["evaluacion","clinic-evaluation-free-text",["clinic-psychometric-assessment","clinic-neuropsych-assessment"]],
+    ["historia","clinic-diagnosis-free-text",["clinic-diagnoses","clinic-diagnostic-hypotheses","clinic-differential-diagnosis","clinic-prognosis","clinic-current-problems","clinic-predisposing-factors","clinic-precipitating-factors","clinic-perpetuating-factors","clinic-protective-factors","clinic-integrative-formulation"]]
+  ]) {
+    if (!select("#"+freeId)) continue;
+    moveFields(panelId,[freeId]);
+    for (const fieldId of legacyIds) {
+      const label = select("#"+fieldId)?.closest("label");
+      if (label) label.hidden = true;
+      if (label) label.style.display = "none";
+    }
+    if (panelId === "historia") details[2].style.display = "none";
+  }
+  // Coordination with other professionals remains available separately.
+
   details[1].remove();
   add("evaluacion",toolCards[2]); // instruments and longitudinal chart stay together
   const treatmentFree = details[3].querySelector("#clinic-treatment-free-text");
