@@ -162,18 +162,35 @@
     ["historia","clinic-diagnosis-free-text",["clinic-diagnoses","clinic-diagnostic-hypotheses","clinic-differential-diagnosis","clinic-prognosis","clinic-current-problems","clinic-predisposing-factors","clinic-precipitating-factors","clinic-perpetuating-factors","clinic-protective-factors","clinic-integrative-formulation"]]
   ]) {
     if (!select("#"+freeId)) continue;
-    moveFields(panelId,[freeId]);
+    const panel = panels.get(panelId);
+    const field = select("#"+freeId);
+    const label = field.closest("label");
+    field.setAttribute("aria-labelledby","clinic-panel-title-"+panelId);
+    field.style.cssText += ";width:100%;box-sizing:border-box;min-height:220px;resize:vertical;";
+    panel.querySelector(".clinic-workspace-panel-heading p")?.remove();
+    panel.querySelector(".clinic-workspace-panel-heading").after(field);
+    label?.remove();
+    panel.classList.add("clinic-narrative-panel");
     for (const fieldId of legacyIds) {
       const label = select("#"+fieldId)?.closest("label");
       if (label) label.hidden = true;
       if (label) label.style.display = "none";
     }
     if (panelId === "historia") details[2].style.display = "none";
+    for (const grid of panel.querySelectorAll(":scope > .clinic-form-grid")) {
+      if ([...grid.children].every(child => child.hidden || child.style.display === "none")) grid.style.display = "none";
+    }
   }
   // Coordination with other professionals remains available separately.
 
   details[1].remove();
-  add("evaluacion",toolCards[2]); // instruments and longitudinal chart stay together
+  const specialized = document.createElement("details");
+  specialized.id = "clinic-specialized-evaluations";
+  specialized.className = "clinic-record-section";
+  const specializedTitle = document.createElement("summary");
+  specializedTitle.textContent = "Evaluaciones especializadas";
+  specialized.append(specializedTitle,toolCards[2]);
+  add("evaluacion",specialized);
   const treatmentFree = details[3].querySelector("#clinic-treatment-free-text");
   if (treatmentFree) {
     for (const label of details[3].querySelectorAll("label")) {
