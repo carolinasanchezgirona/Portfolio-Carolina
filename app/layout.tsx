@@ -197,12 +197,6 @@ const structuredData = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${inter.variable} ${newsreader.variable}`}>
-      <head>
-        <meta property="og:image" content="https://carolinasanchezgirona.com/carolina-sanchez-portada-720.webp" />
-        <meta property="og:image:width" content="720" />
-        <meta property="og:image:height" content="1080" />
-        <meta property="og:image:alt" content="Carolina Sánchez, psicóloga y neuropsicóloga" />
-      </head>
       <body>
         <SiteShell>{children}</SiteShell>
         <GoogleAnalyticsConsent />
