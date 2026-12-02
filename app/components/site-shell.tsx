@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import SocialLinks from "./social-links";
 import LegalLinks from "./legal-links";
@@ -193,6 +193,106 @@ function SiteFooter() {
   );
 }
 
+
+const CHRISTMAS_CODE = "NAVIDAD2026";
+const CHRISTMAS_EXPIRY = Date.parse("2026-12-31T23:59:59.999+01:00");
+const CHRISTMAS_SEEN = "carolina-christmas-2026-seen";
+let christmasShownInMemory = false;
+
+function ChristmasPromotion() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [discount, setDiscount] = useState<number | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    let timer: number | undefined;
+    const controller = new AbortController();
+    const eligible = () => {
+      if (Date.now() > CHRISTMAS_EXPIRY || christmasShownInMemory) return false;
+      try { return Date.now() - Number(localStorage.getItem(CHRISTMAS_SEEN) || 0) >= 86400000; }
+      catch { return true; }
+    };
+    const check = async () => {
+      if (cancelled || !eligible()) return;
+      if (document.querySelector(".analytics-consent")) {
+        timer = window.setTimeout(check, 1000);
+        return;
+      }
+      try {
+        const response = await fetch("https://grgyvdxkjdstdyumdfyg.supabase.co/rest/v1/rpc/quote_booking_promo", {
+          method: "POST",
+          headers: { apikey: "sb_publishable_b2MRfP0bPti87V2FXCzHGw_Y9vvcbii", "Content-Type": "application/json" },
+          body: JSON.stringify({p_code: CHRISTMAS_CODE, p_service_code: "psicologia_general_sanitaria", p_patient_type: "new"}),
+          signal: controller.signal, cache: "no-store"
+        });
+        if (!response.ok) return;
+        const value = Number(await response.json());
+        if (!cancelled && eligible() && Number.isFinite(value) && value > 0 && value < 60) {
+          if (document.querySelector(".analytics-consent")) { timer = window.setTimeout(check, 1000); return; }
+          setDiscount(value);
+        }
+      } catch { /* Do not show an unverified discount. */ }
+    };
+    if (eligible()) timer = window.setTimeout(check, 3000);
+    return () => { cancelled = true; controller.abort(); if (timer !== undefined) window.clearTimeout(timer); };
+  }, []);
+  useEffect(() => {
+    if (discount === null || !dialogRef.current || Date.now() > CHRISTMAS_EXPIRY) return;
+    const dialog = dialogRef.current;
+    if (!dialog.open) dialog.showModal();
+    christmasShownInMemory = true;
+    try { localStorage.setItem(CHRISTMAS_SEEN, String(Date.now())); } catch { /* No persistent storage available. */ }
+    const timer = window.setInterval(() => { if (Date.now() > CHRISTMAS_EXPIRY && dialog.open) dialog.close(); }, 1000);
+    return () => { window.clearInterval(timer); if (dialog.open) dialog.close(); };
+  }, [discount]);
+  if (discount === null) return null;
+  const money = (value: number) => value.toLocaleString("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
+  return (
+    <dialog ref={dialogRef} className="christmas-promotion" aria-labelledby="christmas-title" aria-describedby="christmas-description"
+      onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
+      <div className="christmas-inner">
+        <button className="christmas-close" type="button" aria-label="Cerrar promoción" onClick={() => dialogRef.current?.close()}>×</button>
+        <p className="christmas-kicker">ESPECIAL DICIEMBRE</p>
+        <svg className="christmas-ornament" viewBox="0 0 220 50" width="220" height="50" aria-hidden="true">
+          <g stroke="#92733b" strokeWidth="1.2" fill="none"><path d="M10 26 Q52 3 94 26 M126 26 Q168 3 210 26"/><path d="M22 18 l-4 -8 M34 14 l-2 -9 M48 12 l3 -9 M64 14 l5 -8 M78 18 l8 -7 M198 18 l4 -8 M186 14 l2 -9 M172 12 l-3 -9 M156 14 l-5 -8 M142 18 l-8 -7"/></g>
+          <path d="M110 4 L114 18 L128 22 L114 26 L110 40 L106 26 L92 22 L106 18 Z" fill="#92733b"/>
+          <circle cx="34" cy="24" r="3" fill="#31594b"/><circle cx="186" cy="24" r="3" fill="#31594b"/>
+        </svg>
+        <h2 id="christmas-title">Cuidarte también es un regalo</h2>
+        <p id="christmas-description">Este diciembre, da el primer paso hacia tu bienestar emocional.</p>
+        <p className="christmas-discount">{money(discount)} de descuento</p>
+        <p className="christmas-service">En tu primera sesión de psicología</p>
+        <div className="christmas-prices"><del>{money(60)}</del><strong>{money(60 - discount)}</strong></div>
+        <p className="christmas-code">Introduce el código <strong>{CHRISTMAS_CODE}</strong> al reservar.</p>
+        <a className="christmas-cta" href="/cita/">Reserva tu primera visita</a>
+        <p className="christmas-terms">Reservas hasta el 31 de diciembre de 2026. Para nuevos pacientes. Un descuento por persona, sujeto a disponibilidad. No acumulable.</p>
+        <button className="christmas-dismiss" type="button" onClick={() => dialogRef.current?.close()}>Ahora no</button>
+      </div>
+      <style>{`
+        dialog.christmas-promotion { border:0; border-radius:22px; background:#faf7ef; color:#263d33; width:min(440px,calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:0; margin:auto; overflow:auto; box-shadow:0 20px 70px #0004; text-align:center; }
+        dialog.christmas-promotion::backdrop { background:#172a27a6; }
+        .christmas-inner { position:relative; padding:24px clamp(20px,5vw,36px) 20px; }
+        .christmas-promotion .christmas-close { position:absolute; right:12px; top:10px; min-width:44px; min-height:44px; border:0; background:transparent; color:#263d33; font-size:28px; cursor:pointer; padding:0; }
+        .christmas-promotion .christmas-kicker { font:600 11px/1.5 var(--font-inter), sans-serif; letter-spacing:.18em; margin:4px 26px 8px; color:#6b562c; }
+        .christmas-promotion .christmas-ornament { display:block; margin:0 auto 2px; max-width:75%; }
+        .christmas-promotion h2 { font-family:var(--font-newsreader),Georgia,serif; font-size:clamp(28px,6vw,36px); line-height:1.04; margin:0 0 10px; color:#31594b; }
+        .christmas-promotion p { font-family:var(--font-inter),sans-serif; font-size:14px; line-height:1.5; margin:8px 0; }
+        .christmas-promotion .christmas-discount { font-weight:750; font-size:clamp(24px,6vw,32px); line-height:1.15; color:#31594b; margin:18px 0 4px; }
+        .christmas-promotion .christmas-service { margin:0 0 10px; }
+        .christmas-prices { display:flex; align-items:center; justify-content:center; gap:14px; margin:8px 0; }
+        .christmas-prices del { font-size:20px; color:#696d65; }
+        .christmas-prices strong { font-size:36px; line-height:1.2; color:#31594b; }
+        .christmas-promotion .christmas-code { font-size:13px; margin:10px 0 14px; }
+        .christmas-promotion .christmas-code strong { letter-spacing:.05em; }
+        .christmas-promotion .christmas-cta { display:block; border-radius:9px; background:#31594b; color:#fff; font-weight:650; text-decoration:none; padding:13px 10px; line-height:1.4; }
+        .christmas-promotion .christmas-cta:hover { background:#244437; }
+        .christmas-promotion .christmas-terms { font-size:11px; color:#555d55; margin:12px 0 0; }
+        .christmas-promotion .christmas-dismiss { border:0; background:transparent; color:#31594b; text-decoration:underline; padding:10px; cursor:pointer; }
+        .christmas-promotion :focus-visible { outline:3px solid #92733b; outline-offset:3px; }
+      `}</style>
+    </dialog>
+  );
+}
+
 export default function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
 
@@ -218,6 +318,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       <div id="contenido-principal" className="site-public-content" tabIndex={-1}>{children}</div>
       <SiteFooter />
       <CrisisNotice />
+      <ChristmasPromotion />
     </div>
   );
 }
