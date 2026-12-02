@@ -52,6 +52,21 @@ export default function RecursosPage() {
         </div>
       </section>
 
+      <section className="editorial-section resources-free" aria-labelledby="navidades-con-sentido-title">
+        <div className="editorial-wrap resources-free-grid">
+          <div>
+            <p className="editorial-section-eyebrow">Nuevo recurso gratuito · Neuropsicología</p>
+            <h2 id="navidades-con-sentido-title">Navidades con sentido</h2>
+            <p>Actividades terapéuticas navideñas para personas con demencia.</p>
+          </div>
+          <div>
+            <p>Guía práctica ilustrada para profesionales y equipos asistenciales. Incluye actividades de reminiscencia, estimulación sensorial, música, manualidades y dinámicas grupales, con propuestas adaptadas a distintos niveles de deterioro cognitivo y fichas imprimibles.</p>
+            <p><strong>PDF · 70 páginas · Gratuito</strong></p>
+            <a className="editorial-btn editorial-btn-primary" href="https://drive.google.com/file/d/1EeZBdzSEQt7LreQ0W8jmUXFV2zwik5GB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Descargar gratis (PDF)</a>
+          </div>
+        </div>
+      </section>
+
       <section className="editorial-section" aria-labelledby="destacados-title">
         <div className="editorial-wrap">
           <div className="editorial-section-head resources-heading">
