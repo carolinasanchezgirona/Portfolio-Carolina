@@ -108,6 +108,119 @@ function errorText(error: unknown) {
   return error instanceof Error ? error.message : "No se ha podido completar la operación.";
 }
 
+
+const COMPLIANCE_BUCKET = "privacy-compliance-documents";
+const complianceItems = [
+  ["rat","Registro de actividades de tratamiento (RAT)"],
+  ["risks","Análisis de riesgos"],["dpia","Evaluación de necesidad de EIPD"],
+  ["providers","Inventario de proveedores"],["contracts","Contratos de encargados del tratamiento"],
+  ["security","Seguridad y confidencialidad"],["rights","Ejercicio de derechos"],
+  ["breaches","Protocolo de brechas de seguridad"],["retention","Conservación y destrucción documental"],
+  ["telehealth","Atención online"],["ai","Uso de inteligencia artificial"],["cessation","Custodia ante cese de actividad"],
+  ["website","Privacidad, cookies y aviso legal"],["review","Revisión general de cumplimiento"]
+] as const;
+const complianceStatuses = {pending:"Pendiente",in_progress:"En revisión",verified:"Verificado por la profesional",not_applicable:"No aplicable (motivado)"} as const;
+type ComplianceStatus = keyof typeof complianceStatuses;
+type ComplianceEntry = {id:string;item_key:string;status:ComplianceStatus;detail:string;next_review:string|null;document_path:string|null;document_sha256:string|null;created_at:string};
+
+function ComplianceRegister() {
+  const [item,setItem] = useState<string>("rat");
+  const [rows,setRows] = useState<ComplianceEntry[]>([]);
+  const [status,setStatus] = useState<ComplianceStatus>("pending");
+  const [detail,setDetail] = useState("");
+  const [review,setReview] = useState("");
+  const [pdf,setPdf] = useState<File|null>(null);
+  const [fileReset,setFileReset] = useState(0);
+  const [loading,setLoading] = useState(true);
+  const [busy,setBusy] = useState(false);
+  const [feedback,setFeedback] = useState("");
+  const [problem,setProblem] = useState("");
+  const [page,setPage] = useState(0);
+  const pageSize = 25;
+  const load = useCallback(async (key:string,offset:number) => {
+    const response = await api("/rest/v1/privacy_compliance_entries?select=*&item_key=eq."+encodeURIComponent(key)+"&order=created_at.desc,id.desc&limit="+pageSize+"&offset="+offset*pageSize);
+    return await response.json() as ComplianceEntry[];
+  },[]);
+  useEffect(()=>{
+    let cancelled=false;
+    setLoading(true);setRows([]);setProblem("");
+    load(item,page).then(data=>{if(!cancelled)setRows(data);}).catch(e=>{if(!cancelled)setProblem(errorText(e));}).finally(()=>{if(!cancelled)setLoading(false);});
+    return ()=>{cancelled=true;};
+  },[item,page,load]);
+  function changeItem(key:string) {
+    setItem(key);setPage(0);setStatus("pending");setDetail("");setReview("");setPdf(null);setFileReset(v=>v+1);setFeedback("");setProblem("");
+  }
+  async function save() {
+    if(busy||loading)return;
+    setBusy(true);setFeedback("");setProblem("");
+    let uploaded:string|null=null;
+    try {
+      if(detail.trim().length<10)throw new Error("Documenta la revisión y su fundamento (mínimo 10 caracteres).");
+      await verifyAccess();
+      let sha:string|null=null;
+      if(pdf){
+        if(pdf.size<5||pdf.size>MAX_SIZE||pdf.type!=="application/pdf"||!pdf.name.toLowerCase().endsWith(".pdf"))throw new Error("Selecciona un PDF de hasta 10 MB.");
+        if(String.fromCharCode(...new Uint8Array(await pdf.slice(0,5).arrayBuffer()))!=="%PDF-")throw new Error("Cabecera PDF no válida.");
+        sha=await hashFile(pdf);
+        const path="compliance/"+crypto.randomUUID()+".pdf";
+        await api("/storage/v1/object/"+COMPLIANCE_BUCKET+"/"+path,{method:"POST",headers:{"Content-Type":"application/pdf","x-upsert":"false"},body:pdf});
+        uploaded=path;
+      }
+      const response=await api("/rest/v1/privacy_compliance_entries",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({item_key:item,status,detail:detail.trim(),next_review:review||null,document_path:uploaded,document_sha256:sha})});
+      const saved=await response.json() as ComplianceEntry[];
+      if(saved.length!==1)throw new Error("No se pudo confirmar la revisión.");
+      uploaded=null;
+      setDetail("");setPdf(null);setFileReset(v=>v+1);setReview("");setPage(0);
+      setFeedback("Revisión guardada. Las entradas anteriores se conservan.");
+      try {setRows(await load(item,0));} catch(e){setProblem("Revisión guardada; no se pudo actualizar la lista. "+errorText(e));}
+    } catch(e){setProblem((uploaded?"Se cargó un PDF pero no se confirmó su vinculación. Revisa antes de repetir la operación. ":"")+errorText(e));}
+    finally{setBusy(false);}
+  }
+  async function download(entry:ComplianceEntry) {
+    if(busy||!entry.document_path||!entry.document_sha256)return;
+    setBusy(true);setFeedback("");setProblem("");
+    try {
+      await verifyAccess();
+      const response=await api("/storage/v1/object/authenticated/"+COMPLIANCE_BUCKET+"/"+entry.document_path.split("/").map(encodeURIComponent).join("/"));
+      const blob=await response.blob();
+      if(await hashFile(blob)!==entry.document_sha256)throw new Error("La integridad SHA-256 no coincide. Descarga bloqueada.");
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");link.href=url;link.download="RGPD-"+entry.item_key+"-"+entry.created_at.slice(0,10)+".pdf";
+      document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+      setFeedback("Integridad verificada y descarga iniciada.");
+    }catch(e){setProblem(errorText(e));}finally{setBusy(false);}
+  }
+  return <section className="privacy-case" aria-labelledby="compliance-title" style={{marginBottom:24}}>
+    <h2 id="compliance-title">Expediente de cumplimiento RGPD</h2>
+    <p>Documentación interna, evidencias y revisiones. No introduzcas nombres, historias clínicas, contraseñas ni datos identificativos de pacientes. Registrar una revisión no equivale a certificar el cumplimiento legal.</p>
+    <div className="privacy-section">
+      <label>Área del expediente<select value={item} onChange={e=>changeItem(e.target.value)} disabled={busy}>{complianceItems.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+      <h3>Historial de revisiones</h3>
+      {loading?<p role="status">Cargando revisiones…</p>:rows.length===0?<p>{problem?"No se pudo confirmar el historial.":"Sin revisiones en esta página."}</p>:<ol className="privacy-timeline">{rows.map(entry=><li key={entry.id}>
+        <span>{dateLabel(entry.created_at)}</span><strong>{complianceStatuses[entry.status]}</strong>
+        <p className="privacy-preserve">{entry.detail}</p>
+        <p>Próxima revisión: {entry.next_review||"Sin programar"}</p>
+        {entry.document_path&&<button type="button" disabled={busy} onClick={()=>void download(entry)}>Verificar y descargar PDF</button>}
+      </li>)}</ol>}
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        <button type="button" disabled={busy||loading||page===0} onClick={()=>setPage(v=>v-1)}>Más recientes</button>
+        <button type="button" disabled={busy||loading||rows.length<pageSize} onClick={()=>setPage(v=>v+1)}>Más antiguas</button>
+      </div>
+    </div>
+    <form className="privacy-form privacy-section" onSubmit={e=>{e.preventDefault();void save();}}>
+      <h3>Registrar revisión o nueva versión documental</h3>
+      <label>Estado<select value={status} onChange={e=>setStatus(e.target.value as ComplianceStatus)} disabled={busy}>{Object.entries(complianceStatuses).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+      <label>Resultado, evidencias, tareas pendientes o justificación<textarea value={detail} onChange={e=>setDetail(e.target.value)} rows={5} minLength={10} maxLength={8000} required disabled={busy}/></label>
+      <label>Próxima revisión (opcional)<input type="date" value={review} onChange={e=>setReview(e.target.value)} disabled={busy}/></label>
+      <label>Adjuntar documento en PDF (opcional, máximo 10 MB)<input key={fileReset} type="file" accept=".pdf,application/pdf" onChange={e=>setPdf(e.target.files?.[0]||null)} disabled={busy}/></label>
+      <p className="privacy-hint">Cada revisión crea una entrada nueva con fecha del servidor. Los PDF se conservan en almacenamiento privado, con huella SHA-256. No se modifican las entradas anteriores.</p>
+      <button type="submit" disabled={busy||loading||detail.trim().length<10}>Guardar revisión</button>
+    </form>
+    {feedback&&<p className="privacy-feedback" role="status">{feedback}</p>}
+    {problem&&<p className="privacy-feedback privacy-error" role="alert">{problem}</p>}
+  </section>;
+}
+
 export default function PrivacyIncidentsPage() {
   const [authorized, setAuthorized] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -311,11 +424,13 @@ export default function PrivacyIncidentsPage() {
           <div>
             <p className="privacy-eyebrow">Área profesional · Registro privado</p>
             <h1>Protección de datos e incidencias</h1>
-            <p>Registro interno de brechas, documentación probatoria y seguimiento de actuaciones. Separado de las fichas de pacientes.</p>
+            <p>Expediente de cumplimiento, registro de brechas y evidencias. Separado de las fichas de pacientes.</p>
           </div>
           <a href="/admin/">Panel general</a>
         </header>
         <div className="privacy-warning"><strong>Registro RGPD, art. 33.5.</strong> Documenta la investigación y las decisiones profesionales. No supone notificación a la AEPD ni a la persona afectada. Las posibles obligaciones y plazos deben valorarse sin demora.</div>
+        <ComplianceRegister />
+        <h2>Registro de incidencias y brechas</h2>
         <div className="privacy-columns">
           <aside className="privacy-index">
             <div className="privacy-index-heading"><h2>Incidencias</h2><button onClick={() => setNewOpen(v => !v)} type="button" disabled={busy}>{newOpen ? "Cancelar" : "+ Nueva"}</button></div>
