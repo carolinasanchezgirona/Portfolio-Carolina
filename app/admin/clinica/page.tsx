@@ -196,6 +196,13 @@ export default function AdminClinicaPage() {
             </div>
             <button id="clinic-portal-access-toggle" className="clinic-secondary" type="button" disabled>Gestionar acceso</button>
             <p id="clinic-portal-access-feedback" role="status" aria-live="polite" className="clinic-portal-access-note" />
+            <div className="clinic-portal-access-copy">
+              <strong>Entrega de correos de acceso y recuperación</strong>
+              <p className="clinic-portal-access-note">Consulta los eventos de los últimos 7 días del correo guardado en esta ficha. No envía otro mensaje.</p>
+              <button id="clinic-portal-email-delivery" className="clinic-secondary" type="button">Comprobar entrega</button>
+              <p id="clinic-portal-email-status" className="clinic-portal-access-note" role="status" aria-live="polite" />
+              <ul id="clinic-portal-email-events" className="clinic-portal-access-note" />
+            </div>
           </section>
           <p id="clinic-delete-patient-note" className="clinic-record-action-note">
             Eliminar solo se usa para fichas creadas por error y sin actividad clínica. Si la ficha ya contiene historia, sesiones o documentos, utiliza Archivar.
@@ -875,6 +882,7 @@ export default function AdminClinicaPage() {
       <Script src="/clinic-neuro-catalog-browser.js?v=20261010-catalog-2" strategy="afterInteractive" />
       <Script src="/clinic-import-activity.js?v=20261018-1" strategy="afterInteractive" />
       <Script src="/admin-clinica.js?v=20261203-portal-confirm-2" strategy="afterInteractive" />
+      <Script src="/clinic-portal-email-delivery.js?v=20261203-1" strategy="afterInteractive" />
       <Script src="/clinical-smart-intake.js?v=20261128-narratives-2" strategy="afterInteractive" />
       <Script src="/admin-clinica-audit-fixes.js?v=20260915-1" strategy="afterInteractive" />
       <Script src="/clinic-readable-history.js?v=20261116-direct-edit-1" strategy="afterInteractive" />

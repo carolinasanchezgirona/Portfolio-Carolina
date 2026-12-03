@@ -264,6 +264,72 @@ function patientPortalSameOrigin(request: Request): boolean {
 }
 
 /** Only the verified MFA clinician can change patient portal access. */
+
+// Read-only delivery diagnostics. Never return message bodies, recovery links or raw provider errors.
+async function handleAdminPortalEmailDelivery(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "POST") return patientPortalJson({ error: "Método no permitido." }, 405);
+  if (!patientPortalSameOrigin(request)) return patientPortalJson({ error: "Origen no permitido." }, 403);
+  if (!await verifyEditorialOwner(request)) return patientPortalJson({ error: "Sesión profesional no autorizada." }, 401);
+  if (!env.SUPABASE_SERVICE_ROLE_KEY || !env.BREVO_API_KEY) return patientPortalJson({ error: "Consulta de entrega no disponible." }, 503);
+  if (!request.headers.get("content-type")?.startsWith("application/json")) return patientPortalJson({ error: "Formato no válido." }, 415);
+  if (Number(request.headers.get("content-length") || "0") > 512) return patientPortalJson({ error: "Solicitud demasiado extensa." }, 413);
+  let body: Record<string, unknown>;
+  try {
+    const raw = await request.text();
+    if (raw.length > 512) return patientPortalJson({ error: "Solicitud demasiado extensa." }, 413);
+    body = JSON.parse(raw);
+  } catch { return patientPortalJson({ error: "Datos no válidos." }, 400); }
+  const id = body && typeof body.patient_id === "string" ? body.patient_id : "";
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return patientPortalJson({ error: "Ficha no válida." }, 400);
+  try {
+    const lookup = await fetch(RESOURCE_SUPABASE + "/rest/v1/clinical_patients?select=email&id=eq." + encodeURIComponent(id) + "&limit=1", {
+      headers: serviceHeaders(env), cache: "no-store", signal: AbortSignal.timeout(10000),
+    });
+    if (!lookup.ok) return patientPortalJson({ error: "No se ha podido comprobar el correo registrado." }, 503);
+    const rows = await lookup.json() as Array<{ email?: string }>;
+    const email = String(Array.isArray(rows) ? rows[0]?.email || "" : "").trim().toLowerCase();
+    if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return patientPortalJson({ error: "La ficha no tiene un correo válido guardado." }, 404);
+    const tag = "patient-portal-password";
+    const query = new URLSearchParams({ email, tags: JSON.stringify([tag]), days: "7", limit: "200", sort: "desc" });
+    const reply = await fetch("https://api.brevo.com/v3/smtp/statistics/events?" + query.toString(), {
+      headers: { "api-key": env.BREVO_API_KEY, Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(10000),
+    });
+    if (!reply.ok) return patientPortalJson({ error: "Brevo no ha podido confirmar los estados. No se ha enviado ningún correo." }, 502);
+    const report = await reply.json() as { events?: Array<Record<string, unknown>> };
+    if (!report || (report.events !== undefined && !Array.isArray(report.events))) return patientPortalJson({ error: "Respuesta de entrega no válida." }, 502);
+    const labels: Record<string, string> = {
+      request: "accepted", requests: "accepted", sent: "accepted", delivered: "delivered",
+      deferred: "deferred", softbounce: "deferred", softbounces: "deferred",
+      hardbounce: "rejected", hardbounces: "rejected", blocked: "rejected",
+      invalid: "rejected", invalidemail: "rejected", error: "error", spam: "rejected",
+    };
+    const recent = new Map<string, { status: string; date: string; time: number }>();
+    for (const event of report.events || []) {
+      if (!event || String(event.email || "").trim().toLowerCase() !== email) continue;
+      const rawTag = event.tag ?? event.tags;
+      let tags: unknown = rawTag;
+      if (typeof rawTag === "string") {
+        try { tags = JSON.parse(rawTag); } catch { tags = [rawTag]; }
+      }
+      if (!(tags === tag || (Array.isArray(tags) && tags.includes(tag)))) continue;
+      const kind = String(event.event || "").toLowerCase().replace(/[^a-z]/g, "");
+      if (!Object.prototype.hasOwnProperty.call(labels, kind)) continue;
+      const status = labels[kind];
+      const messageId = typeof event.messageId === "string" ? event.messageId : "";
+      const time = Date.parse(String(event.date || ""));
+      if (!messageId || messageId.length > 512 || !Number.isFinite(time)) continue;
+      const previous = recent.get(messageId);
+      if (!previous || time > previous.time) recent.set(messageId, { status, date: new Date(time).toISOString(), time });
+      else if (time === previous.time && previous.status !== status) {
+        const chosen = previous.status === "accepted" ? status : status === "accepted" ? previous.status : "unknown";
+        recent.set(messageId, { status: chosen, date: new Date(time).toISOString(), time });
+      }
+    }
+    const items = [...recent.values()].sort((a,b) => b.time - a.time).slice(0, 8).map(({ status, date }) => ({ status, date }));
+    return patientPortalJson({ items, limited: (report.events || []).length >= 200 || recent.size > 8, days: 7 });
+  } catch { return patientPortalJson({ error: "No se ha podido consultar la entrega." }, 503); }
+}
+
 async function handleAdminPatientPortalAccess(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return patientPortalJson({ error: "Método no permitido." }, 405);
   if (!patientPortalSameOrigin(request)) return patientPortalJson({ error: "Origen no permitido." }, 403);
@@ -2435,6 +2501,7 @@ export default {
     if (url.pathname.replace(/\/$/, "") === "/api/admin/invoices/email") return billingInvoiceEmail(request, env, verifyEditorialOwner);
     if (url.pathname.replace(/\/$/, "") === "/api/admin/consent-workflow") return clinicalConsentWorkflow(request, env, {owner:verifyEditorialOwner,sameOrigin:patientPortalSameOrigin,patientSession: req => patientPortalSession(req,env)}, "admin");
 
+    if (url.pathname.replace(/\/$/, "") === "/api/admin/portal-email-delivery") return handleAdminPortalEmailDelivery(request, env);
     if (url.pathname === "/api/admin/patient-portal-access" || url.pathname === "/api/admin/patient-portal-access/") return handleAdminPatientPortalAccess(request, env);
     if (url.pathname.replace(/\/$/, "") === "/api/admin/clinical-form-publish") return handleAdminClinicalFormPublish(request, env);
     if (url.pathname === "/api/admin/push" || url.pathname === "/api/admin/push/") return adminPushRequest(request, env, verifyEditorialOwner);
