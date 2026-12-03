@@ -3062,17 +3062,22 @@
       : "¿Reactivar Entre Sesiones para este paciente? Podrá volver a acceder con sus credenciales.";
     const dialog = document.createElement("dialog");
     dialog.setAttribute("aria-label", "Confirmar cambio de acceso");
+    dialog.style.cssText = "box-sizing:border-box;width:min(480px,calc(100vw - 32px));max-width:480px;padding:24px;border:1px solid #cbd5dc;border-radius:16px;background:#fff;color:#233746;box-shadow:0 12px 48px #0003;";
     const message = document.createElement("p");
     message.textContent = question;
     const accept = document.createElement("button");
     accept.type = "button";
-    accept.className = "clinic-primary";
+    accept.className = "clinic-secondary";
+    accept.style.cssText = "background:#173a5e;color:#fff;border:1px solid #173a5e;padding:12px 16px;border-radius:8px;font-weight:600;cursor:pointer;";
     accept.textContent = enabled ? "Confirmar desactivación" : "Confirmar reactivación";
     const cancel = document.createElement("button");
     cancel.type = "button";
     cancel.className = "clinic-secondary";
     cancel.textContent = "Cancelar";
-    dialog.append(message, accept, cancel);
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;margin-top:20px;";
+    actions.append(cancel, accept);
+    dialog.append(message, actions);
     document.body.append(dialog);
     els.portalAccessToggle.disabled = true;
     const confirmed = await new Promise(resolve => {
