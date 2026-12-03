@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 
 type DocumentKind = "psychological" | "neuropsychological" | "privacy";
-const VERSION = "2026-11-24";
+import { CONSENT_VERSION as VERSION, consentVersionMatches } from "../../clinical-consent-version";
 const labels: Record<DocumentKind, string> = {
   psychological: "atención psicológica sanitaria",
   neuropsychological: "atención neuropsicológica",
@@ -71,6 +71,7 @@ export default function LegalSignatureForm({ kind }: { kind: DocumentKind }) {
           : kind === "privacy" ? ["privacidad"] : ["neuro_evaluacion","neuro_intervencion"];
         if (!expected.includes(body.request?.kind)) throw Error("El documento asignado es distinto. Abre el enlace correcto desde el apartado de consentimientos.");
         if (body.request.status !== "pending") throw Error("Este documento ya está recibido o no admite nuevas firmas.");
+        if (!consentVersionMatches(body.request.document_version, VERSION)) throw Error("La versión del documento no coincide. Solicita una nueva asignación a la profesional.");
         setAssignmentId(body.request.id);
         setAssignedKind(body.request.kind);
         setName(body.patient.name||"");
@@ -93,7 +94,7 @@ export default function LegalSignatureForm({ kind }: { kind: DocumentKind }) {
       const response = await fetch("/api/patient-portal/consents",{
         method:"POST",credentials:"include",cache:"no-store",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({action:"request_otp",request_id:assignmentId})
+        body:JSON.stringify({action:"request_otp",request_id:assignmentId,document_version:VERSION})
       });
       const body=await response.json().catch(()=>({}));
       if(!response.ok) throw Error(body.error||"No se ha podido enviar el código.");
@@ -189,7 +190,7 @@ export default function LegalSignatureForm({ kind }: { kind: DocumentKind }) {
         method:"POST",cache:"no-store",credentials:"include",
         headers:{"Content-Type":"application/json",...(onsiteToken?{"X-Consent-Presencial":onsiteToken}:{})},
         body:JSON.stringify({
-          request_id:assignmentId,name,birth,national_id:documentNumber,place,date,signer,
+          request_id:assignmentId,document_version:VERSION,name,birth,national_id:documentNumber,place,date,signer,
           representative_name:representativeName,relationship,scope,accepted:true,
           signing_method:signatureMode==="typed"?"typed_email_otp":onsiteToken?"drawn_onsite":"drawn_portal",
           signature_png:signatureMode==="drawn"?signature:"",typed_name:signatureMode==="typed"?typedName:"",

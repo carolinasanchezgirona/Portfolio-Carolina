@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
-import { contents, CONSENT_VERSION, type ConsentKind } from "./clinical-consent-pdf";
+import { contents, type ConsentKind } from "./clinical-consent-pdf";
+import { consentVersionMatches, PRIVACY_ARCHIVE_URL } from "./clinical-consent-version";
 
 export type ConsentSignedData = {
   patient_name: string;
@@ -19,9 +20,11 @@ export type ConsentSignedData = {
   signed_at: string;
   evidence_sha256: string;
   document_id: string;
+  document_version: string;
 };
 
 export function signedConsentPdf(kind: ConsentKind, data: ConsentSignedData): Uint8Array {
+  if (!consentVersionMatches(data.document_version, data.document_version)) throw Error("Versión de documento no disponible");
   const doc = contents[kind];
   const pdf = new jsPDF({ unit: "mm", format: "a4", compress: true });
   pdf.setProperties({
@@ -43,7 +46,7 @@ export function signedConsentPdf(kind: ConsentKind, data: ConsentSignedData): Ui
     y += space;
   }
   text(doc.title, true, 6, 16);
-  text("Versión "+CONSENT_VERSION+"  ·  Referencia "+data.document_id, false, 5, 9);
+  text("Versión "+data.document_version+"  ·  Referencia "+data.document_id, false, 5, 9);
   text("Datos de la persona atendida", true);
   text("Nombre: "+data.patient_name);
   text("Nacimiento: "+(data.birth_date || "No consta")+"   Documento: "+(data.national_id || "No consta"));
@@ -56,7 +59,7 @@ export function signedConsentPdf(kind: ConsentKind, data: ConsentSignedData): Ui
   text("Se ha informado sobre el objeto, las alternativas, la no realización de la intervención y los límites previsibles.");
   text(doc.effects);
   text("4. Confidencialidad, protección de datos y autonomía", true);
-  text("La información clínica queda sujeta a confidencialidad y a sus excepciones legales. Este documento no autoriza cesiones generales, grabaciones, publicidad ni investigación. La información y los derechos de protección de datos figuran en la política de privacidad de la consulta, versión 2026-11-09.");
+  text("La información clínica queda sujeta a confidencialidad y a sus excepciones legales. Este documento no autoriza cesiones generales, grabaciones, publicidad ni investigación. La información y los derechos de protección de datos figuran en la política de privacidad de la consulta, versión "+data.document_version+": "+PRIVACY_ARCHIVE_URL+".");
   text("Puede formular dudas, rechazar procedimientos y retirar su consentimiento asistencial, sin perjuicio de las obligaciones legales de documentación clínica.");
   text("5. Declaración documentada", true);
   text(doc.scope);
@@ -90,7 +93,7 @@ export function signedConsentPdf(kind: ConsentKind, data: ConsentSignedData): Ui
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(8);
     pdf.setTextColor(99, 114, 121);
-    pdf.text("Documento recibido para revisión profesional  ·  "+CONSENT_VERSION, left, 286);
+    pdf.text("Documento recibido para revisión profesional  ·  "+data.document_version, left, 286);
     pdf.text(String(index)+" / "+String(total), 181, 286);
   }
   return new Uint8Array(pdf.output("arraybuffer"));

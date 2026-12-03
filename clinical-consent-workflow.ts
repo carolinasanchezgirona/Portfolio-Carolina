@@ -1,5 +1,6 @@
 import { signedConsentPdf, type ConsentSignedData } from "./clinical-consent-signed-pdf";
 import { CONSENT_VERSION, type ConsentKind } from "./clinical-consent-pdf";
+import { consentVersionMatches, PRIVACY_ARCHIVE_URL } from "./clinical-consent-version";
 
 type Env = { SUPABASE_SERVICE_ROLE_KEY?: string; BREVO_API_KEY?: string };
 type Session = { patient_id: string } | null;
@@ -17,7 +18,7 @@ const names: Record<ConsentKind, string> = {
   neuro_intervencion:"Consentimiento intervención neuropsicológica",
   privacidad:"Acuse información de protección de datos",
 };
-type ConsentRow = { id:string; patient_id:string; kind:ConsentKind; status:string; assigned_at:string; signed_at:string|null; verified_at:string|null; document_id:string|null; pdf_sha256:string|null; signing_method?:string|null };
+type ConsentRow = { id:string; document_version:string; patient_id:string; kind:ConsentKind; status:string; assigned_at:string; signed_at:string|null; verified_at:string|null; document_id:string|null; pdf_sha256:string|null; signing_method?:string|null };
 type Patient = { id:string; full_name:string; email:string|null; birth_date:string|null; national_id:string|null; status:string; portal_access_enabled:boolean };
 
 function json(body:unknown,status=200){return Response.json(body,{status,headers:{"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY"}});}
@@ -52,12 +53,12 @@ async function patientRecord(env:Env,id:string) {
  return rows[0]||null;
 }
 async function getRequests(env:Env,patientId:string) {
- const response=await query(env,"clinical_consent_requests?select=id,patient_id,kind,status,assigned_at,signed_at,verified_at,document_id,pdf_sha256,signing_method&patient_id=eq."+encodeURIComponent(patientId)+"&order=assigned_at.desc&limit=60");
+ const response=await query(env,"clinical_consent_requests?select=id,patient_id,kind,status,assigned_at,signed_at,verified_at,document_id,pdf_sha256,signing_method,document_version&patient_id=eq."+encodeURIComponent(patientId)+"&order=assigned_at.desc&limit=60");
  if(!response.ok)throw Error("No se pueden consultar las solicitudes.");
  return await response.json() as ConsentRow[];
 }
 async function getOne(env:Env,id:string,patientId:string) {
- const response=await query(env,"clinical_consent_requests?select=id,patient_id,kind,status,assigned_at,signed_at,verified_at,document_id,pdf_sha256,signing_method&id=eq."+encodeURIComponent(id)+"&patient_id=eq."+encodeURIComponent(patientId)+"&limit=1");
+ const response=await query(env,"clinical_consent_requests?select=id,patient_id,kind,status,assigned_at,signed_at,verified_at,document_id,pdf_sha256,signing_method,document_version&id=eq."+encodeURIComponent(id)+"&patient_id=eq."+encodeURIComponent(patientId)+"&limit=1");
  if(!response.ok)return null;
  const rows=await response.json().catch(()=>[]) as ConsentRow[];
  return rows[0]||null;
@@ -92,7 +93,7 @@ async function onsiteAccess(request:Request,env:Env):Promise<{row:ConsentRow;pat
  if(!response.ok)return null;
  const links=await response.json().catch(()=>[]) as Array<{id:string;request_id:string}>;
  if(links.length!==1)return null;
- const rowResponse=await query(env,"clinical_consent_requests?select=id,patient_id,kind,status,assigned_at,signed_at,verified_at,document_id,pdf_sha256,signing_method&id=eq."+
+ const rowResponse=await query(env,"clinical_consent_requests?select=id,patient_id,kind,status,assigned_at,signed_at,verified_at,document_id,pdf_sha256,signing_method,document_version&id=eq."+
   encodeURIComponent(links[0].request_id)+"&status=eq.pending&limit=1");
  if(!rowResponse.ok)return null;
  const rows=await rowResponse.json().catch(()=>[]) as ConsentRow[];
@@ -268,6 +269,7 @@ export async function clinicalConsentWorkflow(request:Request,env:Env, options:O
  if(row.status!=="pending"||row.id!==id)return json({error:"Esta solicitud ya no admite nuevas firmas."},409);
  const patient=await patientRecord(env,patientId);
  if(!patient||patient.status==="archived"||(actor==="patient"&&!patient.portal_access_enabled))return json({error:"Acceso clínico inactivo."},403);
+ if(!consentVersionMatches(row.document_version,body.document_version))return json({error:"La versión del documento no coincide. Actualiza la página o solicita una nueva asignación a la profesional."},409);
  if(body.action==="request_otp"){
    if(actor!=="patient")return json({error:"Este código solo se solicita desde Mi espacio."},403);
    return sendConfirmationCode(env,id,patientId,patient.email||"");
@@ -319,8 +321,8 @@ export async function clinicalConsentWorkflow(request:Request,env:Env, options:O
   accepted:true as const,
   signed_at:signedAt,
   document_id:row.id,
-  document_version:CONSENT_VERSION,
-  policy_reference:row.kind==="privacidad"?"https://carolinasanchezgirona.com/privacidad/":"",
+  document_version:row.document_version,
+  policy_reference:PRIVACY_ARCHIVE_URL,
   signature_png:signingMethod==="typed_email_otp"?"":png,
   signing_method:signingMethod,
   typed_name:signingMethod==="typed_email_otp"?typedName:"",
@@ -348,7 +350,7 @@ export async function clinicalConsentWorkflow(request:Request,env:Env, options:O
   await deletePdf(env,storagePath);
   return json({error:"La copia se ha preparado pero no se pudo vincular al historial. No se ha confirmado la firma."},503);
  }
- const updated=await query(env,"clinical_consent_requests?id=eq."+encodeURIComponent(id)+"&patient_id=eq."+encodeURIComponent(patientId)+"&status=eq.pending&select=id,status",{
+ const updated=await query(env,"clinical_consent_requests?id=eq."+encodeURIComponent(id)+"&patient_id=eq."+encodeURIComponent(patientId)+"&status=eq.pending&document_version=eq."+encodeURIComponent(row.document_version)+"&select=id,status",{
   method:"PATCH",headers:{"Content-Type":"application/json",Prefer:"return=representation"},
   body:JSON.stringify({status:"submitted",signed_at:signedAt,signed_payload:declared,
    evidence_sha256:evidenceSha,pdf_sha256:pdfSha,document_id:documentId,signing_method:signingMethod})

@@ -57,3 +57,20 @@ test("professional alone assigns and validates, never automatic verification",()
  assert.match(worker,/clinicalConsentWorkflow\(request, env, .*"admin"\)/);
  assert.match(worker,/clinicalConsentWorkflow\(request, env, .*"patient"\)/);
 });
+
+test("consent version is bound to the assigned request and displayed document",()=>{
+ const shared=read("clinical-consent-version.ts");
+ const source=read("clinical-consent-workflow.ts");
+ const form=read("app/components/legal-signature-form.tsx");
+ const signed=read("clinical-consent-signed-pdf.ts");
+ const archive=read("app/privacidad/versiones/2026-11-24/page.tsx");
+ assert.match(shared,/assigned === CONSENT_VERSION && displayed === assigned/);
+ assert.match(source,/consentVersionMatches\(row\.document_version,body\.document_version\)/);
+ assert.match(source,/document_version:row\.document_version/);
+ assert.match(form,/consentVersionMatches\(body\.request\.document_version, VERSION\)/);
+ assert.match(form,/document_version:VERSION/);
+ assert.match(signed,/data\.document_version/);
+ assert.doesNotMatch(signed,/2026-11-09/);
+ assert.doesNotMatch(archive,/LegalSignatureForm/);
+ assert.match(archive,/24 de noviembre de 2026/);
+});
