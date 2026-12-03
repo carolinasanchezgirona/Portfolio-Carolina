@@ -276,7 +276,7 @@ async function handleAdminPatientPortalAccess(request: Request, env: Env): Promi
   try { body = await request.json() as Record<string, unknown>; }
   catch { return patientPortalJson({ error: "Datos no válidos." }, 400); }
   const patientId = typeof body.patient_id === "string" ? body.patient_id : "";
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(patientId)
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(patientId)
       || typeof body.enabled !== "boolean") {
     return patientPortalJson({ error: "Identificador o estado no válido." }, 400);
   }
