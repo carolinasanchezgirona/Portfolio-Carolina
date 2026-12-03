@@ -115,6 +115,10 @@ jobs:
           test -d restore/unpacked/backup/storage/resource-files
           test -d restore/unpacked/backup/storage/resource-covers
           test -d restore/unpacked/backup/storage/instagram-assets
+          test -d restore/unpacked/backup/storage/clinical-external-materials
+          test -d restore/unpacked/backup/storage/clinical-test-library
+          test -d restore/unpacked/backup/storage/privacy-incident-evidence
+          test -d restore/unpacked/backup/storage/privacy-compliance-documents
 
           echo "Buckets de Storage presentes."
 
@@ -124,5 +128,5 @@ jobs:
           echo "Paquete clínico validado. No se muestran nombres ni rutas de documentos."
 
           echo ""
-          echo "PRUEBA DE RESTAURACIÓN COMPLETADA CORRECTAMENTE."
+          echo "COMPROBACIÓN DE LEGIBILIDAD COMPLETADA CORRECTAMENTE."
           echo "El paquete se descarga, se descifra, se abre y el dump PostgreSQL es legible."
