@@ -68,6 +68,9 @@ jobs:
           mkdir -p backup/storage/resource-files
           mkdir -p backup/storage/resource-covers
           mkdir -p backup/storage/instagram-assets
+          mkdir -p backup/storage/clinical-external-materials
+          mkdir -p backup/storage/clinical-test-library
+          mkdir -p backup/storage/privacy-compliance-documents
 
           echo "Estructura temporal preparada."
 
@@ -110,14 +113,14 @@ jobs:
             "supabasesource:clinical-documents" \
             "backup/storage/clinical-documents"
 
-          for BUCKET in resource-files resource-covers instagram-assets clinical-neuro-handwriting privacy-incident-evidence; do
+          for BUCKET in resource-files resource-covers instagram-assets clinical-neuro-handwriting privacy-incident-evidence clinical-external-materials clinical-test-library privacy-compliance-documents; do
             echo "Descargando bucket ${BUCKET}..."
             rclone copy "supabasesource:${BUCKET}" "backup/storage/${BUCKET}"
           done
 
           echo "Supabase Storage descargado correctamente."
 
-      - name: Contrastar los seis buckets con Storage de origen
+      - name: Contrastar los diez buckets con Storage de origen
         if: steps.horario.outputs.should_run == 'true'
         env:
           RCLONE_CONFIG_SUPABASESOURCE_TYPE: s3
@@ -128,7 +131,7 @@ jobs:
           RCLONE_CONFIG_SUPABASESOURCE_REGION: ${{ vars.CLINICAL_BACKUP_SUPABASE_S3_REGION }}
           RCLONE_CONFIG_SUPABASESOURCE_FORCE_PATH_STYLE: "true"
         run: |
-          for BUCKET in article-images clinical-documents resource-files resource-covers instagram-assets clinical-neuro-handwriting privacy-incident-evidence; do
+          for BUCKET in article-images clinical-documents resource-files resource-covers instagram-assets clinical-neuro-handwriting privacy-incident-evidence clinical-external-materials clinical-test-library privacy-compliance-documents; do
             # Never emit clinical filenames to workflow logs.
             if rclone check "supabasesource:${BUCKET}" "backup/storage/${BUCKET}" --one-way --size-only > /dev/null 2>&1; then
               echo "Verificación correcta del bucket ${BUCKET}."
@@ -149,6 +152,9 @@ jobs:
           test -d backup/storage/resource-files
           test -d backup/storage/resource-covers
           test -d backup/storage/instagram-assets
+          test -d backup/storage/clinical-external-materials
+          test -d backup/storage/clinical-test-library
+          test -d backup/storage/privacy-compliance-documents
 
           # Clinical and privacy-evidence filenames may contain personal information.
           # Never print document names or relative paths into public CI logs.
