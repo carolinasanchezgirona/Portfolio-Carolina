@@ -454,6 +454,8 @@
   }
 
   function updatePatientRecordActions(patient) {
+    const feedback = document.getElementById("clinic-portal-access-feedback");
+    if (feedback && feedback.dataset.patientId !== String(patient?.id || "")) { feedback.textContent = ""; feedback.dataset.patientId = String(patient?.id || ""); }
     if (els.portalAccessStatus && els.portalAccessToggle) {
       const archived = patient?.status === "archived";
       const enabled = patient?.portal_access_enabled !== false;
@@ -3058,7 +3060,34 @@
     const question = enabled
       ? "¿Desactivar Entre Sesiones para este paciente? Se cerrarán sus sesiones y no podrá volver a entrar. El historial clínico y los materiales se conservan."
       : "¿Reactivar Entre Sesiones para este paciente? Podrá volver a acceder con sus credenciales.";
-    if (!window.confirm(question)) return;
+    const dialog = document.createElement("dialog");
+    dialog.setAttribute("aria-label", "Confirmar cambio de acceso");
+    const message = document.createElement("p");
+    message.textContent = question;
+    const accept = document.createElement("button");
+    accept.type = "button";
+    accept.className = "clinic-primary";
+    accept.textContent = enabled ? "Confirmar desactivación" : "Confirmar reactivación";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "clinic-secondary";
+    cancel.textContent = "Cancelar";
+    dialog.append(message, accept, cancel);
+    document.body.append(dialog);
+    els.portalAccessToggle.disabled = true;
+    const confirmed = await new Promise(resolve => {
+      accept.addEventListener("click", () => dialog.close("yes"), { once: true });
+      cancel.addEventListener("click", () => dialog.close("no"), { once: true });
+      dialog.addEventListener("close", () => resolve(dialog.returnValue === "yes"), { once: true });
+      try { dialog.showModal(); } catch { resolve(false); }
+    });
+    dialog.remove();
+    if (!confirmed || currentPatient?.id !== patientId) {
+      if (currentPatient?.id === patientId) updatePatientRecordActions(currentPatient);
+      return;
+    }
+    const feedback = document.getElementById("clinic-portal-access-feedback");
+    if (feedback) feedback.textContent = "Actualizando acceso…";
     els.portalAccessToggle.disabled = true;
     els.patientMessage.textContent = enabled ? "Desactivando acceso en el servidor…" : "Reactivando acceso en el servidor…";
     try {
@@ -3077,13 +3106,16 @@
         portal_access_changed_at: result.changed_at || currentPatient.portal_access_changed_at,
         portal_access_disabled_at: result.enabled ? null : result.changed_at,
       };
-      patients = patients.map((patient) => patient.id === patientId ? updated : patient);
+      patients = patients.map((patient) => patient.id === patientId ? { ...patient, portal_access_enabled: result.enabled, portal_access_changed_at: result.changed_at, portal_access_disabled_at: result.enabled ? null : result.changed_at } : patient);
+      if (currentPatient?.id !== patientId) return;
       currentPatient = updated;
       updatePatientRecordActions(updated);
+      if (feedback) feedback.textContent = result.enabled ? "Acceso reactivado." : "Acceso desactivado.";
       els.patientMessage.textContent = result.enabled
         ? "Acceso a Entre Sesiones reactivado y confirmado."
         : "Acceso desactivado. Se han revocado las sesiones y los códigos pendientes.";
     } catch (error) {
+      if (feedback && currentPatient?.id === patientId) feedback.textContent = error?.message || "No se ha podido actualizar el acceso.";
       els.patientMessage.textContent = (error?.message || "No se ha podido actualizar el acceso.") +
         " Comprueba el estado antes de intentarlo de nuevo.";
     } finally {
