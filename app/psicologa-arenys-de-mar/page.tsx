@@ -115,8 +115,7 @@ export default function LocalPsychologistPage() {
               <li>Sobrecarga, estrés y etapas de cambio vital.</li>
             </ul>
             <p>
-              Puedes consultar más información sobre la <a href="/ansiedad/">atención psicológica en ansiedad</a>
-              y el <a href="/duelo/">acompañamiento psicológico en procesos de duelo</a>.
+              Puedes conocer la <a href="/psicologia/">terapia psicológica para adultos</a> y consultar información específica sobre <a href="/ansiedad/">ansiedad</a>, <a href="/depresion/">depresión</a>, <a href="/duelo/">duelo</a> o <a href="/estres-y-sobrecarga/">estrés</a>.
             </p>
             <div className="seo-callout">
               <strong>La terapia empieza por comprender el problema, no por encajarlo en una etiqueta.</strong>
