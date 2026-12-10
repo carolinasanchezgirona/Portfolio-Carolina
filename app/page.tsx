@@ -88,8 +88,8 @@ export default function HomePage() {
               <h3>Psicología</h3>
               <p className="editorial-card-hook">Cuando lo que sientes empieza a afectar a tu vida.</p>
               <p className="editorial-card-copy">
-                Atención a dificultades de <a href="/ansiedad/">ansiedad</a>, estado de ánimo,
-                relaciones, <a href="/duelo/">duelo</a> y cambios vitales. Un espacio para
+                Atención a dificultades de <a href="/ansiedad/">ansiedad</a>, <a href="/depresion/">estado de ánimo</a>,
+                <a href="/limites-y-relaciones-dificiles/"> relaciones</a>, <a href="/duelo/">duelo</a> y <a href="/estres-y-sobrecarga/">estrés</a>. Un espacio para
                 comprender el malestar y trabajar con objetivos concretos.
               </p>
               <div className="editorial-card-bottom">
@@ -105,7 +105,7 @@ export default function HomePage() {
               <p className="editorial-card-hook">Cuando aparecen cambios en la memoria, la atención o la conducta.</p>
               <p className="editorial-card-copy">
                 Evaluación de <a href="/problemas-de-memoria/">memoria</a>, atención y funciones ejecutivas,
-                así como de cambios cognitivos. También realizo
+                así como de <a href="/demencias/">cambios cognitivos asociados a demencias</a>. También realizo
                 <a href="/evaluacion-tdah-adultos/"> evaluaciones de TDAH en adultos</a> y
                 <a href="/evaluacion-tea-adultos/"> evaluaciones de TEA en adultos</a>, según la indicación clínica.
               </p>
