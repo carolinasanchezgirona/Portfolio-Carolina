@@ -138,7 +138,7 @@ export default function NeuropsychologyPage() {
               En personas mayores, la valoración neuropsicológica puede ayudar a distinguir entre cambios esperables asociados a la edad, dificultades relacionadas con factores emocionales o médicos y patrones que requieren una exploración más profunda.
             </p>
             <p>
-              Ante <a href="/demencias/">cambios cognitivos asociados a una posible demencia</a>, la valoración permite caracterizar las dificultades, estimar su repercusión funcional y orientar la necesidad de seguimiento médico o apoyos específicos. <a href="/evaluacion-neuropsicologica/">Más información sobre la evaluación neuropsicológica.</a> Para el entorno cercano, puedes consultar también la <a href="/familiares-y-cuidadores-de-personas-con-demencia/">atención a familiares y cuidadores de personas con demencia</a>.
+              Ante cambios cognitivos, la valoración permite caracterizar las dificultades, estimar su repercusión funcional y orientar la necesidad de seguimiento médico o apoyos específicos. <a href="/evaluacion-neuropsicologica/">Más información sobre la evaluación neuropsicológica.</a> Para el entorno cercano, puedes consultar también la <a href="/familiares-y-cuidadores-de-personas-con-demencia/">atención a familiares y cuidadores de personas con demencia</a>.
             </p>
           </section>
 
