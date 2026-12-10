@@ -105,7 +105,7 @@ export default function HomePage() {
               <p className="editorial-card-hook">Cuando aparecen cambios en la memoria, la atención o la conducta.</p>
               <p className="editorial-card-copy">
                 Evaluación de <a href="/problemas-de-memoria/">memoria</a>, atención y funciones ejecutivas,
-                así como de <a href="/demencias/">cambios cognitivos asociados a demencias</a>. También realizo
+                así como de cambios cognitivos y <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a familias de personas con demencia</a>. También realizo
                 <a href="/evaluacion-tdah-adultos/"> evaluaciones de TDAH en adultos</a> y
                 <a href="/evaluacion-tea-adultos/"> evaluaciones de TEA en adultos</a>, según la indicación clínica.
               </p>
