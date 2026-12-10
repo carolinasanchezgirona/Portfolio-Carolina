@@ -3,15 +3,15 @@ import Image from "next/image";
 import "../seo-pages.css";
 
 export const metadata: Metadata = {
-  title: "Psicología para adultos en Arenys de Mar y online",
+  title: "Terapia psicológica para adultos en Arenys de Mar y online",
   description:
-    "Psicóloga para adultos en Arenys de Mar (Maresme) y online. Atención a la ansiedad, bajo estado de ánimo, duelo, relaciones y estrés. Consulta y reserva de cita.",
+    "Terapia psicológica para adultos en Arenys de Mar y online. Ansiedad, depresión, duelo, relaciones, estrés y autoestima. Reserva tu primera visita.",
   alternates: { canonical: "/psicologia/" },
-  twitter: { card: "summary", title: "Psicología para adultos en Arenys de Mar y online | Carolina Sánchez", description: "Psicóloga para adultos en Arenys de Mar (Maresme) y online. Atención a la ansiedad, bajo estado de ánimo, duelo, relaciones y estrés. Consulta y reserva de cita." },
+  twitter: { card: "summary", title: "Terapia psicológica para adultos en Arenys de Mar y online | Carolina Sánchez", description: "Terapia psicológica para adultos en Arenys de Mar y online. Ansiedad, depresión, duelo, relaciones, estrés y autoestima. Reserva tu primera visita." },
   openGraph: {
-    title: "Psicología para adultos en Arenys de Mar y online | Carolina Sánchez",
+    title: "Terapia psicológica para adultos en Arenys de Mar y online | Carolina Sánchez",
     description:
-      "Psicóloga para adultos en Arenys de Mar (Maresme) y online. Atención a la ansiedad, bajo estado de ánimo, duelo, relaciones y estrés. Consulta y reserva de cita.",
+      "Terapia psicológica para adultos en Arenys de Mar y online. Ansiedad, depresión, duelo, relaciones, estrés y autoestima. Reserva tu primera visita.",
     url: "https://carolinasanchezgirona.com/psicologia/",
   },
 };
@@ -36,8 +36,8 @@ export default function PsychologyPage() {
           <div className="psychology-hero-copy">
             <p className="seo-breadcrumbs"><a href="/">Inicio</a><span>·</span><span>Psicología</span></p>
             <p className="editorial-eyebrow">Psicología General Sanitaria · Adultos</p>
-            <h1 id="psychology-title">Psicología para adultos en Arenys de Mar y online</h1>
-            <p className="psychology-intro">Un espacio para comprender lo que te ocurre y trabajar hacia cambios que tengan sentido para ti.</p>
+            <h1 id="psychology-title">Terapia psicológica para adultos en Arenys de Mar y online</h1>
+            <p className="psychology-intro">Un espacio para comprender lo que te ocurre y trabajar hacia cambios que tengan sentido para ti, con atención presencial en Arenys de Mar y online.</p>
             <div className="psychology-hero-facts" aria-label="Información de la sesión">
               <span>60 minutos</span>
               <span>60 € por sesión</span>
@@ -67,19 +67,19 @@ export default function PsychologyPage() {
             <article className="psychology-reason">
               <span className="psychology-reason-index">01</span>
               <h3>Ansiedad y preocupación</h3>
-              <p>Rumiación, anticipación, tensión y dificultad para desconectar.</p>
+              <p><a href="/rumiacion-y-pensamientos-repetitivos/">Rumiación</a>, anticipación, tensión y dificultad para desconectar.</p>
               <a href="/ansiedad/">Explorar ansiedad →</a>
             </article>
             <article className="psychology-reason">
               <span className="psychology-reason-index">02</span>
               <h3>Estado de ánimo</h3>
               <p>Tristeza, desmotivación, agotamiento o pérdida de interés.</p>
-              <a href="/depresion/">Explorar estado de ánimo →</a>
+              <a href="/depresion/">Depresión y estado de ánimo →</a>
             </article>
             <article className="psychology-reason">
               <span className="psychology-reason-index">03</span>
               <h3>Duelo y pérdidas</h3>
-              <p>Procesos de pérdida, rupturas y adaptación a nuevas etapas.</p>
+              <p>Procesos de pérdida, <a href="/rupturas-de-pareja/">rupturas de pareja</a> y adaptación a nuevas etapas.</p>
               <a href="/duelo/">Explorar duelo →</a>
             </article>
             <article className="psychology-reason">
