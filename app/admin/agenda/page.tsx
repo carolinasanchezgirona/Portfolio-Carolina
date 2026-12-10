@@ -260,7 +260,7 @@ export default function AdminAgendaPage() {
         </form>
       </dialog>
 
-      <Script src="/admin-agenda-v3.js?v=20261124-coupons-1" strategy="afterInteractive" />
+      <Script src="/admin-agenda-v3.js?v=20261210-hours-1" strategy="afterInteractive" />
       <Script src="/admin-agenda-enhancement.js?v=20261109-month-1" strategy="afterInteractive" />
       <Script src="/pwa.js?v=20260915-admin-2" strategy="afterInteractive" />
     </main>

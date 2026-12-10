@@ -501,7 +501,7 @@
     els.id.value = "";
     els.dialogTitle.textContent = "Nueva cita";
     els.date.value = dateKey;
-    els.time.value = "09:00";
+    els.time.value = "09:30";
     els.service.value = "psicologia_general_sanitaria";
     els.appointmentStatus.value = "confirmed";
     els.patientType.value = "existing";

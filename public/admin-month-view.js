@@ -142,7 +142,7 @@
         <input id="day-availability-date" type="hidden">
         <p id="day-availability-label" class="admin-note"></p>
         <div class="form-grid two-cols">
-          <label>Desde<input id="day-availability-start" type="time" step="1800" value="09:00" required></label>
+          <label>Desde<input id="day-availability-start" type="time" step="1800" value="09:30" required></label>
           <label>Hasta<input id="day-availability-end" type="time" step="1800" value="13:00" required></label>
         </div>
         <label>Motivo opcional<input id="day-availability-reason" type="text" maxlength="120" placeholder="Sábado de consulta, disponibilidad especial…"></label>
