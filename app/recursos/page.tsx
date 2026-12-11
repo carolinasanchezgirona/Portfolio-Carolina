@@ -38,21 +38,16 @@ export default function RecursosPage() {
             <div className="resources-hero-tags" aria-label="Tipos de recursos">
               <span>Cuadernos</span><span>Guías</span><span>Profesionales</span>
             </div>
-            <div className="resources-hero-sample resources-hero-real-cover">
-              <img className="resources-hero-cover-image" src="/recursos-navidades-con-sentido-portada.svg" alt="Portada de Navidades con sentido" width="220" height="312" decoding="async" />
-              <div>
-                <p className="resources-hero-sample-label">Recurso gratuito · PDF</p>
-                <h3>Navidades con sentido</h3>
-                <p>Actividades para personas con demencia. Guía de 70 páginas.</p>
-                <a href="#recursos-gratuitos">Ver el recurso →</a>
-              </div>
-            </div>
+            <figure className="resources-library-photo">
+              <img src="/carolina-sanchez-como-trabajo.webp" alt="Carolina Sánchez trabajando con una libreta" loading="eager" decoding="async" />
+            </figure>
           </aside>
         </div>
       </section>
 
       <section className="editorial-section resources-free resources-feature-visual" id="recursos-gratuitos" aria-labelledby="navidades-con-sentido-title">
-        <div className="editorial-wrap resources-feature-grid resources-feature-text-only">
+        <div className="editorial-wrap resources-feature-grid resources-feature-card">
+          <figure className="resources-feature-cover"><img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Navidades con sentido" width="220" height="312" loading="lazy" decoding="async" /></figure>
           <div className="resources-feature-copy">
             <p className="editorial-section-eyebrow">Nuevo recurso gratuito · Neuropsicología</p>
             <h2 id="navidades-con-sentido-title">Navidades con sentido</h2>
