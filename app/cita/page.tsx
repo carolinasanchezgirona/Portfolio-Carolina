@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: "Pedir cita | Carolina Sánchez Girona" },
   description: "Reserva una sesión de psicología o neuropsicología con Carolina Sánchez Girona.",
   alternates: {
-    canonical: "/cita/",
+    canonical: "/cita/", languages: { es: "/cita/", ca: "/ca/cita/" },
   },
   manifest: "/manifest.webmanifest",
   icons: {
@@ -31,7 +31,7 @@ export default function BookingPage() {
           <span className="brand-sub">Psicóloga · Neuropsicóloga</span>
         </a>
         <nav className="nav" aria-label="Navegación de cita">
-          <a href="/">Volver a la web</a>
+          <a href="/">Volver a la web</a><a href="/ca/cita/" lang="ca">Català</a>
         </nav>
       </header>
 
@@ -129,8 +129,8 @@ export default function BookingPage() {
 
       <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicóloga</p><p>Consulta de Psicología Sanitaria y Neuropsicología</p><LegalLinks /></div><div><p>Arenys de Mar · Atención online</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
-      <Script src="/booking.js?v=20261124-promo-2" strategy="afterInteractive" />
-      <Script src="/booking-calendar.js?v=20260913-calendar-1" strategy="afterInteractive" />
+      <Script src="/booking.js?v=20261211-ca" strategy="afterInteractive" />
+      <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
       <Script src="/pwa.js" strategy="afterInteractive" />
     </main>
   );
