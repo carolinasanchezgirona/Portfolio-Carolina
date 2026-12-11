@@ -105,3 +105,12 @@
 @media print{.clinic-page .clinic-navigation{display:none!important}.clinic-page .clinic-app{padding:0!important}}
 
 @media(min-width:801px) and (max-width:1099px){.clinic-page .clinic-app{padding-left:206px!important;padding-right:16px!important}.clinic-page .clinic-navigation{width:190px!important;max-width:190px!important;padding:14px 8px!important}.clinic-page .clinic-navigation>button,.clinic-page .clinic-navigation>a,.clinic-page .clinic-navigation>details>summary{white-space:normal}.clinic-page #clinic-patient-list .clinic-directory-card{grid-template-columns:minmax(0,1fr) auto;gap:8px}.clinic-page #clinic-patient-list .clinic-directory-data{grid-column:1/-1;grid-row:2}.clinic-page #clinic-patient-list .clinic-directory-card>button{grid-column:2;grid-row:1}}
+
+/* An accordion trigger must not inherit the height of its expanded contents. */
+@media(min-width:801px){
+ .clinic-page .clinic-navigation>details.clinic-more-menu{height:auto!important;min-height:0;flex:0 0 auto!important;align-self:stretch}
+ .clinic-page .clinic-navigation>details.clinic-more-menu>summary{height:auto!important;min-height:43px;max-height:none;flex:none!important;box-sizing:border-box;line-height:1.3}
+ .clinic-page .clinic-navigation>details.clinic-more-menu>summary:focus-visible{outline-offset:-3px}
+ .clinic-page .clinic-more-menu:not([open])>.clinic-more-panel{display:none!important}
+ .clinic-page .clinic-more-menu[open]>.clinic-more-panel{display:block;position:static!important;height:auto!important;overflow:visible}
+}
