@@ -153,3 +153,12 @@
 .home-blog-categories a{color:#304750;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:600}
 @media(max-width:720px){.resources-feature-grid{grid-template-columns:minmax(0,1fr);gap:20px}.resources-feature-cover{justify-self:start;max-width:190px}.resources-newsletter-card{grid-template-columns:minmax(0,1fr)}.resources-newsletter-illustration{width:116px;grid-row:auto}.home-blog-heading{flex-direction:column;align-items:flex-start}.home-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.home-blog-grid{grid-template-columns:minmax(0,1fr)}.resources-feature-copy .editorial-btn{width:100%}.resources-newsletter-card>a{width:100%}}
+
+/* Enlaces activos accesibles del menú público. */
+.global-shell .site-global-header .site-global-nav>a[aria-current="page"],.global-shell .site-global-header .site-mobile-nav-panel>a[aria-current="page"]{color:#304750!important;text-decoration:underline;text-underline-offset:4px}
+/* Portada auténtica del recurso destacado. */
+.resources-hero-refined .resources-hero-real-cover{grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:center}
+.resources-hero-cover-image{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;filter:drop-shadow(0 5px 9px #30475020);border-radius:3px}
+.resources-feature-text-only{grid-template-columns:minmax(0,1fr);max-width:980px}
+.resources-feature-text-only .resources-feature-copy{max-width:74ch}
+@media(max-width:480px){.resources-hero-refined .resources-hero-real-cover{grid-template-columns:minmax(0,1fr)}.resources-hero-cover-image{max-width:160px}}
