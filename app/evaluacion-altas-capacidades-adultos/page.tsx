@@ -7,7 +7,7 @@ const canonical = "/evaluacion-altas-capacidades-adultos/";
 export const metadata: Metadata = {
   title: "Evaluación de altas capacidades intelectuales en adultos | Arenys de Mar",
   description: "Evaluación de altas capacidades en adultos en Arenys de Mar: evaluación del perfil intelectual y modalidad ampliada, con pruebas, informe y devolución.",
-  alternates: { canonical },
+  alternates: { canonical, languages: { es: canonical, ca: "/ca/avaluacio-altes-capacitats-adults/" } },
   openGraph: {
     title: "Altas capacidades en adultos: evaluación | Carolina Sánchez",
     description: "Estudio individualizado del perfil cognitivo en adultos. Dos modalidades, informe y sesión de devolución incluidos.",
