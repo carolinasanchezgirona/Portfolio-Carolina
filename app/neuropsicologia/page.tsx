@@ -39,7 +39,7 @@ export default function NeuropsychologyPage() {
         <nav className="nav" aria-label="Navegación principal">
           <a href="/psicologa-arenys-de-mar/">Arenys de Mar</a>
           <a href="/psicologia/">Psicología</a>
-          <a className="nav-cta" href="/cita/">Pedir cita</a>
+          <a className="nav-cta" href="/cita/#neuropsicologia">Pedir cita</a>
         </nav>
       </header>
 
@@ -52,7 +52,7 @@ export default function NeuropsychologyPage() {
             Evaluación del funcionamiento cognitivo y acompañamiento neuropsicológico cuando existen cambios o dificultades en memoria, atención, lenguaje, funciones ejecutivas o autonomía cotidiana.
           </p>
           <div className="seo-actions">
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir cita</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir cita</a>
             <a className="editorial-btn editorial-btn-secondary" href="#cuando-consultar">Cuándo consultar</a>
           </div>
         </div><figure className="service-hero-visual"><img src="/images/neuropsicologia-hero.webp" alt="Material de evaluación neuropsicológica en una consulta: modelo cerebral y pruebas cognitivas" width="720" height="850" loading="eager" decoding="async" /></figure></div>
@@ -169,7 +169,7 @@ export default function NeuropsychologyPage() {
               <li><span>Ubicación</span><strong>Arenys de Mar</strong></li>
               <li><span>Área</span><strong>Maresme</strong></li>
             </ul>
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
             <p className="seo-local-note">La sesión de neuropsicología dura 60 minutos y cuesta 75 €. Las evaluaciones completas que requieran varias sesiones, pruebas específicas o informe se presupuestan aparte.</p>
           </div>
           <div className="seo-card">
