@@ -701,13 +701,13 @@ export default function AdminClinicaPage() {
             <div id="clinic-material-not-found" className="clinic-material-not-found" hidden>
               <div>
                 <strong>No existe en la biblioteca</strong>
-                <p>La IA puede comprobar equivalencias y, si realmente falta, preparar una nueva ficha compatible con el material actual.</p>
+                <p>Puedes crear una ficha manualmente a partir de la búsqueda y guardarla en la biblioteca.</p>
               </div>
               <div className="clinic-material-not-found-actions">
                 <button id="clinic-material-use-search" className="clinic-secondary" type="button">Usar búsqueda como título</button>
               </div>
             </div>
-            <button id="clinic-material-ai-create" className="clinic-secondary clinic-material-generate-action" type="button">Crear nueva ficha con IA a partir de la búsqueda</button>
+            <button hidden disabled id="clinic-material-ai-create" className="clinic-secondary clinic-material-generate-action" type="button" />
           </div>
           <details className="clinic-material-advanced"><summary>Opciones de biblioteca y categoría</summary><div className="clinic-material-create-row">
             <label>Tipo
@@ -731,7 +731,7 @@ export default function AdminClinicaPage() {
                 <p className="clinic-eyebrow">Documento para el paciente</p>
                 <p className="clinic-material-helper">Esta información aparecerá en la lectura online y en el PDF descargable.</p>
               </div>
-              <button id="clinic-material-ai-enrich" className="clinic-secondary" type="button">Completar ficha con IA</button>
+              <button hidden disabled id="clinic-material-ai-enrich" className="clinic-secondary" type="button" />
             </div>
             <div id="clinic-material-quality" className="clinic-material-quality" role="status">
               <strong id="clinic-material-quality-label">Ficha básica</strong>
@@ -788,7 +788,7 @@ export default function AdminClinicaPage() {
               <button id="clinic-visual-add" className="clinic-secondary" type="button">Añadir recurso</button>
             </div>
             <div id="clinic-visual-block-list" />
-            <p className="clinic-material-helper">Hasta 14 recursos por cuaderno semanal, uno por ejercicio. Los gráficos deben tener datos correctos; las imágenes generadas se revisan antes del envío. No incluyas datos identificativos.</p>
+            <p className="clinic-material-helper">Hasta 14 recursos por cuaderno semanal, uno por ejercicio. Los gráficos deben tener datos correctos; las imágenes incorporadas se revisan antes del envío. No incluyas datos identificativos.</p>
           </details>
           <label id="clinic-neuro-review-wrapper" className="clinic-neuro-review" hidden>
             <input id="clinic-neuro-reviewed" type="checkbox" />
@@ -854,7 +854,7 @@ export default function AdminClinicaPage() {
             <span className="clinic-dictation-actions"><button id="clinic-dictate" className="clinic-secondary" type="button">Iniciar dictado</button><span id="clinic-dictation-state" className="clinic-muted" /></span>
             <textarea id="clinic-work-notes" rows={5} placeholder="Apuntes breves durante la consulta. No forman parte del registro aprobado." /></label>
           <div className="clinic-draft-generator">
-            <div><strong>Cierre asistido</strong><p>Organiza tus notas y marcadores en los apartados clínicos. Podrás revisar todo antes de aprobar.</p></div>
+            <div><strong>Organización local de notas</strong><p>Organiza tus notas y marcadores en los apartados clínicos. Podrás revisar todo antes de aprobar.</p></div>
             <button id="clinic-generate-draft" className="clinic-secondary" type="button">Generar borrador</button>
           </div>
           <div className="clinic-form-grid">
@@ -875,15 +875,14 @@ export default function AdminClinicaPage() {
       </dialog>
 
       <ClinicalPdfExporter />
-      <Script src="/clinic-neuro-materials.js?v=20261010-ux-1" strategy="afterInteractive" />
+      <Script src="/clinic-neuro-materials.js?v=20261211-manual" strategy="afterInteractive" />
       <Script src="/clinic-neuro-graded-recipes.js?v=20261010-1" strategy="afterInteractive" />
       <Script src="/clinic-neuro-variant-factory.js?v=20261010-logic-1" strategy="afterInteractive" />
       <Script src="/clinic-neuro-weekly-composer.js?v=20261010-logic-4" strategy="afterInteractive" />
       <Script src="/clinic-neuro-catalog-browser.js?v=20261010-catalog-2" strategy="afterInteractive" />
       <Script src="/clinic-import-activity.js?v=20261018-1" strategy="afterInteractive" />
-      <Script src="/admin-clinica.js?v=20261203-portal-confirm-2" strategy="afterInteractive" />
+      <Script src="/admin-clinica.js?v=20261211-manual" strategy="afterInteractive" />
       <Script src="/clinic-portal-email-delivery.js?v=20261203-1" strategy="afterInteractive" />
-      <Script src="/clinical-smart-intake.js?v=20261128-narratives-2" strategy="afterInteractive" />
       <Script src="/admin-clinica-audit-fixes.js?v=20260915-1" strategy="afterInteractive" />
       <Script src="/clinic-readable-history.js?v=20261116-direct-edit-1" strategy="afterInteractive" />
     </main>
