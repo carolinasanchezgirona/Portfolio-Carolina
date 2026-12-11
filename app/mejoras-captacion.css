@@ -180,3 +180,8 @@
 .resources-library-covers figcaption{font-size:.77rem;line-height:1.5;color:#405a65;text-align:center;margin:14px 0 0}
 .global-shell .site-public-content .resources-page .resource-card-cover img{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;object-position:center}
 @media(max-width:480px){.resources-library-covers{padding:10px 6px}.resources-library-cover-grid{gap:6px}}
+
+/* Selección de biblioteca: portada central dominante, originales sin recortes. */
+.resources-library-cover-grid.resources-library-cover-grid-featured{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr) minmax(0,.8fr);align-items:end;gap:clamp(6px,1vw,12px)}
+.resources-library-cover-grid-featured img{aspect-ratio:5/7;object-fit:contain;object-position:center bottom;min-width:0}
+.resources-library-cover-grid-featured .resources-library-cover-primary{aspect-ratio:5/7;object-fit:contain;filter:drop-shadow(0 6px 7px #30475028)}
