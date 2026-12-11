@@ -68,7 +68,7 @@ export default function HomePage() {
 
       <section className="editorial-trust" aria-label="Información profesional y práctica">
         <div className="editorial-wrap editorial-trust-grid">
-          <div><strong>COPC 24892</strong><span>Psicóloga General Sanitaria</span></div>
+          <div><strong>COPC 24892</strong><span>Psicóloga General Sanitaria</span><strong style={{marginTop:8}}>E08768201</strong><span>Consulta sanitaria autorizada · <a href="/aviso-legal/" style={{textDecoration:"underline",color:"inherit"}}>Información legal</a></span></div>
           <div><strong>5,0 / 5</strong><span>27 reseñas en Google</span></div>
           <div><strong>Arenys de Mar</strong><span>Consulta presencial</span></div>
           <div><strong>Reserva online</strong><span>Disponibilidad en tiempo real</span></div>
