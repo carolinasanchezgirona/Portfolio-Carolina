@@ -314,6 +314,25 @@ function ChristmasPromotion() {
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
+  const catalan = pathname === "/ca" || pathname.startsWith("/ca/");
+  useEffect(()=>{
+    document.documentElement.lang = catalan ? "ca" : "es";
+    return ()=>{document.documentElement.lang="es";};
+  },[catalan]);
+
+  if (catalan) {
+    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"]];
+    const esPaths:Record<string,string>={"/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/"};
+    const current=pathname.endsWith("/")?pathname:pathname+"/";
+    return <div lang="ca" className="editorial-site global-shell catalan-shell">
+      <a className="skip-link" href="#contenido-principal">Ves al contingut principal</a>
+      <header className="catalan-header"><a className="brand" href="/ca/"><strong>Carolina Sánchez</strong><span>Psicòloga · Neuropsicòloga</span></a><a href={esPaths[current]||"/"} lang="es">Castellano</a><a className="editorial-btn editorial-btn-primary" href="/cita/">Demanar cita (ES)</a></header>
+      <nav className="catalan-nav" aria-label="Navegació principal">{links.map(([label,href])=><a key={href} href={href} aria-current={current===href?"page":undefined}>{label}</a>)}</nav>
+      <div id="contenido-principal" className="site-public-content" tabIndex={-1}>{children}</div>
+      <footer className="editorial-footer site-global-footer"><div className="editorial-wrap"><p><strong>Carolina Sánchez Girona</strong> · Psicòloga General Sanitària i neuropsicòloga · COPC 24892 · Registre sanitari E08768201</p><p>Carrer Barcelona 8, local, Arenys de Mar · <a href="mailto:contact@carolinasanchezgirona.com">contact@carolinasanchezgirona.com</a></p><div lang="es"><LegalLinks/></div></div></footer>
+      <aside className="site-crisis-note" aria-label="Informació per a situacions d’urgència"><div className="site-crisis-note-inner"><p>Aquesta consulta no ofereix atenció urgent. En una emergència, truca al <a href="tel:112">112</a>. En cas de risc o ideació suïcida, pots contactar amb el <a href="tel:024">024</a>.</p></div></aside>
+    </div>;
+  }
 
   if (isAdministrativeRoute(pathname)) {
     return <>{children}</>;
