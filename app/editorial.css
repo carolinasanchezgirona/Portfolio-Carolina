@@ -429,8 +429,8 @@
 }
 
 
-.resource-card-cover{margin:-28px -28px 22px;overflow:hidden;border-bottom:1px solid var(--e-line);border-radius:14px 14px 0 0;background:#f2f4f3}
-.resource-card-cover img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.resource-card-cover{box-sizing:border-box;aspect-ratio:4/5;padding:14px;margin:-28px -28px 22px;overflow:hidden;border-bottom:1px solid var(--e-line);border-radius:14px 14px 0 0;background:#f2f4f3}
+.resource-card-cover img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
 .resource-card-subtitle{margin:10px 0 0;color:var(--e-ink);font-size:.92rem;font-weight:600;line-height:1.5}
 .resource-buy-button{width:100%;margin-top:18px;border:0;cursor:pointer}
 .resource-buy-button:disabled{cursor:wait;opacity:.7}
