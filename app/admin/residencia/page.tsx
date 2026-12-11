@@ -23,7 +23,6 @@ import ResidenceOrganization from './organization';
 import {codeForAdmission} from './resident-code';
 import ResidentImport from './resident-import';
 import DomainGuidance from './domain-guidance';
-import AiClinicalReview from './ai-clinical-review';
 import CareReportEditor,{ReportPreview} from './care-report';
 import CareDiary,{DiaryEditor,DiaryBody} from './care-diary';
 import {entryTopics} from './care-documentation';
@@ -101,7 +100,7 @@ function ResidenceContent(){
  <nav className="res-clinical-shortcuts res-no-print" aria-label="Áreas clínicas del historial">{primaryTabs.map(([key,label])=><button key={key} type="button" disabled={busy} aria-pressed={tab===key||(key==='scales'&&tab==='assessments')} onClick={()=>switchTab(key)}>{label}</button>)}</nav>
  <details className="res-secondary-records res-no-print" open={['interviews','attendance','incidents','meetings','documents'].includes(tab)||undefined}><summary>Entrevistas, actividades y documentación</summary><label className="res-section-select">Otros registros del historial<select aria-label="Apartado del historial" disabled={busy} value={['interviews','attendance','incidents','meetings','documents'].includes(tab)?tab:''} onChange={e=>switchTab(e.target.value as Kind)}><option value="" disabled>Selecciona un apartado…</option>{sections.filter(s=>['interviews','attendance','incidents','meetings','documents'].includes(s.key)).map(s=><option value={s.key} key={s.key}>{s.title}</option>)}</select></label></details>
  {(tab==='scales'||tab==='assessments')&&<><nav className="res-assessment-tabs res-no-print" aria-label="Tipo de valoración"><button type="button" disabled={busy} aria-pressed={tab==='scales'} onClick={()=>switchTab('scales')}>Pruebas y evolución</button><button type="button" disabled={busy} aria-pressed={tab==='assessments'} onClick={()=>switchTab('assessments')}>Revisiones clínicas</button></nav><p className="res-help">Valoraciones iniciales, semestrales y extraordinarias. Próxima revisión: {nextReview(resident)||'Sin programar'}.</p></>}
- {tab==='goals'&&<AiClinicalReview records={resident.data.scales} onAdopt={adoptGoal}/>}
+
  {tab==='profile'?<form onSubmit={e=>{e.preventDefault();void save(resident);}}><fieldset disabled={busy}><div className="res-grid"><label>Código interno (automático)<input aria-label="Código interno" readOnly value={resident.code} placeholder="Indica centro y fecha de ingreso"/></label><label>Centro *<input aria-label="Centro de la ficha" required maxLength={200} value={resident.center} onChange={e=>change('center',e.target.value)}/></label><label>Estado<select aria-label="Estado del residente" value={resident.status} onChange={e=>change('status',e.target.value)}><option value="active">Activo</option><option value="archived">Archivado</option><option value="exitus">Exitus</option></select></label></div>
  {profileGroups.map((group,i)=><details className="res-profile-group" key={group.title} open={i<=1}><summary>{group.title}</summary><div className="res-grid">{group.fields.map(f=><FieldInput key={f[0]} field={f} value={resident.data.profile[f[0]]||''} onChange={v=>change(f[0],v)}/>)}</div></details>)}
  <details className="res-profile-group"><summary>Perfil clínico por dominios</summary><DomainGuidance records={resident.data.scales} onAdopt={adoptGoal}/></details>
