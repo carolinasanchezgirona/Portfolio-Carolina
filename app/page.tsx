@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import SocialLinks from "./components/social-links";
+import NextAvailability from "./components/next-availability";
 
 export const metadata: Metadata = {
   title: { absolute: "Psicóloga y neuropsicóloga en Arenys de Mar | Carolina Sánchez Girona" },
   description:
     "Psicóloga y neuropsicóloga en Arenys de Mar. Psicología para adultos, ansiedad, duelo, problemas de memoria y deterioro cognitivo. Presencial y online.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { es: "/", ca: "/ca/" } },
   openGraph: {
     title: "Carolina Sánchez Girona | Psicóloga y Neuropsicóloga",
     description:
@@ -45,6 +46,7 @@ export default function HomePage() {
               <span>Psicología 60 € · Neuropsicología 75 €</span>
               <span>Presencial y online</span>
             </div>
+            <NextAvailability />
           </div>
 
           <figure className="editorial-photo">
@@ -340,7 +342,7 @@ export default function HomePage() {
             <details><summary>¿Necesito un diagnóstico o informes previos?</summary><p>No. Si tienes informes relevantes puedes traerlos; no es necesario tener un diagnóstico para solicitar una primera visita.</p></details>
             <details><summary>¿Cuánto cuesta y cuándo se paga?</summary><p>Psicología: 60 €. Neuropsicología: 75 €. Ambas sesiones duran 60 minutos. No se cobra al reservar; las evaluaciones completas tienen presupuesto específico.</p></details>
             <details><summary>¿Puedo cambiar mi cita?</summary><p>Si necesitas cambiarla o cancelarla, avisa con al menos 24 horas. Los imprevistos se valoran individualmente.</p></details>
-            <a className="editorial-card-link" href="/psicologa-arenys-de-mar/">Cómo llegar y preparar la visita <Arrow /></a>
+            <a className="editorial-card-link" href="/psicologa-arenys-de-mar/">Cómo llegar <Arrow /></a><p><a className="editorial-card-link" href="/primera-visita/">Guía de la primera visita, para imprimir o guardar en PDF <Arrow /></a></p>
           </div>
         </div>
       </section>
