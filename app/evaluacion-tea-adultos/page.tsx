@@ -7,7 +7,7 @@ const baseUrl = "https://carolinasanchezgirona.com/evaluacion-tea-adultos/";
 export const metadata: Metadata = {
   title: "Evaluación de autismo (TEA) en adultos | Maresme",
   description: "Evaluación clínica del autismo (TEA) en adultos en Arenys de Mar: modalidad clínica diagnóstica y neuropsicológica ampliada, con informe y devolución.",
-  alternates: { canonical: "/evaluacion-tea-adultos/" },
+  alternates: { canonical: "/evaluacion-tea-adultos/", languages: { es: "/evaluacion-tea-adultos/", ca: "/ca/avaluacio-tea-adults/" } },
   openGraph: {
     title: "Evaluación del autismo (TEA) en adultos | Carolina Sánchez",
     description: "Dos modalidades de evaluación clínica del TEA adulto, con precio cerrado, informe y devolución.",

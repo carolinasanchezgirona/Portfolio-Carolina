@@ -321,8 +321,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   },[catalan]);
 
   if (catalan) {
-    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"]];
-    const esPaths:Record<string,string>={"/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/"};
+    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"],["Tarifes","/ca/tarifes-avaluacions/"]];
+    const esPaths:Record<string,string>={"/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/","/ca/avaluacio-tdah-adults/":"/evaluacion-tdah-adultos/","/ca/avaluacio-tea-adults/":"/evaluacion-tea-adultos/","/ca/avaluacio-altes-capacitats-adults/":"/evaluacion-altas-capacidades-adultos/","/ca/avaluacio-dislexia/":"/evaluacion-dislexia/","/ca/problemes-de-memoria/":"/problemas-de-memoria/","/ca/rehabilitacio-neuropsicologica/":"/rehabilitacion-neuropsicologica/","/ca/tarifes-avaluacions/":"/tarifas-evaluaciones/"};
     const current=pathname.endsWith("/")?pathname:pathname+"/";
     return <div lang="ca" className="editorial-site global-shell catalan-shell">
       <a className="skip-link" href="#contenido-principal">Ves al contingut principal</a>

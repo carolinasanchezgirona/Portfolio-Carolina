@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Problemas de memoria y olvidos",
   description:
     "Valoración neuropsicológica de problemas de memoria y olvidos en adultos para estudiar posibles cambios cognitivos. Consulta en Arenys de Mar.",
-  alternates: { canonical: "/problemas-de-memoria/" },
+  alternates: { canonical: "/problemas-de-memoria/", languages: { es: "/problemas-de-memoria/", ca: "/ca/problemes-de-memoria/" } },
   openGraph: {
     title: "Problemas de memoria y olvidos | Carolina Sánchez Girona",
     description:

@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Rehabilitación neuropsicológica en Arenys de Mar",
   description: "Rehabilitación neuropsicológica tras ictus, TCE u otras condiciones neurológicas: atención, memoria, funciones ejecutivas y autonomía.",
-  alternates: { canonical: "/rehabilitacion-neuropsicologica/" },
+  alternates: { canonical: "/rehabilitacion-neuropsicologica/", languages: { es: "/rehabilitacion-neuropsicologica/", ca: "/ca/rehabilitacio-neuropsicologica/" } },
   twitter: { card: "summary", title: "Rehabilitación neuropsicológica en Arenys de Mar | Carolina Sánchez", description: "Rehabilitación neuropsicológica tras ictus, TCE u otras condiciones neurológicas: atención, memoria, funciones ejecutivas y autonomía." },
   openGraph: {
     title: "Rehabilitación neuropsicológica en Arenys de Mar | Carolina Sánchez",
