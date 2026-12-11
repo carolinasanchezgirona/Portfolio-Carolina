@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title:"Tarifas de evaluaciones neuropsicológicas en adultos", description:"Modalidades y tarifas de referencia de evaluación neuropsicológica, TDAH, TEA y altas capacidades en adultos.", alternates:{canonical:"/tarifas-evaluaciones/"} };
+export const metadata: Metadata = { title:"Tarifas de evaluaciones neuropsicológicas en adultos", description:"Modalidades y tarifas de referencia de evaluación neuropsicológica, TDAH, TEA y altas capacidades en adultos.", alternates: { canonical: "/tarifas-evaluaciones/", languages: { es: "/tarifas-evaluaciones/", ca: "/ca/tarifes-avaluacions/" } } };
 const rates = [
   {name:"Evaluación neuropsicológica",items:[["Focalizada","350 €"],["Ampliada","500 €"]]},
   {name:"TDAH en adultos",items:[["Diagnóstica","450 €"],["Ampliada","600 €"]]},
