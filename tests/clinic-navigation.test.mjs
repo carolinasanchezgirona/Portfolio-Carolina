@@ -25,7 +25,7 @@ test("Navegación móvil fija y escritorio lateral, sin tapar contenido",()=>{
  assert.match(css,/@media\(max-width:800px\)/);
  assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom\)/);
- assert.match(css,/@media\(min-width:1000px\)/);
+ assert.match(css,/@media\(min-width:801px\)/);
 });
 
 test("mensajería retirada sin eliminar registros ni otros servicios",()=>{
