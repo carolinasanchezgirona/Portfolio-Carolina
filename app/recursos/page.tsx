@@ -18,38 +18,42 @@ export const metadata: Metadata = {
 export default function RecursosPage() {
   return (
     <main className="resources-page">
-      <section className="resources-hero">
+      <section className="resources-hero resources-hero-refined">
         <div className="editorial-wrap resources-hero-grid">
-          <div>
+          <div className="resources-hero-copy">
             <p className="editorial-eyebrow">Materiales propios · Psicología y neuropsicología</p>
-            <h1>Cuadernos y recursos de psicología y neuropsicología.</h1>
-            <p className="resources-lead">
-              Diseño materiales desde mi práctica clínica, con explicaciones claras,
-              ejercicios estructurados y una finalidad concreta. Sin sustituir una evaluación o intervención
-              profesional cuando sea necesaria.
-            </p>
-          </div>
-          <aside className="resources-hero-note">
-            <span>Biblioteca digital</span>
-            <p>
-              Los materiales se incorporan progresivamente. Encontrarás recursos de acceso gratuito y
-              cuadernos de pago, siempre identificados con claridad.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <section className="editorial-section" aria-label="Accesos rápidos"><div className="editorial-wrap editorial-actions"><a className="editorial-btn editorial-btn-primary" href="#destacados-title">Buscar materiales</a><a className="editorial-btn editorial-btn-secondary" href="#free-title">Recursos gratuitos</a><a className="editorial-btn editorial-btn-secondary" href="/articulos/">Buscar artículos</a></div></section>
-      <section className="editorial-section" aria-labelledby="newsletter-title">
-        <div className="editorial-wrap">
-          <div style={{background:"#EAF6FB",borderRadius:22,padding:"clamp(24px,4vw,46px)",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:24}}>
-            <div style={{maxWidth:650}}>
-              <p style={{fontSize:13,letterSpacing:".12em",fontWeight:700,color:"#145c63",marginBottom:12}}>RECURSOS GRATUITOS POR CORREO</p>
-              <h2 id="newsletter-title" style={{color:"#173A5E",fontFamily:"Georgia,serif",fontSize:"clamp(26px,3.5vw,38px)",margin:"0 0 12px"}}>¿Quieres recibir nuevos cuadernos y ejercicios?</h2>
-              <p style={{color:"#35516C",lineHeight:1.7,margin:0}}>Suscríbete para recibir recursos de psicología y neuropsicología y novedades de la consulta. Puedes darte de baja cuando quieras.</p>
+            <h1>Materiales para comprender, practicar y avanzar.</h1>
+            <p className="resources-lead">Diseño cuadernos, guías y ejercicios desde mi práctica clínica, con una finalidad concreta. Para personas adultas, familias y profesionales.</p>
+            <div className="editorial-actions resources-hero-actions">
+              <a className="editorial-btn editorial-btn-primary" href="#destacados-title">Explorar materiales <span aria-hidden="true">↗</span></a>
+              <a className="editorial-btn editorial-btn-secondary" href="#free-title">Ver recursos gratuitos</a>
             </div>
-            <a className="editorial-btn editorial-btn-primary" href="/suscribete/" style={{whiteSpace:"normal",textAlign:"center"}}>Quiero recibir recursos gratuitos →</a>
+            <div className="resources-hero-meta" aria-label="Características de los materiales">
+              <span>Recursos gratuitos y de pago</span><span>Descarga digital</span>
+            </div>
+            <a className="resources-hero-articles" href="/articulos/">Consultar artículos de divulgación →</a>
           </div>
+          <aside className="resources-hero-note" aria-labelledby="resources-library-title">
+            <span>Biblioteca digital · Carolina Sánchez</span>
+            <h2 id="resources-library-title">De la práctica clínica al papel.</h2>
+            <div className="resources-hero-tags" aria-label="Tipos de recursos">
+              <span>Cuadernos</span><span>Guías</span><span>Profesionales</span>
+            </div>
+            <div className="resources-hero-sample">
+              <div className="resources-hero-sample-sheet" aria-hidden="true">
+                <small>ESTIMULACIÓN COGNITIVA · 01</small>
+                <strong>Atención a dos reglas</strong>
+                <div className="resources-hero-sample-grid">{["A","4","C","8","E","6","R","O","2","T","5","U"].map((item,i)=><b key={i}>{item}</b>)}</div>
+                <i/><i/>
+              </div>
+              <div>
+                <p className="resources-hero-sample-label">Muestra gratuita</p>
+                <h3>Dos ejercicios imprimibles</h3>
+                <p>Atención y planificación, con criterios de corrección.</p>
+                <a href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Abrir la muestra →</a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -79,6 +83,19 @@ export default function RecursosPage() {
             </p>
           </div>
           <ResourcesCatalog />
+        </div>
+      </section>
+
+      <section className="editorial-section resources-newsletter-refined" aria-labelledby="newsletter-title">
+        <div className="editorial-wrap">
+          <div className="resources-newsletter-card">
+            <div className="resources-newsletter-copy">
+              <p className="editorial-section-eyebrow">RECURSOS GRATUITOS POR CORREO</p>
+              <h2 id="newsletter-title" >¿Quieres recibir nuevos cuadernos y ejercicios?</h2>
+              <p >Suscríbete para recibir recursos de psicología y neuropsicología y novedades de la consulta. Puedes darte de baja cuando quieras.</p>
+            </div>
+            <a className="editorial-btn editorial-btn-primary" href="/suscribete/" style={{whiteSpace:"normal",textAlign:"center"}}>Quiero recibir recursos gratuitos →</a>
+          </div>
         </div>
       </section>
 
