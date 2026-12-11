@@ -25,25 +25,21 @@ test('rejects wrong page counts, malformed grids and unrelated domains before pr
  const grid=proposal();Object.assign(grid.exercises[0],{domain:'Atención',kind:'grid',columns:3,cells:['A','B','C','D'],body:''});assert.throws(()=>materialFromAi(grid,{...brief(),domains:['Atención']}));
  grid.exercises[0].cells=['A','B','C','D','E','F'];assert.equal(materialFromAi(grid,{...brief(),domains:['Atención']}).data.exercises[0].cells.length,6);
 });
-test('private endpoint enforces authentication and identifier preflight without provider calls',async()=>{
- assert.equal((await residenceMaterialAi(new Request('https://example.org'),{},async()=>true)).status,405);
- assert.equal((await residenceMaterialAi(request(brief()),{},async()=>false)).status,401);
- assert.equal((await residenceMaterialAi(request(brief()),{},async()=>true)).status,503);
- assert.equal((await residenceMaterialAi(request({...brief(),notes:'Correo: test@example.org'}),{OPENAI_API_KEY:'TEST'},async()=>true)).status,422);
- assert.equal((await residenceMaterialAi(request({...brief(),aiInstructions:'x'.repeat(25000)}),{OPENAI_API_KEY:'TEST'},async()=>true)).status,413);
-});
-test('provider receives the exact instructions and settings; structured response is never auto-approved',async()=>{
- const original=globalThis.fetch;try{let calls=0;globalThis.fetch=async(url,init)=>{
-  calls++;assert.equal(url,'https://api.openai.com/v1/responses');const sent=JSON.parse(init.body);const input=JSON.parse(sent.input);
-  assert.equal(input.config.aiInstructions,brief().aiInstructions);assert.equal(sent.store,false);assert.equal(sent.text.format.strict,true);assert.equal(sent.model,'configured-model');assert.deepEqual(Object.keys(input),['config']);
-  return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify(proposal())}]}]});
- };const response=await residenceMaterialAi(request(brief()),{OPENAI_API_KEY:'TEST',OPENAI_TEXT_MODEL:'configured-model'},async()=>true);
- assert.equal(response.status,200);assert.equal(response.headers.get('Cache-Control'),'no-store');const data=await response.json();assert.equal(data.proposal.exercises.length,1);assert.equal(calls,1);assert.equal(JSON.stringify(data).includes('TEST'),false);
- }finally{globalThis.fetch=original;}
-});
-test('provider failure or invalid output returns a useful error and no partial material',async()=>{
- const original=globalThis.fetch;try{
-  globalThis.fetch=async()=>Response.json({error:'quota'},{status:429});assert.equal((await residenceMaterialAi(request(brief()),{OPENAI_API_KEY:'TEST'},async()=>true)).status,502);
-  globalThis.fetch=async()=>Response.json({status:'completed',output:[{content:[{type:'output_text',text:'{}'}]}]});const response=await residenceMaterialAi(request(brief()),{OPENAI_API_KEY:'TEST'},async()=>true);assert.equal(response.status,502);assert.equal('proposal' in await response.json(),false);
+test('retired endpoint returns 410 without reading data, authenticating or calling any provider',async()=>{
+ const original=globalThis.fetch;
+ let calls=0,auth=0,reads=0;
+ try{
+  globalThis.fetch=async()=>{calls++;throw Error('Network calls forbidden');};
+  for(const path of ['/api/residence/material-generate','/api/residence/material-generate/']){
+   for(const method of ['GET','POST']){
+    const req=new Request('https://example.org'+path,{method,...(method==='POST'?{body:JSON.stringify({config:brief()})}:{})});
+    req.text=async()=>{reads++;throw Error('Body must not be read');};
+    const response=await residenceMaterialAi(req,{OPENAI_API_KEY:'TEST'},async()=>{auth++;return true;});
+    assert.equal(response.status,410);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    assert.match((await response.json()).error,/desactivada/);
+   }
+  }
+  assert.equal(calls,0);assert.equal(auth,0);assert.equal(reads,0);
  }finally{globalThis.fetch=original;}
 });
