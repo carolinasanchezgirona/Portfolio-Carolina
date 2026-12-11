@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Evaluación neuropsicológica en Arenys de Mar",
   description:
     "Evaluación neuropsicológica en Arenys de Mar de memoria, atención, lenguaje, funciones ejecutivas y funcionamiento cotidiano.",
-  alternates: { canonical: "/evaluacion-neuropsicologica/" },
+  alternates: { canonical: "/evaluacion-neuropsicologica/", languages: { es: "/evaluacion-neuropsicologica/", ca: "/ca/avaluacio-neuropsicologica/" } },
   twitter: { card: "summary", title: "Evaluación neuropsicológica en Arenys de Mar | Carolina Sánchez", description: "Evaluación neuropsicológica en Arenys de Mar de memoria, atención, lenguaje, funciones ejecutivas y funcionamiento cotidiano." },
   openGraph: {
     title: "Evaluación neuropsicológica en Arenys de Mar | Carolina Sánchez",
