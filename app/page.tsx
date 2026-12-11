@@ -225,19 +225,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="editorial-section" id="entre-sesiones-publico" aria-labelledby="entre-sesiones-publico-title">
-        <div className="editorial-wrap">
-          <div className="editorial-section-head">
-            <p className="editorial-section-eyebrow">Continuidad asistencial</p>
-            <h2 id="entre-sesiones-publico-title">Tu proceso también continúa entre sesiones.</h2>
-            <p>Entre Sesiones es un espacio personal para acceder a los materiales y ejercicios que acordamos en consulta, cuando forman parte de tu plan de trabajo. Complementa las sesiones, no las sustituye.</p>
-          </div>
-          <div className="editorial-actions">
-            <a className="editorial-btn editorial-btn-secondary" href="/mi-espacio/">Acceder a Mi espacio <Arrow /></a>
-            <a className="editorial-card-link" href="/recursos/">Explorar los recursos públicos →</a>
-          </div>
-        </div>
-      </section>
 
       <section className="editorial-section editorial-reviews" aria-labelledby="google-reviews-title">
         <div className="editorial-wrap editorial-reviews-grid">
