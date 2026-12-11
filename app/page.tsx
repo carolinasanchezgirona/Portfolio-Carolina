@@ -28,22 +28,22 @@ const Arrow = () => <span aria-hidden="true">↗</span>;
 export default function HomePage() {
   return (
     <main className="editorial-site">
-      <section className="editorial-hero" id="inicio">
+      <section className="editorial-hero home-editorial-hero" id="inicio">
         <div className="editorial-wrap editorial-hero-grid">
           <div className="editorial-hero-copy">
-            <p className="editorial-eyebrow">Carolina Sánchez · Psicología sanitaria y neuropsicología</p>
-            <h1>Psicóloga sanitaria y neuropsicóloga en Arenys de Mar.</h1>
-            <p className="editorial-hero-statement">Entender lo que te ocurre para saber cómo avanzar.</p>
+            <h1 className="home-professional-heading">Psicóloga sanitaria y neuropsicóloga en Arenys de Mar</h1>
+            <p className="editorial-hero-statement home-emotional-heading">Entender lo que te ocurre.<br /><em>Encontrar cómo avanzar.</em></p>
             <p className="editorial-lead">
-              Si estás atravesando dificultades emocionales o te preocupan tu memoria, tu atención o los cambios cognitivos de un familiar, podemos valorar qué está ocurriendo y cómo abordarlo. Atención a personas adultas y familias.
+              Atención psicológica y neuropsicológica especializada para personas adultas y familias. Un espacio para comprender el malestar emocional y los cambios en la memoria y la atención.
             </p>
             <div className="editorial-actions">
               <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad <Arrow /></a>
               <a className="editorial-btn editorial-btn-secondary" href="#orientador">No sé qué consulta necesito</a>
             </div>
             <div className="editorial-meta" aria-label="Información práctica">
+              <span>Psicología <strong>60 €</strong></span>
+              <span>Neuropsicología <strong>75 €</strong></span>
               <span>60 minutos</span>
-              <span>Psicología 60 € · Neuropsicología 75 €</span>
               <span>Presencial y online</span>
             </div>
             <NextAvailability />
@@ -56,7 +56,7 @@ export default function HomePage() {
               alt="Carolina Sánchez, psicóloga y neuropsicóloga"
               width={720}
               height={1080}
-              sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 900px) 520px, 360px"
+              sizes="(max-width: 680px) calc(100vw - 48px), (max-width: 900px) 360px, 420px"
               quality={82}
               priority
               fetchPriority="high"
