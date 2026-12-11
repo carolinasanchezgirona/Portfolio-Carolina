@@ -28,7 +28,7 @@ test("reorganized portal does not expose the retired preparation form or a broke
   assert.doesNotMatch(portalMarkup, /src="\/session-prep\.js\?v=/);
   assert.match(portalMarkup, /data-space-panel="today"/);
   assert.match(portalMarkup, /data-space-panel="therapy"/);
-  assert.match(portalMarkup, /PortalPatientMessages/);
+  assert.doesNotMatch(portalMarkup, /PortalPatientMessages/);
   assert.doesNotMatch(home, /#space-session-prep/);
 });
 
