@@ -13,7 +13,7 @@ test("El menú conserva las rutas y las agrupa por función sin duplicarlas", ()
   for(const label of ["Clínica y evaluación","Organización y seguimiento","Gestión y difusión","Acceso y herramientas"]) {
     assert.ok(page.includes(label), label);
   }
-  for(const path of ["/admin/","/admin/agenda/","/admin/clinica/?panel=1&view=patients","/admin/clinica/?panel=1","/admin/clinica/protocolos/","/admin/clinica/documentacion/","/admin/clinica/materiales-externos/","/admin/tareas/","/admin/residencia/","/admin/notificaciones/","/admin/economia/","/admin/articulos/","/admin/recursos/","/admin/marketing/"]) {
+  for(const path of ["/admin/","/admin/agenda/","/admin/clinica/?panel=1&view=patients","/admin/clinica/?panel=1","/admin/clinica/protocolos/","/admin/clinica/documentacion/","/admin/tareas/","/admin/residencia/","/admin/notificaciones/","/admin/economia/","/admin/articulos/","/admin/recursos/","/admin/marketing/"]) {
     assert.ok(page.includes(path), path);
   }
   assert.match(page,/className="admin-nav-search"/);
@@ -73,3 +73,5 @@ test("La búsqueda filtra enlaces, abre grupos y restablece su estado al vaciar"
 });
 
 test("No vuelve a aparecer el acceso de mensajería retirada",()=>{assert.ok(!shared.includes("/admin/mensajes/"));});
+
+test("Biblioteca independiente retirada de todos los menús",()=>{for(const markup of [page,shared,clinic])assert.ok(!markup.includes("/admin/clinica/materiales-externos/"));});
