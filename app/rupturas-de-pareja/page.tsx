@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Psicóloga para rupturas de pareja | Arenys de Mar",
   description:
     "Atención psicológica para rupturas, separación y duelo afectivo en adultos. Consulta individualizada en Arenys de Mar y online.",
-  alternates: { canonical: "/rupturas-de-pareja/" },
+  alternates: { canonical: "/rupturas-de-pareja/", languages: { es: "/rupturas-de-pareja/", ca: "/ca/ruptures-de-parella/" } },
   openGraph: {
     title: "Rupturas de pareja | Carolina Sánchez Girona",
     description:
