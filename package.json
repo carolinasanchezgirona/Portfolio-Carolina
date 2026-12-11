@@ -6,7 +6,8 @@
     "dev": "next dev",
     "prebuild": "node scripts/vendor-pdfjs.mjs && node scripts/build-assessment-price-pdf.mjs && node scripts/build-consultoria-price-pdf.mjs",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "postbuild": "node scripts/check-catalan-export.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.5",
