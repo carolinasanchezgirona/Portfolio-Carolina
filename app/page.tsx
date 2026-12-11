@@ -328,10 +328,10 @@ export default function HomePage() {
             <h2 id="first-visit-home-title">¿Cómo será nuestra primera sesión?</h2>
             <figure className="editorial-first-visit-photo">
               <Image
-                src="/consulta-carolina-sanchez-despacho.webp"
-                alt="Interior de la consulta de psicología y neuropsicología de Carolina Sánchez"
-                width={900}
-                height={600}
+                src="/consulta-carolina-sanchez-sala-espera.webp"
+                alt="Sala de espera de la consulta de Carolina Sánchez en Arenys de Mar"
+                width={1086}
+                height={1448}
                 sizes="(max-width: 900px) calc(100vw - 36px), 45vw"
                 loading="lazy"
               />
