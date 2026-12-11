@@ -29,3 +29,24 @@ test("accepts ordinary anonymised clinical notes", () => {
     containsDirectPatientIdentifiers(candidate), false, candidate
   );
 });
+
+// Regression: clinical AI is unavailable even to old cached client versions.
+test("clinical generative AI routes are retired, editorial and manual workflows retained", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  const worker = read("worker.ts");
+  assert.match(worker, /normalizedAiPath\.startsWith\("\/api\/clinical\/"\)/);
+  assert.match(worker, /normalizedAiPath === "\/api\/residence\/clinical-analysis"/);
+  assert.match(worker, /normalizedAiPath === "\/api\/residence\/material-generate"/);
+  assert.match(worker, /La IA clínica está desactivada[^\n]*410/);
+  assert.doesNotMatch(worker, /return (?:clinicalStructureRequest|clinicalTreatmentSuggestionRequest|clinicalDiagnosticSuggestionRequest|clinicalNeuroVisualImageRequest|clinicalMaterialDraftRequest|clinicalMaterialEnrichRequest|residenceClinicalAnalysis|residenceMaterialAi)\(request/);
+  assert.match(worker, /return editorialRequest\(request, env, "content"\)/);
+  const page = read("app/admin/clinica/page.tsx");
+  assert.doesNotMatch(page, /<Script src="\/clinical-smart-intake\.js/);
+  assert.match(page, /hidden disabled id="clinic-material-ai-create"/);
+  assert.match(page, /hidden disabled id="clinic-material-ai-enrich"/);
+  assert.match(page, /Guardar y enviar al paciente/);
+  assert.doesNotMatch(read("app/admin/residencia/page.tsx"), /<AiClinicalReview/);
+  assert.match(read("app/admin/residencia/material-factory.tsx"), /Generar con plantillas/);
+  assert.doesNotMatch(read("public/clinic-neuro-materials.js"), /fetch\("\/api\/clinical\/visual-image"/);
+});

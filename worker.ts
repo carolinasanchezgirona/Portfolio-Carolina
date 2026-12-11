@@ -2584,6 +2584,12 @@ export default {
     if (url.pathname === "/api/patient-portal/file" || url.pathname === "/api/patient-portal/file/") return handlePatientPortalFile(request, env);
     if (url.pathname === "/api/patient-portal/logout" || url.pathname === "/api/patient-portal/logout/") return handlePatientPortalLogout(request, env);
 
+    // Clinical generative AI retired at the owner's request. Do not read the body or call a provider.
+    const normalizedAiPath = url.pathname.replace(/\/+$/, "");
+    if (normalizedAiPath === "/api/clinical" || normalizedAiPath.startsWith("/api/clinical/") ||
+        normalizedAiPath === "/api/residence/clinical-analysis" || normalizedAiPath === "/api/residence/material-generate") {
+      return editorialJson({ error: "La IA clínica está desactivada. La edición manual permanece disponible." }, 410);
+    }
     if (url.pathname === "/api/editorial/status" || url.pathname === "/api/editorial/status/") {
       if (request.method !== "GET") return editorialJson({ error: "Método no permitido." }, 405);
       if (!await verifyEditorialOwner(request)) return editorialJson({ error: "Sesión no autorizada." }, 401);
@@ -2595,14 +2601,6 @@ export default {
     if (url.pathname === "/api/editorial/generate" || url.pathname === "/api/editorial/generate/") return editorialRequest(request, env, "content");
     if (url.pathname === "/api/editorial/image" || url.pathname === "/api/editorial/image/") return editorialRequest(request, env, "image");
     if (url.pathname === "/api/residence/organization-document" || url.pathname === "/api/residence/organization-document/") return residenceOrganizationDocument(request, verifyEditorialOwner);
-    if (url.pathname === "/api/residence/material-generate" || url.pathname === "/api/residence/material-generate/") return residenceMaterialAi(request, env, verifyEditorialOwner);
-    if (url.pathname === "/api/residence/clinical-analysis" || url.pathname === "/api/residence/clinical-analysis/") return residenceClinicalAnalysis(request, env);
-    if (url.pathname === "/api/clinical/structure" || url.pathname === "/api/clinical/structure/") return clinicalStructureRequest(request, env);
-    if (url.pathname === "/api/clinical/treatment-suggestion" || url.pathname === "/api/clinical/treatment-suggestion/") return clinicalTreatmentSuggestionRequest(request, env);
-    if (url.pathname === "/api/clinical/diagnostic-suggestion" || url.pathname === "/api/clinical/diagnostic-suggestion/") return clinicalDiagnosticSuggestionRequest(request, env);
-    if (url.pathname === "/api/clinical/visual-image" || url.pathname === "/api/clinical/visual-image/") return clinicalNeuroVisualImageRequest(request, env);
-    if (url.pathname === "/api/clinical/material-draft" || url.pathname === "/api/clinical/material-draft/") return clinicalMaterialDraftRequest(request, env);
-    if (url.pathname === "/api/clinical/material-enrich" || url.pathname === "/api/clinical/material-enrich/") return clinicalMaterialEnrichRequest(request, env);
     return env.ASSETS.fetch(request);
   },
   async scheduled(_event: unknown, env: Env, ctx: { waitUntil(promise: Promise<void>): void }): Promise<void> {

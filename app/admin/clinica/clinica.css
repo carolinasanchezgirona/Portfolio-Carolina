@@ -1622,3 +1622,6 @@ body.clinic-report-page-open{overflow:auto!important}
 @media(max-width:440px){
  #clinic-patient-list .clinic-directory-data{grid-template-columns:minmax(0,1fr)}
 }
+
+/* IA clínica retirada: conservar los identificadores internos de controles antiguos sin mostrarlos. */
+#clinic-material-ai-create,#clinic-material-ai-enrich,#clinic-smart-intake,#clinic-smart-launcher{display:none!important}
