@@ -13,7 +13,7 @@ async function walk(dir){
  return found;
 }
 const files=await walk(join(root,"ca"));
-assert.ok(files.length>=28,"Se esperan al menos 28 páginas catalanas");
+assert.ok(files.length>=32,"Se esperan al menos 32 páginas catalanas");
 for(const file of files){
  let html=await readFile(file,"utf8");
  assert.match(html,/<html\b[^>]*\blang="(?:es|ca)"/i,file);
