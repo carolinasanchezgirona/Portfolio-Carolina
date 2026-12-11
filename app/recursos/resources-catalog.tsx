@@ -49,6 +49,10 @@ export default function ResourcesCatalog() {
   const [resources, setResources] = useState<Resource[] | null>(null);
   const [buyingId, setBuyingId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
+  const [audience, setAudience] = useState("all");
+  const [price, setPrice] = useState("all");
 
   useEffect(() => {
     const select = "id,title,slug,subtitle,description,category,audience,format_label,price_cents,featured,cover_url,cover_alt";
@@ -112,11 +116,28 @@ export default function ResourcesCatalog() {
     );
   }
 
+  const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const visible = resources.filter(resource =>
+    (category === "all" || resource.category === category) &&
+    (audience === "all" || resource.audience === audience || resource.audience === "general") &&
+    (price === "all" || (price === "free" ? resource.price_cents === 0 : resource.price_cents > 0)) &&
+    terms.every(term => normalize([resource.title,resource.subtitle,resource.description,resource.format_label].filter(Boolean).join(" ")).includes(term))
+  );
   return (
     <>
+      <div className="resource-filter-panel" aria-label="Filtros de materiales">
+        <label>Buscar materiales<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Ej. memoria, ansiedad" autoComplete="off" maxLength={100}/></label>
+        <label>Área<select value={category} onChange={event=>setCategory(event.target.value)}><option value="all">Todas</option><option value="psicologia">Psicología</option><option value="neuropsicologia">Neuropsicología</option><option value="profesionales">Profesionales</option></select></label>
+        <label>Destinatario<select value={audience} onChange={event=>setAudience(event.target.value)}><option value="all">Todos</option><option value="pacientes">Pacientes</option><option value="familias">Familias</option><option value="profesionales">Profesionales</option></select></label>
+        <label>Precio<select value={price} onChange={event=>setPrice(event.target.value)}><option value="all">Todos</option><option value="free">Gratuitos</option><option value="paid">De pago</option></select></label>
+        <button type="button" onClick={()=>{setQuery("");setCategory("all");setAudience("all");setPrice("all");}}>Limpiar filtros</button>
+      </div>
+      <p role="status" aria-live="polite">{visible.length === 1 ? "1 material encontrado" : visible.length + " materiales encontrados"}.</p>
+      {!visible.length && <p>No hay materiales que coincidan. Prueba otros filtros.</p>}
       {message ? <p className="resources-catalog-message" role="status">{message}</p> : null}
       <div className="resources-grid">
-        {resources.map((resource) => (
+        {visible.map((resource) => (
           <article key={resource.id} className="resource-card">
             {resource.cover_url ? (
               <div className="resource-card-cover">
@@ -144,7 +165,7 @@ export default function ResourcesCatalog() {
             <p className="resource-card-copy">{resource.description}</p>
             <div className="resource-card-meta">
               <span>{resource.format_label}</span>
-              <strong>{euro(resource.price_cents)}</strong>
+              <strong>{resource.price_cents === 0 ? "Gratuito" : euro(resource.price_cents)}</strong>
             </div>
             {resource.price_cents === 0 ? (
               <a className="editorial-btn editorial-btn-primary resource-buy-button" href={`/api/resources/free-download?slug=${encodeURIComponent(resource.slug)}`}>Descargar gratis</a>
