@@ -48,13 +48,23 @@ export default function AdminClinicaPage() {
         </header>
 
         <nav className="clinic-tabs clinic-navigation" aria-label="Navegación principal de gestión clínica">
-          <button id="clinic-view-today" className="active" type="button" aria-current="page"><ClinicIcon name="today" /><span className="clinic-nav-label">Hoy</span></button>
+          <button id="clinic-view-today" className="active" type="button" aria-current="page"><ClinicIcon name="today" /><span className="clinic-nav-label">Inicio</span></button>
           <a className="clinic-nav-link" href="/admin/agenda/"><ClinicIcon name="agenda" /><span className="clinic-nav-label">Agenda</span></a>
-          <a className="clinic-nav-link" href="/admin/mensajes/"><ClinicIcon name="messages" /><span className="clinic-nav-label">Mensajes de pacientes</span></a>
           <a className="clinic-nav-link" href="/admin/notificaciones/"><ClinicIcon name="bell" /><span className="clinic-nav-label">Centro de avisos</span></a>
           <button id="clinic-view-patients" type="button"><ClinicIcon name="patients" /><span className="clinic-nav-label">Pacientes</span></button>
+          <div className="clinic-sidebar-direct">
+            <p className="clinic-more-heading">Trabajo clínico</p>
+            <a className="clinic-more-item" href="/admin/clinica/informes/"><ClinicIcon name="pending" /> Informes y valoraciones</a>
+            <a className="clinic-more-item" href="/admin/clinica/protocolos/"><ClinicIcon name="pending" /> Protocolos clínicos</a>
+            <a className="clinic-more-item" href="/admin/clinica/materiales-externos/"><ClinicIcon name="pending" /> Biblioteca clínica</a>
+            <a className="clinic-more-item" href="/admin/clinica/documentacion/"><ClinicIcon name="pending" /> Documentación</a>
+            <p className="clinic-more-heading">Organización</p>
+            <a className="clinic-more-item" href="/admin/residencia/"><ClinicIcon name="patients" /> Residencia</a>
+            <a className="clinic-more-item" href="/admin/tareas/"><ClinicIcon name="pending" /> Tareas y notas</a>
+            <a className="clinic-more-item" href="/admin/economia/"><ClinicIcon name="pending" /> Economía</a>
+          </div>
           <details className="clinic-more-menu">
-            <summary><ClinicIcon name="more" /><span className="clinic-nav-label">Más</span></summary>
+            <summary><ClinicIcon name="more" /><span className="clinic-nav-label">Herramientas</span></summary>
             <div className="clinic-more-panel">
               <p className="clinic-more-heading">Clínica y evaluación</p>
               <a className="clinic-more-item" href="/admin/clinica/protocolos/">Protocolos clínicos</a>
@@ -102,18 +112,28 @@ export default function AdminClinicaPage() {
             <div>
               <p className="clinic-eyebrow">Dememoria</p>
               <h2>Pacientes</h2>
-              <p className="clinic-section-description">Directorio de pacientes, datos de contacto y próximas citas.</p>
+              <p className="clinic-section-description">Directorio clínico, búsquedas rápidas y próximas citas.</p>
             </div>
-            <div className="clinic-patients-actions">
+            <div className="clinic-patients-primary">
+              <button id="clinic-new-patient" className="clinic-primary" type="button">+ Nuevo paciente</button>
+              <PatientBulkImport />
+              <a className="clinic-secondary" href="/admin/clinica/informes/">Informes</a>
+              <a className="clinic-secondary" href="/admin/agenda/">Agenda</a>
+            </div>
+          </div>
+          <div className="clinic-directory-summary" aria-label="Resumen del directorio">
+            <article><span>Activos</span><strong id="clinic-directory-active">—</strong></article>
+            <article><span>Próximas citas (7 días)</span><strong id="clinic-directory-upcoming">—</strong></article>
+            <article><span>Citas pendientes (7 días)</span><strong id="clinic-directory-pending">—</strong></article>
+            <article><span>Archivados</span><strong id="clinic-directory-archived">—</strong></article>
+          </div>
+          <div className="clinic-patients-actions">
               <div className="clinic-search-field">
                 <span className="clinic-search-icon" aria-hidden="true">⌕</span>
                 <input id="clinic-patient-search" aria-label="Buscar pacientes" type="search" placeholder="Buscar por nombre, código, teléfono o correo" autoComplete="off" />
               </div>
               <label className="clinic-archived-toggle"><input id="clinic-show-directory" type="checkbox" /> Mostrar todos los pacientes</label>
               <label className="clinic-archived-toggle"><input id="clinic-show-archived" type="checkbox" /> Mostrar archivados</label>
-              <button id="clinic-new-patient" className="clinic-primary" type="button">+ Nuevo paciente</button>
-              <PatientBulkImport />
-            </div>
           </div>
           <p className="clinic-inline-info">Las fichas usan el número propio de Dememoria. Los datos de agendas externas se conservan sin importar números de historia ajenos.</p>
           <div id="clinic-patient-list" className="clinic-patient-list" />
@@ -881,7 +901,7 @@ export default function AdminClinicaPage() {
       <Script src="/clinic-neuro-weekly-composer.js?v=20261010-logic-4" strategy="afterInteractive" />
       <Script src="/clinic-neuro-catalog-browser.js?v=20261010-catalog-2" strategy="afterInteractive" />
       <Script src="/clinic-import-activity.js?v=20261018-1" strategy="afterInteractive" />
-      <Script src="/admin-clinica.js?v=20261211-manual" strategy="afterInteractive" />
+      <Script src="/admin-clinica.js?v=20261211-directory" strategy="afterInteractive" />
       <Script src="/clinic-portal-email-delivery.js?v=20261203-1" strategy="afterInteractive" />
       <Script src="/admin-clinica-audit-fixes.js?v=20260915-1" strategy="afterInteractive" />
       <Script src="/clinic-readable-history.js?v=20261116-direct-edit-1" strategy="afterInteractive" />
