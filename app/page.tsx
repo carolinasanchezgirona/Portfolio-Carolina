@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SocialLinks from "./components/social-links";
 import NextAvailability from "./components/next-availability";
+import HomeBlog from "./components/home-blog";
 
 export const metadata: Metadata = {
   title: { absolute: "Psicóloga y neuropsicóloga en Arenys de Mar | Carolina Sánchez Girona" },
@@ -254,6 +255,8 @@ export default function HomePage() {
           </article>
         </div>
       </section>
+
+      <HomeBlog />
 
       <section className="editorial-section editorial-reviews" aria-labelledby="google-reviews-title">
         <div className="editorial-wrap editorial-reviews-grid">
