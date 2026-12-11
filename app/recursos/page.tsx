@@ -38,18 +38,13 @@ export default function RecursosPage() {
             <div className="resources-hero-tags" aria-label="Tipos de recursos">
               <span>Cuadernos</span><span>Guías</span><span>Profesionales</span>
             </div>
-            <div className="resources-hero-sample">
-              <div className="resources-hero-sample-sheet" aria-hidden="true">
-                <small>ESTIMULACIÓN COGNITIVA · 01</small>
-                <strong>Atención a dos reglas</strong>
-                <div className="resources-hero-sample-grid">{["A","4","C","8","E","6","R","O","2","T","5","U"].map((item,i)=><b key={i}>{item}</b>)}</div>
-                <i/><i/>
-              </div>
+            <div className="resources-hero-sample resources-hero-real-cover">
+              <img className="resources-hero-cover-image" src="/recursos-navidades-con-sentido-portada.svg" alt="Portada de Navidades con sentido" width="220" height="312" decoding="async" />
               <div>
-                <p className="resources-hero-sample-label">Muestra gratuita</p>
-                <h3>Dos ejercicios imprimibles</h3>
-                <p>Atención y planificación, con criterios de corrección.</p>
-                <a href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Abrir la muestra →</a>
+                <p className="resources-hero-sample-label">Recurso gratuito · PDF</p>
+                <h3>Navidades con sentido</h3>
+                <p>Actividades para personas con demencia. Guía de 70 páginas.</p>
+                <a href="#recursos-gratuitos">Ver el recurso →</a>
               </div>
             </div>
           </aside>
@@ -57,8 +52,7 @@ export default function RecursosPage() {
       </section>
 
       <section className="editorial-section resources-free resources-feature-visual" id="recursos-gratuitos" aria-labelledby="navidades-con-sentido-title">
-        <div className="editorial-wrap resources-feature-grid">
-          <figure className="resources-feature-cover"><img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Actividades navideñas con sentido, por Carolina Sánchez" width="220" height="312" loading="lazy" decoding="async" /></figure>
+        <div className="editorial-wrap resources-feature-grid resources-feature-text-only">
           <div className="resources-feature-copy">
             <p className="editorial-section-eyebrow">Nuevo recurso gratuito · Neuropsicología</p>
             <h2 id="navidades-con-sentido-title">Navidades con sentido</h2>
