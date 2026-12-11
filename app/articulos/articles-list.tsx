@@ -45,6 +45,7 @@ export default function ArticlesList({ articles, category = "all" }: { articles:
             <a data-category="psicologia" className={category === "psicologia" ? "active" : undefined} aria-current={category === "psicologia" ? "page" : undefined} href="/articulos/categoria/psicologia/">Psicología</a>
             {showNeuroCategory ? <a data-category="neuropsicologia" className={category === "neuropsicologia" ? "active" : undefined} aria-current={category === "neuropsicologia" ? "page" : undefined} href="/articulos/categoria/neuropsicologia/">Neuropsicología</a> : null}
           </div>
+          <div className="public-search"><label htmlFor="articles-search">Buscar artículos</label><input id="articles-search" type="search" placeholder="Ej. memoria, ansiedad, duelo" autoComplete="off" maxLength={100} /><p id="articles-search-status" role="status" aria-live="polite" /></div>
         </div>
 
         <p id="articles-status" className="articles-empty" role="status" hidden={articles.length > 0}>
@@ -56,7 +57,7 @@ export default function ArticlesList({ articles, category = "all" }: { articles:
             const summary = article.subtitle || article.excerpt || "";
             const minutes = readingMinutes(article.content);
             return (
-              <article key={article.id} data-article-category={article.category} className={`articles-card${article.featured ? " featured" : ""}`}>
+              <article key={article.id} data-article-category={article.category} data-article-tags={(article.tags || []).join(" ")} className={`articles-card${article.featured ? " featured" : ""}`}>
                 {article.image_url ? (
                   <a className="articles-card-image" href={href} aria-label={`Leer ${article.title}`}>
                     <img src={article.image_url} alt={article.image_alt || ""} loading="lazy" decoding="async" />
@@ -77,7 +78,7 @@ export default function ArticlesList({ articles, category = "all" }: { articles:
           })}
         </section>
       </div>
-      <Script src="/articles-public.js?v=20261106-seo-cleanup" strategy="afterInteractive" />
+      <Script src="/articles-public.js?v=20261211-search" strategy="afterInteractive" />
     </main>
   );
 }
