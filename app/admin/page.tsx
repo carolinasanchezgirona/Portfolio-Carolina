@@ -47,7 +47,6 @@ const adminMenuGroups: AdminMenuGroup[] = [
       { href: "/admin/clinica/?panel=1", icon: "clinical", label: "Gestión clínica", keywords: "historia consulta terapia seguimiento informes" },
       { href: "/admin/clinica/informes/", icon: "clinical", label: "Informes y valoraciones" },
       { href: "/admin/clinica/protocolos/", icon: "clinical", label: "Protocolos clínicos", keywords: "evaluación neuropsicología adultos infantil pruebas batería" },
-      { href: "/admin/clinica/materiales-externos/", icon: "resources", label: "Biblioteca clínica", keywords: "cuadernos ejercicios material pacientes" },
       { href: "/admin/clinica/documentacion/", icon: "resources", label: "Documentación", keywords: "consentimientos documentos entrevistas informes" },
     ]
   },
