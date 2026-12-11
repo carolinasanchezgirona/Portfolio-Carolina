@@ -33,6 +33,66 @@ const data:CatalanPageData={
     [
       "Neuropsicologia",
       "/ca/neuropsicologia/"
+    ],
+    [
+      "Ansietat i preocupació",
+      "/ca/ansietat/"
+    ],
+    [
+      "Rumiació i pensaments repetitius",
+      "/ca/rumiacio/"
+    ],
+    [
+      "Atacs de pànic",
+      "/ca/atacs-de-panic/"
+    ],
+    [
+      "Depressió i estat d’ànim",
+      "/ca/depressio/"
+    ],
+    [
+      "Dol i pèrdues",
+      "/ca/dol/"
+    ],
+    [
+      "Ruptures de parella",
+      "/ca/ruptures-de-parella/"
+    ],
+    [
+      "Límits i relacions difícils",
+      "/ca/limits-i-relacions/"
+    ],
+    [
+      "Autoestima i autocrítica",
+      "/ca/autoestima/"
+    ],
+    [
+      "Perfeccionisme i autoexigència",
+      "/ca/perfeccionisme/"
+    ],
+    [
+      "Estrès i sobrecàrrega",
+      "/ca/estres/"
+    ],
+    [
+      "Insomni i dificultats per dormir",
+      "/ca/insomni/"
+    ],
+    [
+      "Canvis vitals i adaptació",
+      "/ca/canvis-vitals/"
+    ],
+    [
+      "Ansietat social i por al ridícul",
+      "/ca/ansietat-social/"
+    ],
+    [
+      "TOC, obsessions i compulsions",
+      "/ca/toc/"
+    ],
+    [
+      "Trauma psicològic i estrès posttraumàtic",
+      "/ca/trauma-psicologic/"
     ]
   ]
 };

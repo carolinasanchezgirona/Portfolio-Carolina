@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Insomnio y problemas de sueño",
   description: "Atención psicológica para insomnio, dificultad para conciliar o mantener el sueño y preocupación por no dormir. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/insomnio-y-dificultades-para-dormir/" },
+  alternates: { canonical: "/insomnio-y-dificultades-para-dormir/", languages: { es: "/insomnio-y-dificultades-para-dormir/", ca: "/ca/insomni/" } },
   openGraph: {
     title: "Insomnio y dificultades para dormir | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar hábitos de sueño, activación, preocupación nocturna y factores que mantienen el insomnio.",

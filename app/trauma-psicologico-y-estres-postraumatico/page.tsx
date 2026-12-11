@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Trauma psicológico y estrés postraumático",
   description: "Atención psicológica para secuelas traumáticas, recuerdos intrusivos, evitación e hipervigilancia. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/trauma-psicologico-y-estres-postraumatico/" },
+  alternates: { canonical: "/trauma-psicologico-y-estres-postraumatico/", languages: { es: "/trauma-psicologico-y-estres-postraumatico/", ca: "/ca/trauma-psicologic/" } },
   openGraph: {
     title: "Trauma psicológico y estrés postraumático | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar secuelas de experiencias traumáticas, evitación, hipervigilancia y recuerdos intrusivos.",

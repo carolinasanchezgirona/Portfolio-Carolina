@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Psicóloga para ansiedad en Arenys de Mar y Maresme",
   description:
     "Psicóloga para ansiedad en adultos en Arenys de Mar y Maresme, con atención presencial y online. Preocupación, anticipación, evitación y síntomas físicos.",
-  alternates: { canonical: "/ansiedad/" },
+  alternates: { canonical: "/ansiedad/", languages: { es: "/ansiedad/", ca: "/ca/ansietat/" } },
   openGraph: {
     title: "Psicóloga para ansiedad en Arenys de Mar y Maresme | Carolina Sánchez Girona",
     description: "Atención psicológica para ansiedad en adultos en Arenys de Mar, Maresme y online.",

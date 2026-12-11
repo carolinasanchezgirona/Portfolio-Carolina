@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Cambios vitales y adaptación",
   description: "Atención psicológica para cambios vitales, transiciones, adaptación a nuevas etapas y sensación de desbordamiento. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/cambios-vitales-y-adaptacion/" },
+  alternates: { canonical: "/cambios-vitales-y-adaptacion/", languages: { es: "/cambios-vitales-y-adaptacion/", ca: "/ca/canvis-vitals/" } },
   openGraph: {
     title: "Cambios vitales y adaptación | Carolina Sánchez Girona",
     description: "Psicología sanitaria para afrontar transiciones, cambios importantes, incertidumbre y adaptación a nuevas etapas vitales.",

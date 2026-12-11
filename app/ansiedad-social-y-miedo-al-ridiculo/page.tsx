@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Ansiedad social en Arenys de Mar",
   description: "Atención psicológica para ansiedad social, miedo al juicio, vergüenza y evitación de situaciones sociales. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/ansiedad-social-y-miedo-al-ridiculo/" },
+  alternates: { canonical: "/ansiedad-social-y-miedo-al-ridiculo/", languages: { es: "/ansiedad-social-y-miedo-al-ridiculo/", ca: "/ca/ansietat-social/" } },
   openGraph: {
     title: "Ansiedad social y miedo a hacer el ridículo | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar miedo al juicio, vergüenza, evitación y seguridad en situaciones sociales.",

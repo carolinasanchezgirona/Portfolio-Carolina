@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Psicóloga para ataques de pánico | Arenys de Mar",
   description:
     "Atención psicológica para ataques de pánico y miedo a nuevas crisis en adultos en Arenys de Mar y online. Evaluación clínica e intervención basada en evidencia.",
-  alternates: { canonical: "/ataques-de-panico/" },
+  alternates: { canonical: "/ataques-de-panico/", languages: { es: "/ataques-de-panico/", ca: "/ca/atacs-de-panic/" } },
   openGraph: {
     title: "Ataques de pánico | Carolina Sánchez Girona",
     description:

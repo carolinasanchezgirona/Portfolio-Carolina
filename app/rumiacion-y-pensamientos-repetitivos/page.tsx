@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Rumiación y pensamientos repetitivos",
   description: "Atención psicológica para rumiación, sobrepensar y pensamientos repetitivos que generan ansiedad o bajo estado de ánimo. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/rumiacion-y-pensamientos-repetitivos/" },
+  alternates: { canonical: "/rumiacion-y-pensamientos-repetitivos/", languages: { es: "/rumiacion-y-pensamientos-repetitivos/", ca: "/ca/rumiacio/" } },
   openGraph: {
     title: "Rumiación y pensamientos repetitivos | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar sobrepensamiento, preocupación repetitiva y dificultad para desconectar mentalmente.",

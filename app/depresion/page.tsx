@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Psicóloga para depresión en Arenys de Mar",
   description:
     "Atención psicológica para depresión, apatía y bajo estado de ánimo en adultos en Arenys de Mar y online. Evaluación clínica e intervención individualizada.",
-  alternates: { canonical: "/depresion/" },
+  alternates: { canonical: "/depresion/", languages: { es: "/depresion/", ca: "/ca/depressio/" } },
   openGraph: {
     title: "Depresión y bajo estado de ánimo | Carolina Sánchez Girona",
     description:
