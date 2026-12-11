@@ -13,14 +13,16 @@ tomorrow.setUTCHours(10,0,0,0);
 const starts_at=tomorrow.toISOString(), ends_at=new Date(tomorrow.getTime()+3600000).toISOString();
 try{
  for(const width of [360,768,1440]){
-  const context=await browser.newContext({viewport:{width,height:900},locale:"es-ES"});
+  const context=await browser.newContext({viewport:{width,height:900},locale:"es-ES",serviceWorkers:"block"});
   await context.route("**/*",async route=>{
    const url=new URL(route.request().url());
    if(url.origin===origin)return route.continue();
-   if(url.pathname.endsWith("/rpc/get_public_appointment_starts"))return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify([{starts_at,ends_at}])});
-   if(url.pathname.endsWith("/rpc/quote_booking_promo"))return route.fulfill({status:200,contentType:"application/json",body:"0"});
+   const headers={"access-control-allow-origin":origin,"access-control-allow-methods":"POST,GET,OPTIONS","access-control-allow-headers":"apikey,content-type,authorization"};
+   if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers});
+   if(url.pathname.endsWith("/rpc/get_public_appointment_starts"))return route.fulfill({status:200,headers,contentType:"application/json",body:JSON.stringify([{starts_at,ends_at}])});
+   if(url.pathname.endsWith("/rpc/quote_booking_promo"))return route.fulfill({status:200,headers,contentType:"application/json",body:"0"});
    if(url.pathname.includes("create_public_booking_quick")){errors.push("Unexpected reservation submission");return route.abort();}
-   if(url.pathname.includes("digital_resources"))return route.fulfill({status:200,contentType:"application/json",body:"[]"});
+   if(url.pathname.includes("digital_resources"))return route.fulfill({status:200,headers,contentType:"application/json",body:"[]"});
    return route.abort();
   });
   const page=await context.newPage();
