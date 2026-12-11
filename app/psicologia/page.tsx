@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Terapia psicológica para adultos en Arenys de Mar y online",
   description:
     "Terapia psicológica para adultos en Arenys de Mar y online. Ansiedad, depresión, duelo, relaciones, estrés y autoestima. Reserva tu primera visita.",
-  alternates: { canonical: "/psicologia/" },
+  alternates: { canonical: "/psicologia/", languages: { es: "/psicologia/", ca: "/ca/psicologia/" } },
   twitter: { card: "summary", title: "Terapia psicológica para adultos en Arenys de Mar y online | Carolina Sánchez", description: "Terapia psicológica para adultos en Arenys de Mar y online. Ansiedad, depresión, duelo, relaciones, estrés y autoestima. Reserva tu primera visita." },
   openGraph: {
     title: "Terapia psicológica para adultos en Arenys de Mar y online | Carolina Sánchez",
