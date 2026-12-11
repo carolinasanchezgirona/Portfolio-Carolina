@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Evaluación del TDAH en adultos en Arenys de Mar y Maresme",
   description:
     "Evaluación de TDAH adulto en Arenys de Mar. Dos modalidades clínicas, con sesiones de evaluación, informe y devolución incluidos.",
-  alternates: { canonical: "/evaluacion-tdah-adultos/" },
+  alternates: { canonical: "/evaluacion-tdah-adultos/", languages: { es: "/evaluacion-tdah-adultos/", ca: "/ca/avaluacio-tdah-adults/" } },
   openGraph: {
     title: "Evaluación del TDAH en adultos | Carolina Sánchez",
     description:
