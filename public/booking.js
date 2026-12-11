@@ -195,6 +195,8 @@
     const service = SERVICES[serviceCodeValue()];
     if (els.selectedServiceName) els.selectedServiceName.textContent = service.label;
     if (els.selectedServicePrice) els.selectedServicePrice.textContent = `${displayPrice().toLocaleString(locale)} €`;
+    const firstPrice = els.first?.querySelector(".first-slot-price");
+    if (firstPrice) firstPrice.textContent = `${state.duration} ${ca ? "minuts" : "minutos"} · ${displayPrice().toLocaleString(locale)} €`;
     updateSelectionSummary();
   }
 
@@ -248,7 +250,8 @@
     }
     els.status.textContent = "Primera cita disponible";
     const label = document.createElement("span");
-    label.textContent = `${state.duration} ${ca ? "minuts" : "minutos"} · ${SERVICES[serviceCodeValue()].price} €`;
+    label.className = "first-slot-price";
+    label.textContent = `${state.duration} ${ca ? "minuts" : "minutos"} · ${displayPrice().toLocaleString(locale)} €`;
     els.first?.append(slotButton(state.slots[0], "first-slot-button"), label);
     if (els.first) els.first.hidden = false;
     if (els.toggle) els.toggle.hidden = false;

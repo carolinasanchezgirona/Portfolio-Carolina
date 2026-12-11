@@ -1,0 +1,72 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
+const origin="http://127.0.0.1:4173";
+const output="audit-public";
+await mkdir(output,{recursive:true});
+const browser=await chromium.launch({headless:true});
+const report=[];
+const errors=[];
+const routes=["/","/psicologia/","/neuropsicologia/","/articulos/","/recursos/","/primera-visita/","/cita/","/ca/","/ca/psicologia/","/ca/cita/"];
+const tomorrow=new Date(Date.now()+86400000);
+tomorrow.setUTCHours(10,0,0,0);
+const starts_at=tomorrow.toISOString(), ends_at=new Date(tomorrow.getTime()+3600000).toISOString();
+try{
+ for(const width of [360,768,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},locale:"es-ES",serviceWorkers:"block"});
+  await context.route("**/*",async route=>{
+   const url=new URL(route.request().url());
+   if(url.origin===origin)return route.continue();
+   const headers={"access-control-allow-origin":origin,"access-control-allow-methods":"POST,GET,OPTIONS","access-control-allow-headers":"apikey,content-type,authorization"};
+   if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers});
+   if(url.pathname.endsWith("/rpc/get_public_appointment_starts"))return route.fulfill({status:200,headers,contentType:"application/json",body:JSON.stringify([{starts_at,ends_at}])});
+   if(url.pathname.endsWith("/rpc/quote_booking_promo"))return route.fulfill({status:200,headers,contentType:"application/json",body:"0"});
+   if(url.pathname.includes("create_public_booking_quick")){errors.push("Unexpected reservation submission");return route.abort();}
+   if(url.pathname.includes("digital_resources"))return route.fulfill({status:200,headers,contentType:"application/json",body:"[]"});
+   return route.abort();
+  });
+  const page=await context.newPage();
+  for(const path of routes){
+   const label=width+"-"+(path.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"inicio");
+   try{
+    const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});
+    assert.equal(response?.status(),200,path);
+    await page.locator("h1").first().waitFor({state:"visible"});
+    await page.waitForTimeout(600);
+    const reject=page.getByRole("button",{name:/^(Rechazar|Rebutjar)$/});
+    if(await reject.isVisible())await reject.click();
+    assert.equal(await page.locator("h1").count(),1,"H1 count");
+    const geometry=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang}));
+    assert.equal(geometry.lang,path.startsWith("/ca/")?"ca":"es");
+    const result={path,width,overflow:Math.max(0,geometry.scrollWidth-geometry.viewport),checks:[]};
+    if(path==="/"){
+      const nav=width===1440?page.locator(".site-global-nav .site-nav-group").first():page.locator(".site-mobile-nav");
+      await nav.locator("summary").first().click();
+      if(width!==1440)await nav.locator(".site-mobile-nav-section summary").first().click();
+      const link=nav.getByRole("link",{name:"Psicología sanitaria",exact:true});
+      await link.waitFor({state:"visible"});
+      result.checks.push("service navigation");
+      await page.screenshot({path:output+"/"+label+"-menu.png"});
+      await nav.locator("summary").first().click();
+    }
+    if(path.endsWith("/cita/")){
+      await page.locator(".first-slot-button").waitFor({state:"visible"});
+      await page.locator('input[name="service_code"][value="neuropsicologia"]').check();
+      assert.match(await page.locator("#selected-service-price").innerText(),/75/);
+      assert.match(await page.locator(".first-slot-price").innerText(),/75/);
+      await page.locator(".first-slot-button").click();
+      assert.equal(await page.locator("#booking-submit").isEnabled(),true);
+      assert.match(await page.locator("#selection-summary").innerText(),/75/);
+      await page.locator("#toggle-calendar").click();
+      await page.locator(".calendar-day.has-slots").first().waitFor({state:"visible"});
+      result.checks.push("mock availability, neuropsychology price, selection, calendar; no submission");
+    }
+    await page.screenshot({path:output+"/"+label+".png"});
+    report.push(result);
+   }catch(error){errors.push(label+": "+error.message);await page.screenshot({path:output+"/"+label+"-error.png"}).catch(()=>{});}
+  }
+  await context.close();
+ }
+}finally{await browser.close();await writeFile(output+"/report.json",JSON.stringify({report,errors},null,2));}
+console.log(JSON.stringify({report,errors},null,2));
+if(errors.length)process.exitCode=1;

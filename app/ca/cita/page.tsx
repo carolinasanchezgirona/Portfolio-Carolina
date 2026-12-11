@@ -128,7 +128,7 @@ export default function BookingPage() {
 
       <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicòloga</p><p>Consulta de Psicologia Sanitària i Neuropsicologia</p><nav className="site-legal-links" aria-label="Informació legal"><a href="/ca/avis-legal/">Avís legal</a><a href="/ca/privacitat/">Privacitat</a><a href="/ca/galetes/">Galetes</a></nav></div><div><p>Arenys de Mar · Atenció en línia</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
-      <Script src="/booking.js?v=20261211-ca" strategy="afterInteractive" />
+      <Script src="/booking.js?v=20261211-price" strategy="afterInteractive" />
       <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
       <Script src="/pwa.js?v=20261211-ca" strategy="afterInteractive" />
     </main>

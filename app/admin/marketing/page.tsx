@@ -3,12 +3,18 @@ import { useEffect, useState } from "react";
 import AdminWorkspaceNav from "../workspace-nav";
 import PromoCampaigns from "./promo-campaigns";
 type Stats = {connected?:boolean; list_found?:boolean; subscriber_count?:number|null; error?:string};
-type BookingCounts = { total: number; first: number; activeFirst: number; completedFirst: number; truncated: boolean };
+type BookingCounts = { total: number; first: number; activeFirst: number; completedFirst: number; cancelledFirst: number; noShowFirst: number; pendingFirst: number; onlineFirst: number; unknownSource: number; truncated: boolean };
+type BookingRow = {patient_type?:string;status?:string;created_by_admin?:boolean|null};
+function summarizeBookings(data:BookingRow[]):BookingCounts {
+ const rows=data.slice(0,1000); const first=rows.filter(r=>r.patient_type==="new");
+ return {total:rows.length,first:first.length,activeFirst:first.filter(r=>!["cancelled","canceled"].includes(r.status||"")).length,completedFirst:first.filter(r=>r.status==="completed").length,cancelledFirst:first.filter(r=>["cancelled","canceled"].includes(r.status||"")).length,noShowFirst:first.filter(r=>r.status==="no_show").length,pendingFirst:first.filter(r=>["confirmed","pending","rescheduled"].includes(r.status||"")).length,onlineFirst:first.filter(r=>r.created_by_admin===false).length,unknownSource:first.filter(r=>typeof r.created_by_admin!=="boolean").length,truncated:data.length>=1000};
+}
 const sessionKey = "dememoria_admin_session";
 export default function MarketingPage(){
  const [stats,setStats]=useState<Stats|null>(null);
  const [state,setState]=useState("Comprobando acceso…");
  const [bookingCounts,setBookingCounts]=useState<BookingCounts|null>(null);
+ const [previousCounts,setPreviousCounts]=useState<BookingCounts|null>(null);
  const [bookingStatus,setBookingStatus]=useState("Consultando primeras visitas…");
  useEffect(()=>{
   const load=async()=>{
@@ -32,20 +38,19 @@ export default function MarketingPage(){
        const saved=sessionStorage.getItem(sessionKey);
        const session=saved?JSON.parse(saved):null;
        if(!session?.access_token){if(live)setBookingStatus("Inicia sesión para consultar las reservas.");return;}
-       const from=new Date(Date.now()-30*24*60*60*1000).toISOString();
-       const query=new URLSearchParams({select:"patient_type,status,created_at",created_at:"gte."+from,order:"created_at.desc",limit:"1001"});
-       const response=await fetch("https://grgyvdxkjdstdyumdfyg.supabase.co/rest/v1/appointment_bookings?"+query.toString(),{
-         headers:{apikey:"sb_publishable_b2MRfP0bPti87V2FXCzHGw_Y9vvcbii",Authorization:"Bearer "+session.access_token},
-         cache:"no-store"
-       });
-       if(!response.ok)throw new Error("No se pueden consultar las reservas.");
-       const data=await response.json();
-       if(!Array.isArray(data))throw new Error("Respuesta no válida.");
-       if(!live)return;
-       const rows=data.slice(0,1000) as Array<{patient_type?:string;status?:string}>;
-       const first=rows.filter(r=>r.patient_type==="new");
-       const active=first.filter(r=>!["cancelled","canceled"].includes(r.status||""));
-       setBookingCounts({total:rows.length,first:first.length,activeFirst:active.length,completedFirst:first.filter(r=>r.status==="completed").length,truncated:data.length>1000});
+       const now=Date.now(); const day=86400000;
+       const loadPeriod=async(start:number,end:number)=>{
+         const query=new URLSearchParams({select:"patient_type,status,created_at,created_by_admin",created_at:"gte."+new Date(start).toISOString(),order:"created_at.desc",limit:"1001"});
+         query.append("created_at","lt."+new Date(end).toISOString());
+         const response=await fetch("https://grgyvdxkjdstdyumdfyg.supabase.co/rest/v1/appointment_bookings?"+query.toString(),{
+           headers:{apikey:"sb_publishable_b2MRfP0bPti87V2FXCzHGw_Y9vvcbii",Authorization:"Bearer "+session.access_token},cache:"no-store"
+         });
+         if(!response.ok)throw Error("No se pueden consultar las reservas.");
+         const data=await response.json(); if(!Array.isArray(data))throw Error("Respuesta no válida.");
+         return summarizeBookings(data);
+       };
+       const [current,previous]=await Promise.all([loadPeriod(now-30*day,now),loadPeriod(now-60*day,now-30*day)]);
+       if(!live)return; setBookingCounts(current);setPreviousCounts(previous);
        setBookingStatus("");
      }catch{if(live)setBookingStatus("No se ha podido cargar el recuento de reservas. Comprueba tu sesión.");}
    };
@@ -74,6 +79,10 @@ export default function MarketingPage(){
    ["Solicitudes de primera visita",bookingCounts?.first],
    ["Primeras citas no canceladas",bookingCounts?.activeFirst],
    ["Primeras visitas realizadas",bookingCounts?.completedFirst],
+   ["Primeras citas pendientes o programadas",bookingCounts?.pendingFirst],
+   ["Primeras citas canceladas",bookingCounts?.cancelledFirst],
+   ["Primeras citas no presentadas",bookingCounts?.noShowFirst],
+   ["Primeras reservas no creadas por administración",bookingCounts?.onlineFirst],
    ["Todas las reservas",bookingCounts?.total]
  ].map(([label,value])=><div key={String(label)} style={{padding:17,borderRadius:12,background:"var(--admin-soft)"}}>
    <p style={{fontSize:14,margin:0}}>{label}</p>
@@ -81,8 +90,10 @@ export default function MarketingPage(){
  </div>)}
  </div>
  {bookingStatus?<p role="status" style={{color:"#9e4e43"}}>{bookingStatus}</p>:null}
- {bookingCounts?.truncated?<p role="note" style={{color:"#9e4e43"}}>Hay más de 1.000 registros; esta vista muestra solo los 1.000 más recientes.</p>:null}
- <p style={{color:"var(--admin-muted)",lineHeight:1.6,fontSize:14}}>«Primera visita» se basa en la opción elegida al reservar. «Realizada» depende de que la cita esté marcada como completada en la agenda.</p>
+ {bookingCounts?.truncated?<p role="note" style={{color:"#9e4e43"}}>Se alcanzó el límite de 1.000 registros; el recuento puede estar incompleto.</p>:null}
+ {bookingCounts&&previousCounts&&!bookingCounts.truncated&&!previousCounts.truncated?<div style={{marginTop:20}}><h3>Comparación con los 30 días anteriores</h3><div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",textAlign:"left"}}><thead><tr><th scope="col">Indicador</th><th scope="col">Actual</th><th scope="col">Anterior</th><th scope="col">Diferencia</th></tr></thead><tbody>{([["Solicitudes de primera visita","first"],["Realizadas","completedFirst"],["Canceladas","cancelledFirst"],["No presentadas","noShowFirst"],["No creadas por administración","onlineFirst"]] as const).map(([label,key])=><tr key={key}><th scope="row" style={{padding:"10px 6px"}}>{label}</th><td>{bookingCounts[key]}</td><td>{previousCounts[key]}</td><td>{bookingCounts[key]-previousCounts[key]>0?"+":""}{bookingCounts[key]-previousCounts[key]}</td></tr>)}</tbody></table></div><p style={{fontSize:14,color:"var(--admin-muted)"}}>Se agrupan por fecha de creación de la reserva, no por fecha de asistencia. Las citas de la cohorte reciente pueden seguir pendientes; no es una comparación de tasas de asistencia definitivas.</p></div>:null}
+ {bookingCounts?.unknownSource?<p style={{fontSize:14}}>Origen administrativo desconocido en {bookingCounts.unknownSource} primeras reservas.</p>:null}
+ <p style={{color:"var(--admin-muted)",lineHeight:1.6,fontSize:14}}>«Primera visita» se basa en la opción elegida al reservar. «Realizada» depende de que la cita esté marcada como completada en la agenda. «No creada por administración» describe el campo de origen de la reserva, no identifica el canal publicitario.</p>
  </section>
  <section style={{margin:"26px 0",padding:"22px",border:"1px solid var(--admin-soft)",borderRadius:16,background:"#fff"}}>
  <h2 style={{margin:"0 0 8px",fontSize:21}}>¿En qué parte de la reserva se pierden visitas?</h2>
