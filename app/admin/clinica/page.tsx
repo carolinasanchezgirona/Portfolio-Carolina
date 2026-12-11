@@ -56,7 +56,6 @@ export default function AdminClinicaPage() {
             <p className="clinic-more-heading">Trabajo clínico</p>
             <a className="clinic-more-item" href="/admin/clinica/informes/"><ClinicIcon name="pending" /> Informes y valoraciones</a>
             <a className="clinic-more-item" href="/admin/clinica/protocolos/"><ClinicIcon name="pending" /> Protocolos clínicos</a>
-            <a className="clinic-more-item" href="/admin/clinica/materiales-externos/"><ClinicIcon name="pending" /> Biblioteca clínica</a>
             <a className="clinic-more-item" href="/admin/clinica/documentacion/"><ClinicIcon name="pending" /> Documentación</a>
             <p className="clinic-more-heading">Organización</p>
             <a className="clinic-more-item" href="/admin/residencia/"><ClinicIcon name="patients" /> Residencia</a>
@@ -69,7 +68,6 @@ export default function AdminClinicaPage() {
               <p className="clinic-more-heading">Clínica y evaluación</p>
               <a className="clinic-more-item" href="/admin/clinica/protocolos/">Protocolos clínicos</a>
               <a className="clinic-more-item" href="/admin/clinica/informes/">Informes y valoraciones</a>
-              <a className="clinic-more-item" href="/admin/clinica/materiales-externos/">Biblioteca clínica · materiales</a>
               <a className="clinic-more-item" href="/admin/clinica/documentacion/">Documentación</a>
               <p className="clinic-more-heading">Organización y seguimiento</p>
               <a className="clinic-more-item" href="/admin/tareas/">Tareas y notas</a>
@@ -709,7 +707,6 @@ export default function AdminClinicaPage() {
           <label className="clinic-material-context">Objetivo o contexto para personalizar <span>(sin nombres ni datos identificativos, solo profesional)</span><textarea id="clinic-exercise-rationale" rows={2} placeholder="¿Qué se busca trabajar? ¿Qué apoyos, límites o preferencias hay que contemplar?" /></label>
           <div className="clinic-material-picker">
             <div className="clinic-material-picker-heading"><strong>2 · Empieza por una ficha de la biblioteca o por la IA</strong><p>Buscar no modifica los materiales existentes hasta que decidas guardarlos.</p></div>
-            <a className="clinic-secondary" href="/admin/clinica/materiales-externos/" style={{ display: "inline-flex", alignItems: "center", textDecoration: "none", marginBottom: 12 }}>¿Ya tienes un cuaderno o ficha? Subir material externo →</a>
             <label>Buscar en la biblioteca
               <input id="clinic-material-search" type="search" placeholder="Buscar por título, proceso o tipo…" autoComplete="off" />
             </label>
