@@ -21,10 +21,10 @@ export default function RecursosPage() {
       <section className="resources-hero">
         <div className="editorial-wrap resources-hero-grid">
           <div>
-            <p className="editorial-eyebrow">Recursos · Psicología y neuropsicología</p>
-            <h1>Materiales para comprender, practicar y avanzar entre sesiones.</h1>
+            <p className="editorial-eyebrow">Materiales propios · Psicología y neuropsicología</p>
+            <h1>Cuadernos y recursos de psicología y neuropsicología.</h1>
             <p className="resources-lead">
-              Cuadernos y herramientas prácticas elaborados desde la práctica clínica, con explicaciones claras,
+              Diseño materiales desde mi práctica clínica, con explicaciones claras,
               ejercicios estructurados y una finalidad concreta. Sin sustituir una evaluación o intervención
               profesional cuando sea necesaria.
             </p>
