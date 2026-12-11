@@ -55,6 +55,7 @@ const serviceGroups = [
   { label: "Servicios especializados", links: [
     {href:"/consultoria-neuropsicologica-juridica/",label:"Consultoría neuropsicológica"},
     {href:"/residencias/",label:"Residencias y centros"},
+    {href:"/profesionales-y-centros/",label:"Colaboración profesional"},
   ]},
 ];
 const servicePaths = serviceGroups.flatMap(group => group.links.map(link => link.href));
@@ -98,6 +99,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
         </details>
         <a href="/como-trabajo/" aria-current={currentPage("/como-trabajo/")}>Cómo trabajo</a>
         <a href="/sobre-mi/" aria-current={currentPage("/sobre-mi/")}>Sobre mí</a>
+        <a href="/ca/" lang="ca" aria-label="Informació en català">Català</a>
       </nav>
 
       <div className="site-header-actions">
@@ -125,6 +127,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
             </details>
             <a href="/como-trabajo/" aria-current={currentPage("/como-trabajo/")}>Cómo trabajo</a>
             <a href="/sobre-mi/" aria-current={currentPage("/sobre-mi/")}>Sobre mí</a>
+            <a href="/ca/" lang="ca">Informació en català</a>
             <a className="site-mobile-patient" href="/mi-espacio/">Mi espacio · Acceso de pacientes</a>
             <a className="site-mobile-booking" href="/cita/">Pedir cita</a>
             <a className="site-mobile-whatsapp" href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp (externo)</a>
@@ -156,7 +159,7 @@ function SiteFooter() {
         <div className="site-footer-intro">
           <p className="editorial-footer-brand">Carolina Sánchez | Psicóloga</p>
           <p>Psicóloga General Sanitaria · Neuropsicóloga</p>
-          <p>Col·legiada COPC núm. 24892</p>
+          <p>Col·legiada COPC núm. 24892</p><p>Registro sanitario: E08768201</p>
           <p>Consulta de Psicología Sanitaria y Neuropsicología</p>
           <p>Arenys de Mar · Atención presencial y online</p>
         </div>
@@ -185,6 +188,9 @@ function SiteFooter() {
           <p className="site-footer-heading">Consulta</p>
           <a href="/sobre-mi/">Sobre mí</a>
           <a href="/como-trabajo/">Cómo trabajo</a>
+          <a href="/primera-visita/">Guía de primera visita</a>
+          <a href="/profesionales-y-centros/">Profesionales y centros</a>
+          <a href="/ca/" lang="ca">Informació en català</a>
           <a href="/recursos/">Recursos y materiales</a>
           <a href="/articulos/">Artículos</a>
           <a href="/mi-espacio/">Mi espacio</a>

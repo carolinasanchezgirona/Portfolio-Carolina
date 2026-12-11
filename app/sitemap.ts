@@ -12,6 +12,9 @@ export const dynamic = "force-static";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: homepageLastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/ca/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/primera-visita/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${base}/profesionales-y-centros/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/tarifas-evaluaciones/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/psicologa-arenys-de-mar/`, lastModified: new Date("2026-11-07T08:00:00+01:00"), changeFrequency: "monthly", priority: 0.95 },
     { url: `${base}/psicologa-maresme/`, lastModified: new Date("2026-11-05T00:00:00+01:00"), changeFrequency: "monthly", priority: 0.9 },
