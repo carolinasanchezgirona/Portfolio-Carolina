@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Estrés y sobrecarga | Psicóloga en Arenys de Mar",
   description: "Atención psicológica para estrés, sobrecarga, agotamiento y dificultad para desconectar. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/estres-y-sobrecarga/" },
+  alternates: { canonical: "/estres-y-sobrecarga/", languages: { es: "/estres-y-sobrecarga/", ca: "/ca/estres/" } },
   openGraph: {
     title: "Estrés y sobrecarga | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar agotamiento, exceso de demandas, dificultad para parar y recuperación de equilibrio.",
