@@ -124,3 +124,6 @@
 .legal-page .legal-table-wrap{max-width:100%;overflow-x:auto}
 .legal-page .legal-document{overflow-wrap:anywhere}
 @media(max-width:680px){.legal-page .legal-document :is(th,td){padding:9px;font-size:.875rem;line-height:1.55}.legal-page .legal-document h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1}}
+
+/* Enlaces integrados en prosa: señal visual independiente del color (WCAG 1.4.1). */
+.legal-page .legal-document :is(p,li,td,nav) a:not(.legal-quick-sign):not(.editorial-btn){color:#304750!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:3px}
