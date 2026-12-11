@@ -107,3 +107,5 @@
 }
 @media(max-width:1099px){.admin-workspace-nav{flex-wrap:wrap}}
 @media(max-width:800px){.admin-workspace-nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+@media(min-width:801px) and (max-width:1099px){.admin-workspace-nav{display:flex;flex-wrap:wrap;max-width:100%}.admin-workspace-nav>a,.admin-workspace-nav>details>summary{min-width:0;flex:1 1 auto}}
