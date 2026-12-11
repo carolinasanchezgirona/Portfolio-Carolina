@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Autoestima, inseguridad y autocrítica",
   description: "Atención psicológica para baja autoestima, autocrítica intensa, inseguridad y dificultad para valorarse. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/autoestima-y-autocritica/" },
+  alternates: { canonical: "/autoestima-y-autocritica/", languages: { es: "/autoestima-y-autocritica/", ca: "/ca/autoestima/" } },
   openGraph: {
     title: "Autoestima y autocrítica | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar inseguridad, autoexigencia, comparación y una relación más flexible con uno mismo.",
