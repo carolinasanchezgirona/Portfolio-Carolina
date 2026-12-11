@@ -32,14 +32,13 @@ export default function HomePage() {
           <div className="editorial-hero-copy">
             <p className="editorial-eyebrow">Carolina Sánchez · Psicología sanitaria y neuropsicología</p>
             <h1>Psicóloga sanitaria y neuropsicóloga en Arenys de Mar.</h1>
-            <p className="editorial-hero-statement">Comprender qué te ocurre es el primer paso para abordarlo.</p>
+            <p className="editorial-hero-statement">Entender lo que te ocurre para saber cómo avanzar.</p>
             <p className="editorial-lead">
-              Ofrezco atención psicológica y neuropsicológica a personas adultas y familias. Combino
-              evaluación clínica, intervención y orientación práctica adaptadas a cada situación.
+              Si estás atravesando dificultades emocionales o te preocupan tu memoria, tu atención o los cambios cognitivos de un familiar, podemos valorar qué está ocurriendo y cómo abordarlo. Atención a personas adultas y familias.
             </p>
             <div className="editorial-actions">
-              <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir cita <Arrow /></a>
-              <a className="editorial-btn editorial-btn-secondary" href="#como-trabajo">Cómo trabajo</a>
+              <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad <Arrow /></a>
+              <a className="editorial-btn editorial-btn-secondary" href="#orientador">No sé qué consulta necesito</a>
             </div>
             <div className="editorial-meta" aria-label="Información práctica">
               <span>60 minutos</span>
@@ -136,6 +135,23 @@ export default function HomePage() {
       </section>
 
 
+      <section className="editorial-section" id="orientador" aria-labelledby="orientador-title">
+        <div className="editorial-wrap">
+          <div className="editorial-section-head">
+            <p className="editorial-section-eyebrow">Encuentra tu punto de partida</p>
+            <h2 id="orientador-title">¿Por dónde empezamos?</h2>
+            <p>Elige la situación que mejor se aproxima a lo que estás buscando. No necesitas tener un diagnóstico ni explicar aquí tu motivo de consulta.</p>
+          </div>
+          <div className="captacion-grid two">
+            <article className="captacion-card"><h3>Me preocupa mi bienestar emocional</h3><p>Ansiedad, tristeza, relaciones, duelo, estrés o autoestima.</p><a href="/psicologia/">Conocer la atención psicológica →</a><p><a href="/cita/">Consultar horarios de psicología →</a></p></article>
+            <article className="captacion-card"><h3>Me preocupa mi memoria o atención</h3><p>Olvidos, dificultades cognitivas o cambios en el funcionamiento diario.</p><a href="/neuropsicologia/">Conocer neuropsicología →</a><p><a href="/cita/#neuropsicologia">Consultar horarios de neuropsicología →</a></p></article>
+            <article className="captacion-card"><h3>Me preocupa la memoria de un familiar</h3><p>Cómo actuar ante cambios cognitivos, pérdida de autonomía o una demencia.</p><a href="/familiares-y-cuidadores-de-personas-con-demencia/">Orientación a familiares y cuidadores →</a></article>
+            <article className="captacion-card"><h3>No sé qué tipo de consulta necesito</h3><p>Si tienes dudas, puedes consultar cómo funciona la primera visita. Las dificultades de atención y organización pueden tener diferentes causas.</p><a href="#primera-visita">Preparar la primera visita →</a><p><a href="/orientacion-tdah-tea-adultos/">Dudas sobre TDAH, TEA u otras explicaciones →</a></p></article>
+          </div>
+          <p className="captacion-disclaimer">Esta guía facilita la navegación; no realiza diagnósticos ni recoge respuestas.</p>
+        </div>
+      </section>
+
       <section className="captacion-section" aria-labelledby="orientacion-title">
         <div className="editorial-wrap">
           <p className="editorial-section-eyebrow">Orientación antes de evaluar</p>
@@ -203,6 +219,20 @@ export default function HomePage() {
           </p>
           <div className="editorial-actions">
             <a className="editorial-btn editorial-btn-secondary" href="/como-trabajo/">Conocer mi forma de trabajar <Arrow /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="editorial-section" id="entre-sesiones-publico" aria-labelledby="entre-sesiones-publico-title">
+        <div className="editorial-wrap">
+          <div className="editorial-section-head">
+            <p className="editorial-section-eyebrow">Continuidad asistencial</p>
+            <h2 id="entre-sesiones-publico-title">Tu proceso también continúa entre sesiones.</h2>
+            <p>Entre Sesiones es un espacio personal para acceder a los materiales y ejercicios que acordamos en consulta, cuando forman parte de tu plan de trabajo. Complementa las sesiones, no las sustituye.</p>
+          </div>
+          <div className="editorial-actions">
+            <a className="editorial-btn editorial-btn-secondary" href="/mi-espacio/">Acceder a Mi espacio <Arrow /></a>
+            <a className="editorial-card-link" href="/recursos/">Explorar los recursos públicos →</a>
           </div>
         </div>
       </section>
@@ -289,7 +319,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="editorial-section editorial-first-visit" aria-labelledby="first-visit-home-title">
+      <section className="editorial-section editorial-first-visit" id="primera-visita" aria-labelledby="first-visit-home-title">
         <div className="editorial-wrap editorial-first-visit-grid">
           <div className="editorial-first-visit-intro">
             <p className="editorial-section-eyebrow">Antes de venir</p>
@@ -307,6 +337,9 @@ export default function HomePage() {
           </div>
           <div className="editorial-first-visit-copy">
             <p>La primera sesión dura 60 minutos. Hablaremos de lo que te preocupa, revisaremos los antecedentes relevantes y valoraremos los siguientes pasos. Puedes traer informes previos si dispones de ellos.</p>
+            <details><summary>¿Necesito un diagnóstico o informes previos?</summary><p>No. Si tienes informes relevantes puedes traerlos; no es necesario tener un diagnóstico para solicitar una primera visita.</p></details>
+            <details><summary>¿Cuánto cuesta y cuándo se paga?</summary><p>Psicología: 60 €. Neuropsicología: 75 €. Ambas sesiones duran 60 minutos. No se cobra al reservar; las evaluaciones completas tienen presupuesto específico.</p></details>
+            <details><summary>¿Puedo cambiar mi cita?</summary><p>Si necesitas cambiarla o cancelarla, avisa con al menos 24 horas. Los imprevistos se valoran individualmente.</p></details>
             <a className="editorial-card-link" href="/psicologa-arenys-de-mar/">Cómo llegar y preparar la visita <Arrow /></a>
           </div>
         </div>
