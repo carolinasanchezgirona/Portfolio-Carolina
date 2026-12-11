@@ -13,7 +13,7 @@ const booking = "/cita/#neuropsicologia";
 export const metadata: Metadata = {
   title: `${title} en Arenys de Mar`,
   description,
-  alternates: { canonical: path },
+  alternates: { canonical: "/evaluacion-dislexia/", languages: { es: "/evaluacion-dislexia/", ca: "/ca/avaluacio-dislexia/" } },
   openGraph: {
     title: `${title} | Carolina Sánchez`,
     description,
