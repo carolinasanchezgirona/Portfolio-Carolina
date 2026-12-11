@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import LegalLinks from "../../components/legal-links";
 import "../../cita/booking.css";
 import "../../cita/booking-quick.css";
 
@@ -114,7 +113,7 @@ export default function BookingPage() {
             obligació legal; poden existir transferències internacionals amb garanties.
             Pots exercir els teus drets escrivint a{" "}
             <a href="mailto:contact@carolinasanchezgirona.com">contact@carolinasanchezgirona.com</a>.
-            Consulta la <a href="/privacidad/" target="_blank" rel="noopener noreferrer">informació de privacitat completa (castellà)</a>.
+            Consulta la <a href="/ca/privacitat/" target="_blank" rel="noopener noreferrer">informació de privacitat i accés al text complet</a>.
           </div>
           <p className="booking-terms">En confirmar la reserva acceptes les{" "}
             <a href="#cancellation-information">condicions de cancel·lació</a>.
@@ -127,7 +126,7 @@ export default function BookingPage() {
         </form>
       </section>
 
-      <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicòloga</p><p>Consulta de Psicologia Sanitària i Neuropsicologia</p><div lang="es"><LegalLinks /></div></div><div><p>Arenys de Mar · Atenció en línia</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
+      <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicòloga</p><p>Consulta de Psicologia Sanitària i Neuropsicologia</p><nav className="site-legal-links" aria-label="Informació legal"><a href="/ca/avis-legal/">Avís legal</a><a href="/ca/privacitat/">Privacitat</a><a href="/ca/galetes/">Galetes</a></nav></div><div><p>Arenys de Mar · Atenció en línia</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
       <Script src="/booking.js?v=20261211-ca" strategy="afterInteractive" />
       <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
