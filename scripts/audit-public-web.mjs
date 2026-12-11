@@ -85,6 +85,25 @@ try{
   }
   await context.close();
  }
+ // Test the exported professional layout without running auth or fetching any real clinical data.
+ for(const width of [900,1440]){
+   const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false,serviceWorkers:"block"});
+   await context.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+   const page=await context.newPage();
+   try{
+     await page.goto(origin+"/admin/clinica/?panel=1&view=patients",{waitUntil:"domcontentloaded"});
+     await page.evaluate(()=>{document.querySelector("#clinic-app").hidden=false;document.querySelector(".clinic-more-menu").open=false;});
+     const summary=page.locator(".clinic-more-menu>summary");
+     const closed=await summary.boundingBox();
+     assert.ok(closed&&closed.height>=40&&closed.height<=80,"Closed tools trigger must remain compact");
+     await page.evaluate(()=>{document.querySelector(".clinic-more-menu").open=true;});
+     const expanded=await summary.boundingBox();
+     assert.ok(expanded&&Math.abs(expanded.height-closed.height)<=2,"Expanded tools trigger must retain its height");
+     await page.screenshot({path:output+"/"+width+"-admin-tools-expanded.png"});
+     report.push({path:"/admin/clinica/ (static layout, no patient data)",width,checks:["tools trigger compact in both states"]});
+   }catch(error){errors.push(width+"-admin-tools: "+error.message);}
+   finally{await context.close();}
+ }
 }finally{await browser.close();await writeFile(output+"/report.json",JSON.stringify({report,errors,accessibility},null,2));}
 console.log(JSON.stringify({report,errors,accessibility},null,2));
 if(errors.length || accessibility.some(entry=>entry.violations.length>0))process.exitCode=1;
