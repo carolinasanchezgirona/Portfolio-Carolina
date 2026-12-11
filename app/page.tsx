@@ -226,6 +226,35 @@ export default function HomePage() {
       </section>
 
 
+      <section className="editorial-section home-authored-resources" aria-labelledby="home-authored-resources-title">
+        <div className="editorial-wrap home-authored-resources-grid">
+          <div className="home-authored-resources-copy">
+            <p className="editorial-section-eyebrow">Creación de materiales propios</p>
+            <h2 id="home-authored-resources-title">De la práctica clínica al papel.</h2>
+            <p>Diseño cuadernos, guías y ejercicios de psicología y neuropsicología para personas adultas, familias y profesionales. Materiales con un objetivo definido, explicaciones claras y actividades estructuradas.</p>
+            <div className="editorial-actions">
+              <a className="editorial-btn editorial-btn-primary" href="/recursos/">Explorar mis recursos <Arrow /></a>
+              <a className="editorial-card-link" href="/suscribete/">Recibir nuevos recursos →</a>
+            </div>
+            <p className="home-authored-resources-note">Recursos de acceso gratuito y colecciones en desarrollo. No sustituyen una valoración individualizada.</p>
+          </div>
+          <article className="home-resource-preview" aria-labelledby="home-resource-preview-title">
+            <p className="home-resource-preview-label">Muestra gratuita · Estimulación cognitiva</p>
+            <h3 id="home-resource-preview-title">Dos ejercicios, con espacio para pensar.</h3>
+            <div className="home-resource-preview-sheet" aria-hidden="true">
+              <span>01 · Atención selectiva e inhibición</span>
+              <strong>Atención a dos reglas</strong>
+              <div className="home-resource-preview-grid">{["A","4","C","8","E","6","R","O","2","T","5","U"].map((item,i)=><span key={i}>{item}</span>)}</div>
+              <span>02 · Planificación y flexibilidad</span>
+              <strong>Una mañana de gestiones</strong>
+              <div className="home-resource-preview-lines"><i/><i/><i/></div>
+            </div>
+            <p>Dos actividades imprimibles para adultos, con soluciones y criterios de corrección.</p>
+            <a className="editorial-card-link" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver la muestra gratuita →</a>
+          </article>
+        </div>
+      </section>
+
       <section className="editorial-section editorial-reviews" aria-labelledby="google-reviews-title">
         <div className="editorial-wrap editorial-reviews-grid">
           <div>
