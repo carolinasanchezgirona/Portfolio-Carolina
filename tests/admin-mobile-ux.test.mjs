@@ -21,7 +21,7 @@ test("secondary modules share global navigation, with no link dump in headers", 
     assert.doesNotMatch(page, /<a[^>]*href="\/admin\/clinica\/\?panel=1"[^>]*>Historiales<\/a>/);
   }
   assert.doesNotMatch(commonNav, />Agenda de pacientes<\/a>/);
-  for (const link of ["/admin/economia/", "/admin/articulos/", "/admin/recursos/", "/admin/mensajes/", "/admin/notificaciones/"]) {
+  for (const link of ["/admin/economia/", "/admin/articulos/", "/admin/recursos/", "/admin/notificaciones/"]) {
     assert.ok(commonNav.includes(link), "missing " + link);
   }
 });
@@ -52,3 +52,5 @@ test("resources authentication cannot show login and admin panel together", () =
   assert.match(resJs, /resources-auth-loading/);
   assert.match(art, /id="articles-login" className="articles-login-shell" hidden/);
 });
+
+test("No vuelve a aparecer el acceso de mensajería retirada",()=>{assert.ok(!commonNav.includes("/admin/mensajes/"));});
