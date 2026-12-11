@@ -59,6 +59,8 @@ const serviceGroups = [
   ]},
 ];
 const servicePaths = serviceGroups.flatMap(group => group.links.map(link => link.href));
+const esPaths:Record<string,string> = {"/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/","/ca/avaluacio-tdah-adults/":"/evaluacion-tdah-adultos/","/ca/avaluacio-tea-adults/":"/evaluacion-tea-adultos/","/ca/avaluacio-altes-capacitats-adults/":"/evaluacion-altas-capacidades-adultos/","/ca/avaluacio-dislexia/":"/evaluacion-dislexia/","/ca/problemes-de-memoria/":"/problemas-de-memoria/","/ca/rehabilitacio-neuropsicologica/":"/rehabilitacion-neuropsicologica/","/ca/tarifes-avaluacions/":"/tarifas-evaluaciones/","/ca/ansietat/":"/ansiedad/","/ca/rumiacio/":"/rumiacion-y-pensamientos-repetitivos/","/ca/atacs-de-panic/":"/ataques-de-panico/","/ca/depressio/":"/depresion/","/ca/dol/":"/duelo/","/ca/ruptures-de-parella/":"/rupturas-de-pareja/","/ca/limits-i-relacions/":"/limites-y-relaciones-dificiles/","/ca/autoestima/":"/autoestima-y-autocritica/","/ca/perfeccionisme/":"/perfeccionismo-y-autoexigencia/","/ca/estres/":"/estres-y-sobrecarga/","/ca/insomni/":"/insomnio-y-dificultades-para-dormir/","/ca/canvis-vitals/":"/cambios-vitales-y-adaptacion/","/ca/ansietat-social/":"/ansiedad-social-y-miedo-al-ridiculo/","/ca/toc/":"/toc-obsesiones-y-compulsiones/","/ca/trauma-psicologic/":"/trauma-psicologico-y-estres-postraumatico/","/ca/avis-legal/":"/aviso-legal/","/ca/privacitat/":"/privacidad/","/ca/galetes/":"/cookies/"};
+const caPaths:Record<string,string> = Object.fromEntries(Object.entries(esPaths).map(([ca,es])=>[es,ca]));
 
 function ChevronIcon() {
   return <svg className="site-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
@@ -70,6 +72,7 @@ function PatientIcon() {
 
 function SiteHeader({ pathname }: { pathname: string }) {
   const currentPath = pathname === "/" || pathname.endsWith("/") ? pathname : pathname + "/";
+  const caPath = caPaths[currentPath] || "/ca/";
   const currentPage = (href: string) => currentPath === href ? "page" as const : undefined;
   const servicesActive = servicePaths.some(href => currentPath === href);
 
@@ -99,7 +102,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
         </details>
         <a href="/como-trabajo/" aria-current={currentPage("/como-trabajo/")}>Cómo trabajo</a>
         <a href="/sobre-mi/" aria-current={currentPage("/sobre-mi/")}>Sobre mí</a>
-        <a href="/ca/" lang="ca" aria-label="Informació en català">Català</a>
+        <a href={caPath} lang="ca" aria-label="Informació en català">Català</a>
       </nav>
 
       <div className="site-header-actions">
@@ -127,7 +130,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
             </details>
             <a href="/como-trabajo/" aria-current={currentPage("/como-trabajo/")}>Cómo trabajo</a>
             <a href="/sobre-mi/" aria-current={currentPage("/sobre-mi/")}>Sobre mí</a>
-            <a href="/ca/" lang="ca">Informació en català</a>
+            <a href={caPath} lang="ca">Informació en català</a>
             <a className="site-mobile-patient" href="/mi-espacio/">Mi espacio · Acceso de pacientes</a>
             <a className="site-mobile-booking" href="/cita/">Pedir cita</a>
             <a className="site-mobile-whatsapp" href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp (externo)</a>
@@ -324,7 +327,6 @@ export default function SiteShell({ children }: { children: ReactNode }) {
 
   if (catalan) {
     const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"],["Tarifes","/ca/tarifes-avaluacions/"]];
-    const esPaths:Record<string,string>={"/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/","/ca/avaluacio-tdah-adults/":"/evaluacion-tdah-adultos/","/ca/avaluacio-tea-adults/":"/evaluacion-tea-adultos/","/ca/avaluacio-altes-capacitats-adults/":"/evaluacion-altas-capacidades-adultos/","/ca/avaluacio-dislexia/":"/evaluacion-dislexia/","/ca/problemes-de-memoria/":"/problemas-de-memoria/","/ca/rehabilitacio-neuropsicologica/":"/rehabilitacion-neuropsicologica/","/ca/tarifes-avaluacions/":"/tarifas-evaluaciones/","/ca/ansietat/":"/ansiedad/","/ca/rumiacio/":"/rumiacion-y-pensamientos-repetitivos/","/ca/atacs-de-panic/":"/ataques-de-panico/","/ca/depressio/":"/depresion/","/ca/dol/":"/duelo/","/ca/ruptures-de-parella/":"/rupturas-de-pareja/","/ca/limits-i-relacions/":"/limites-y-relaciones-dificiles/","/ca/autoestima/":"/autoestima-y-autocritica/","/ca/perfeccionisme/":"/perfeccionismo-y-autoexigencia/","/ca/estres/":"/estres-y-sobrecarga/","/ca/insomni/":"/insomnio-y-dificultades-para-dormir/","/ca/canvis-vitals/":"/cambios-vitales-y-adaptacion/","/ca/ansietat-social/":"/ansiedad-social-y-miedo-al-ridiculo/","/ca/toc/":"/toc-obsesiones-y-compulsiones/","/ca/trauma-psicologic/":"/trauma-psicologico-y-estres-postraumatico/","/ca/avis-legal/":"/aviso-legal/","/ca/privacitat/":"/privacidad/","/ca/galetes/":"/cookies/"};
     const current=pathname.endsWith("/")?pathname:pathname+"/";
     return <div lang="ca" className="editorial-site global-shell catalan-shell">
       <a className="skip-link" href="#contenido-principal">Ves al contingut principal</a>
