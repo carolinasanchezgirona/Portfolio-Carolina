@@ -44,7 +44,7 @@ export default function PsychologyPage() {
               <span>Presencial y online</span>
             </div>
             <div className="seo-actions">
-              <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir cita</a>
+              <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a>
               <a className="editorial-btn editorial-btn-secondary" href="#motivos-consulta">En qué puedo ayudarte</a>
             </div>
           </div>
