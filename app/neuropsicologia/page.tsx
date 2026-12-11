@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Neuropsicóloga en Arenys de Mar y Maresme",
   description:
     "Neuropsicóloga en Arenys de Mar (Maresme). Evaluación de memoria, atención y deterioro cognitivo, seguimiento de demencias y orientación a familiares.",
-  alternates: { canonical: "/neuropsicologia/" },
+  alternates: { canonical: "/neuropsicologia/", languages: { es: "/neuropsicologia/", ca: "/ca/neuropsicologia/" } },
   twitter: { card: "summary", title: "Neuropsicóloga en Arenys de Mar y Maresme | Carolina Sánchez", description: "Neuropsicóloga en Arenys de Mar (Maresme). Evaluación de memoria, atención y deterioro cognitivo, seguimiento de demencias y orientación a familiares." },
   openGraph: {
     title: "Neuropsicóloga en Arenys de Mar y Maresme | Carolina Sánchez",
