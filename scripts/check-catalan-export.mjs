@@ -31,3 +31,13 @@ for(const file of files){
  await writeFile(file,html);
 }
 console.log("Exportación catalana: "+files.length+" páginas verificadas, idioma inicial, H1, acceso directo al contenido y enlaces internos.");
+
+// Verify the informative translations remain structurally equivalent to the public originals.
+for (const [es,ca,expected] of [["privacidad","privacitat",11],["cookies","galetes",7]]) {
+ const source=await readFile(join(root,es,"index.html"),"utf8");
+ const translated=await readFile(join(root,"ca",ca,"index.html"),"utf8");
+ assert.equal((source.match(/<tr(?:\s|>)/gi)||[]).length,expected,"Review original legal table: "+es);
+ assert.equal((translated.match(/<tr(?:\s|>)/gi)||[]).length,expected,"Incomplete legal translation: "+ca);
+ assert.ok(translated.includes('href="/'+es+'/"'),"Original legal document not linked: "+ca);
+}
+console.log("Traducciones informativas: tablas completas y enlaces al documento original verificados.");
