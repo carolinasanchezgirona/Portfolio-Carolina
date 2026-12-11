@@ -1475,7 +1475,7 @@
         if (docForQuality.clinical_area === "neuropsychology") {
           throw new Error("Completa todos los campos necesarios para prescribir: " + quality.missing.join(", ") + ".");
         }
-        const proceed = window.confirm(`Esta ficha todavía está marcada como básica. Falta: ${quality.missing.join(", ")}.\n\nPuedes enviarla igualmente o cancelar para completarla con IA.`);
+        const proceed = window.confirm(`Esta ficha todavía está marcada como básica. Falta: ${quality.missing.join(", ")}.\n\nPuedes enviarla igualmente o cancelar para completarla manualmente.`);
         if (!proceed) {
           els.exerciseMessage.textContent = "Envío cancelado. Puedes completar la ficha antes de enviarla.";
           return;
@@ -3431,7 +3431,7 @@
       els.exerciseRationale.value = template.summary || "";
       const document = normalizedPatientDocument(template);
       if (!document.example) {
-        els.exerciseMessage.textContent = "Este material todavía no tiene un ejemplo trabajado. Puedes usar «Completar ficha con IA», revisarlo y actualizar la biblioteca.";
+        els.exerciseMessage.textContent = "Este material todavía no tiene un ejemplo trabajado. Puedes redactar un ejemplo manualmente, revisarlo y actualizar la biblioteca.";
       } else {
         els.exerciseMessage.textContent = "";
       }
