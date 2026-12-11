@@ -152,17 +152,18 @@ function PublicAnalyticsConsent({ pathname }: { pathname: string }) {
     else window.setTimeout(() => settingsRef.current?.focus(), 0);
   }
   if (!isReady) return null;
+  const ca = pathname === "/ca" || pathname.startsWith("/ca/");
   return <>
     {panelOpen ? <section ref={panelRef} tabIndex={-1} className="analytics-consent" role="dialog" aria-labelledby="cookie-panel-title" aria-describedby="cookie-panel-copy" onKeyDown={event => { if (event.key === "Escape" && consent !== null) setPanelOpen(false); }}>
       <div className="analytics-consent-copy">
-        <strong id="cookie-panel-title">Cookies analíticas opcionales</strong>
-        <p id="cookie-panel-copy">Carolina Sánchez Girona utiliza cookies propias de preferencia y cookies de Google Analytics para medir visitas a determinadas páginas públicas. Solo activamos la analítica si aceptas. Puedes rechazarla y cambiar tu decisión cuando quieras.</p>
-        <a href="/cookies/">Finalidades, duración, proveedores y transferencias</a>
+        <strong id="cookie-panel-title">{ca ? "Galetes analítiques opcionals" : "Cookies analíticas opcionales"}</strong>
+        <p id="cookie-panel-copy">{ca ? "Carolina Sánchez Girona utilitza galetes pròpies de preferència i galetes de Google Analytics per mesurar visites a determinades pàgines públiques. Només activem l’analítica si l’acceptes. Pots rebutjar-la i canviar la decisió quan vulguis." : "Carolina Sánchez Girona utiliza cookies propias de preferencia y cookies de Google Analytics para medir visitas a determinadas páginas públicas. Solo activamos la analítica si aceptas. Puedes rechazarla y cambiar tu decisión cuando quieras."}</p>
+        <a href={ca ? "/ca/galetes/" : "/cookies/"}>{ca ? "Finalitats, durada, proveïdors i transferències" : "Finalidades, duración, proveedores y transferencias"}</a>
       </div>
       <div className="analytics-consent-actions">
-        <button type="button" onClick={() => chooseConsent("rejected")}>Rechazar</button>
-        <button type="button" onClick={() => chooseConsent("accepted")}>Aceptar analíticas</button>
+        <button type="button" onClick={() => chooseConsent("rejected")}>{ca ? "Rebutjar" : "Rechazar"}</button>
+        <button type="button" onClick={() => chooseConsent("accepted")}>{ca ? "Acceptar analítiques" : "Aceptar analíticas"}</button>
       </div>
-    </section> : <button ref={settingsRef} type="button" className="analytics-consent-settings" onClick={() => setPanelOpen(true)} aria-label="Configurar cookies">Cookies</button>}
+    </section> : <button ref={settingsRef} type="button" className="analytics-consent-settings" onClick={() => setPanelOpen(true)} aria-label={ca ? "Configurar galetes" : "Configurar cookies"}>{ca ? "Galetes" : "Cookies"}</button>}
   </>;
 }
