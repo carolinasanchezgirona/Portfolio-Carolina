@@ -81,7 +81,7 @@ export default function BookingPage() {
             També pots <a href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">obrir WhatsApp</a> fora d’aquest web si necessites orientació sobre horaris o el procés de reserva. No enviïs dades de salut, símptomes ni documents clínics per correu o WhatsApp. Cap d’aquests missatges confirma una cita.
           </p>
           <div id="first-available" className="first-available" hidden />
-          <button id="toggle-calendar" className="text-button" type="button" hidden>Triar una altra data</button>
+          <button id="toggle-calendar" className="text-button" type="button" aria-controls="calendar-section" aria-expanded="false" hidden>Triar una altra data</button>
           <div id="calendar-section" className="calendar-section" hidden>
             <div className="calendar-toolbar">
               <button id="calendar-prev" className="calendar-nav" type="button" aria-label="Mes anterior">←</button>
@@ -89,7 +89,7 @@ export default function BookingPage() {
               <button id="calendar-next" className="calendar-nav" type="button" aria-label="Mes següent">→</button>
             </div>
             <div className="calendar-weekdays" aria-hidden="true"><span>Dl</span><span>Dt</span><span>Dc</span><span>Dj</span><span>Dv</span><span>Ds</span><span>Dg</span></div>
-            <div id="calendar-grid" className="calendar-grid" role="grid" aria-label="Calendari de cites" />
+            <div id="calendar-grid" className="calendar-grid" role="group" aria-label="Calendari de cites" />
             <div id="day-times" className="day-times" aria-live="polite" />
           </div>
         </section>
@@ -97,7 +97,7 @@ export default function BookingPage() {
         <form id="booking-form" className="booking-panel booking-form">
           <div className="booking-panel-heading"><span className="booking-step" aria-hidden="true">03</span><div><p className="booking-kicker">Un últim pas</p><h2>A qui confirmem la cita?</h2></div></div>
           <input id="selected-slot" name="starts_at" type="hidden" />
-          <div id="selection-summary" className="selection-summary">Encara no has triat cap horari.</div>
+          <div id="selection-summary" className="selection-summary" role="status" aria-live="polite">Encara no has triat cap horari.</div>
           <div className="form-field"><label htmlFor="patient-name">Nom i cognoms</label><input id="patient-name" name="patient_name" type="text" autoComplete="name" maxLength={120} required /></div>
           <div className="form-grid">
             <div className="form-field"><label htmlFor="patient-email">Correu electrònic</label><input id="patient-email" name="patient_email" type="email" autoComplete="email" maxLength={254} required /></div>
@@ -128,7 +128,7 @@ export default function BookingPage() {
 
       <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicòloga</p><p>Consulta de Psicologia Sanitària i Neuropsicologia</p><nav className="site-legal-links" aria-label="Informació legal"><a href="/ca/avis-legal/">Avís legal</a><a href="/ca/privacitat/">Privacitat</a><a href="/ca/galetes/">Galetes</a></nav></div><div><p>Arenys de Mar · Atenció en línia</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
-      <Script src="/booking.js?v=20261211-price" strategy="afterInteractive" />
+      <Script src="/booking.js?v=20261211-a11y" strategy="afterInteractive" />
       <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
       <Script src="/pwa.js?v=20261211-ca" strategy="afterInteractive" />
     </main>
