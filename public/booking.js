@@ -11,6 +11,41 @@
   const statusEl = $("#slots-status");
   if (!form || !statusEl) return;
 
+  const ca = document.querySelector(".booking-page")?.getAttribute("lang") === "ca";
+  const locale = ca ? "ca-ES" : "es-ES";
+  const translations = {
+  "Psicología General Sanitaria": "Psicologia General Sanitària",
+  "Neuropsicología": "Neuropsicologia",
+  "Introduce tú el código si dispones de uno. Solo para primeras visitas de psicología. No se realiza ningún cobro al reservar.": "Introdueix el codi si en disposes. Només per a primeres visites de psicologia. No es fa cap cobrament en reservar.",
+  "Código no aplicable. Solo disponible para primeras visitas de psicología.": "Codi no aplicable. Només disponible per a primeres visites de psicologia.",
+  "Comprobando código…": "Comprovant el codi…",
+  "No se ha podido comprobar el código.": "No s’ha pogut comprovar el codi.",
+  "Código no disponible. Puedes retirarlo y reservar al precio habitual.": "Codi no disponible. Pots retirar-lo i reservar al preu habitual.",
+  "Descuento de ": "Descompte de ",
+  " € aplicado provisionalmente. No se realiza ningún cobro al reservar. Solo un descuento por paciente, sujeto a comprobación.": " € aplicat provisionalment. No es fa cap cobrament en reservar. Només un descompte per pacient, subjecte a comprovació.",
+  "No se ha podido comprobar el código. Retíralo para reservar al precio habitual o inténtalo de nuevo.": "No s’ha pogut comprovar el codi. Retira’l per reservar al preu habitual o torna-ho a provar.",
+  "No hay citas disponibles en los próximos 30 días. Puedes consultar otras opciones por correo.": "No hi ha cites disponibles durant els pròxims 30 dies. Pots consultar altres opcions per correu.",
+  "Primera cita disponible": "Primera cita disponible",
+  "Sin horarios": "Sense horaris",
+  "Todavía no has elegido un horario.": "Encara no has triat cap horari.",
+  "Consultando disponibilidad…": "Consultant disponibilitat…",
+  "Elegir otra fecha": "Triar una altra data",
+  "Ocultar calendario": "Amagar el calendari",
+  "No hemos podido cargar los horarios. Prueba a consultar de nuevo o utiliza el correo de contacto sin enviar información de salud.": "No hem pogut carregar els horaris. Torna-ho a provar o utilitza el correu de contacte sense enviar informació de salut.",
+  "Aplica el código o retíralo antes de reservar.": "Aplica el codi o retira’l abans de reservar.",
+  "Selecciona primero una fecha y una hora.": "Tria primer una data i una hora.",
+  "Escribe tu nombre y apellidos.": "Escriu el teu nom i cognoms.",
+  "Escribe tu correo electrónico.": "Escriu el teu correu electrònic.",
+  "Comprueba que el correo electrónico sea válido.": "Comprova que el correu electrònic sigui vàlid.",
+  "Escribe tu número de teléfono.": "Escriu el teu número de telèfon.",
+  "Registrando…": "Registrant…",
+  "Ese horario acaba de reservarse. Elige otro.": "Aquest horari s’acaba de reservar. Tria’n un altre.",
+  "Solicitud registrada. El horario queda reservado mientras comprobamos que eres paciente actual.": "Sol·licitud registrada. L’horari queda reservat mentre comprovem que ets pacient actual.",
+  "Reserva registrada correctamente. Recibirás la confirmación por el canal indicado.": "Reserva registrada correctament. Rebràs la confirmació pel canal indicat.",
+  " No se ha realizado ningún cobro online.": " No s’ha fet cap cobrament en línia.",
+  "No hemos podido iniciar el calendario. Recarga la página.": "No hem pogut iniciar el calendari. Torna a carregar la pàgina."
+};
+  const t = value => ca ? translations[value] || value : value;
   const state = { duration: 60, slots: [], selected: null, month: null, selectedDate: null };
   let appliedPromo = null;
   let promoRequest = 0;
@@ -19,11 +54,11 @@
   const promoButton = $("#booking-promo-apply");
   const SERVICES = {
     psicologia_general_sanitaria: {
-      label: "Psicología General Sanitaria",
+      label: t("Psicología General Sanitaria"),
       price: 60,
     },
     neuropsicologia: {
-      label: "Neuropsicología",
+      label: t("Neuropsicología"),
       price: 75,
     },
   };
@@ -47,13 +82,13 @@
     selectedServicePrice: $("#selected-service-price"),
   };
 
-  const dateFmt = new Intl.DateTimeFormat("es-ES", {
+  const dateFmt = new Intl.DateTimeFormat(locale, {
     weekday: "long", day: "numeric", month: "long", timeZone: ZONE,
   });
-  const timeFmt = new Intl.DateTimeFormat("es-ES", {
+  const timeFmt = new Intl.DateTimeFormat(locale, {
     hour: "2-digit", minute: "2-digit", hour12: false, timeZone: ZONE,
   });
-  const monthFmt = new Intl.DateTimeFormat("es-ES", {
+  const monthFmt = new Intl.DateTimeFormat(locale, {
     month: "long", year: "numeric", timeZone: "UTC",
   });
 
@@ -115,7 +150,7 @@
     promoRequest++;
     appliedPromo = null;
     if (promoButton) promoButton.disabled = false;
-    if (promoStatus) promoStatus.textContent = "Introduce tú el código si dispones de uno. Solo para primeras visitas de psicología. No se realiza ningún cobro al reservar.";
+    if (promoStatus) promoStatus.textContent = t("Introduce tú el código si dispones de uno. Solo para primeras visitas de psicología. No se realiza ningún cobro al reservar.");
     updateServiceChoice();
   }
   async function applyPromo() {
@@ -123,26 +158,26 @@
     const code = promoCode();
     if (!code) return;
     if (!/^[A-Z0-9_-]{3,32}$/.test(code) || serviceCodeValue() !== "psicologia_general_sanitaria" || patientTypeValue() !== "new") {
-      if (promoStatus) promoStatus.textContent = "Código no aplicable. Solo disponible para primeras visitas de psicología.";
+      if (promoStatus) promoStatus.textContent = t("Código no aplicable. Solo disponible para primeras visitas de psicología.");
       return;
     }
     const request = ++promoRequest;
     if (promoButton) promoButton.disabled = true;
-    if (promoStatus) promoStatus.textContent = "Comprobando código…";
+    if (promoStatus) promoStatus.textContent = t("Comprobando código…");
     try {
       const response = await rpc("quote_booking_promo", {p_code: code, p_service_code:serviceCodeValue(), p_patient_type:patientTypeValue()});
-      if (!response.ok) throw new Error("No se ha podido comprobar el código.");
+      if (!response.ok) throw new Error(t("No se ha podido comprobar el código."));
       const discount = await response.json();
       if (request !== promoRequest) return;
       if (typeof discount !== "number" || !Number.isFinite(discount) || discount <= 0 || discount >= 60) {
-        if (promoStatus) promoStatus.textContent = "Código no disponible. Puedes retirarlo y reservar al precio habitual.";
+        if (promoStatus) promoStatus.textContent = t("Código no disponible. Puedes retirarlo y reservar al precio habitual.");
         return;
       }
       appliedPromo = {code,discount};
-      if (promoStatus) promoStatus.textContent = "Descuento de " + discount.toLocaleString("es-ES") + " € aplicado provisionalmente. No se realiza ningún cobro al reservar. Solo un descuento por paciente, sujeto a comprobación.";
+      if (promoStatus) promoStatus.textContent = t("Descuento de ") + discount.toLocaleString(locale) + t(" € aplicado provisionalmente. No se realiza ningún cobro al reservar. Solo un descuento por paciente, sujeto a comprobación.");
       updateServiceChoice();
     } catch {
-      if (request === promoRequest && promoStatus) promoStatus.textContent = "No se ha podido comprobar el código. Retíralo para reservar al precio habitual o inténtalo de nuevo.";
+      if (request === promoRequest && promoStatus) promoStatus.textContent = t("No se ha podido comprobar el código. Retíralo para reservar al precio habitual o inténtalo de nuevo.");
     } finally {
       if (request === promoRequest && promoButton) promoButton.disabled = false;
     }
@@ -153,13 +188,13 @@
   function updateSelectionSummary() {
     if (!state.selected || !els.summary) return;
     const service = SERVICES[serviceCodeValue()];
-    els.summary.innerHTML = `<strong>${formatSlot(state.selected)}</strong><span>${service.label} · ${state.duration} minutos · ${displayPrice().toLocaleString("es-ES")} €</span>`;
+    els.summary.innerHTML = `<strong>${formatSlot(state.selected)}</strong><span>${service.label} · ${state.duration} ${ca ? "minuts" : "minutos"} · ${displayPrice().toLocaleString(locale)} €</span>`;
   }
 
   function updateServiceChoice() {
     const service = SERVICES[serviceCodeValue()];
     if (els.selectedServiceName) els.selectedServiceName.textContent = service.label;
-    if (els.selectedServicePrice) els.selectedServicePrice.textContent = `${displayPrice().toLocaleString("es-ES")} €`;
+    if (els.selectedServicePrice) els.selectedServicePrice.textContent = `${displayPrice().toLocaleString(locale)} €`;
     updateSelectionSummary();
   }
 
@@ -203,7 +238,7 @@
   function renderFirst() {
     els.first?.replaceChildren();
     if (!state.slots.length) {
-      els.status.textContent = "No hay citas disponibles en los próximos 30 días. Puedes consultar otras opciones por correo.";
+      els.status.textContent = t("No hay citas disponibles en los próximos 30 días. Puedes consultar otras opciones por correo.");
       if (els.retry) els.retry.hidden = false;
       window.gtag?.("event", "booking_no_slots");
       if (els.first) els.first.hidden = true;
@@ -213,7 +248,7 @@
     }
     els.status.textContent = "Primera cita disponible";
     const label = document.createElement("span");
-    label.textContent = `${state.duration} minutos · ${SERVICES[serviceCodeValue()].price} €`;
+    label.textContent = `${state.duration} ${ca ? "minuts" : "minutos"} · ${SERVICES[serviceCodeValue()].price} €`;
     els.first?.append(slotButton(state.slots[0], "first-slot-button"), label);
     if (els.first) els.first.hidden = false;
     if (els.toggle) els.toggle.hidden = false;
@@ -224,7 +259,7 @@
     const daySlots = slotsByDate().get(key) || [];
     els.times?.replaceChildren();
     const heading = document.createElement("h4");
-    heading.textContent = daySlots.length ? sentenceCase(dateFmt.format(new Date(daySlots[0].starts_at))) : "Sin horarios";
+    heading.textContent = daySlots.length ? sentenceCase(dateFmt.format(new Date(daySlots[0].starts_at))) : t("Sin horarios");
     const options = document.createElement("div");
     options.className = "time-options";
     daySlots.forEach((slot) => options.append(slotButton(slot, "time-option")));
@@ -256,7 +291,7 @@
       button.disabled = !available.has(key);
       button.classList.toggle("has-slots", available.has(key));
       button.classList.toggle("is-selected", state.selectedDate === key);
-      button.setAttribute("aria-label", available.has(key) ? `${day}, con citas disponibles` : `${day}, sin disponibilidad`);
+      button.setAttribute("aria-label", available.has(key) ? `${day}, ${ca ? "amb cites disponibles" : "con citas disponibles"}` : `${day}, ${ca ? "sense disponibilitat" : "sin disponibilidad"}`);
       if (available.has(key)) button.addEventListener("click", () => renderTimes(key));
       els.grid.append(button);
     }
@@ -274,13 +309,13 @@
     state.selectedDate = null;
     if (els.selected) els.selected.value = "";
     if (els.submit) els.submit.disabled = true;
-    if (els.summary) els.summary.textContent = "Todavía no has elegido un horario.";
-    els.status.textContent = "Consultando disponibilidad…";
+    if (els.summary) els.summary.textContent = t("Todavía no has elegido un horario.");
+    els.status.textContent = t("Consultando disponibilidad…");
     if (els.retry) els.retry.hidden = true;
     if (els.first) els.first.hidden = true;
     if (els.toggle) {
       els.toggle.hidden = true;
-      els.toggle.textContent = "Elegir otra fecha";
+      els.toggle.textContent = t("Elegir otra fecha");
     }
     if (els.calendar) els.calendar.hidden = true;
     els.times?.replaceChildren();
@@ -301,7 +336,7 @@
       renderFirst();
     } catch (error) {
       console.error("[booking] Error al cargar disponibilidad", error);
-      els.status.textContent = "No hemos podido cargar los horarios. Prueba a consultar de nuevo o utiliza el correo de contacto sin enviar información de salud.";
+      els.status.textContent = t("No hemos podido cargar los horarios. Prueba a consultar de nuevo o utiliza el correo de contacto sin enviar información de salud.");
       if (els.retry) els.retry.hidden = false;
       window.gtag?.("event", "booking_availability_error");
     }
@@ -312,7 +347,7 @@
   els.toggle?.addEventListener("click", () => {
     if (!els.calendar) return;
     els.calendar.hidden = !els.calendar.hidden;
-    els.toggle.textContent = els.calendar.hidden ? "Elegir otra fecha" : "Ocultar calendario";
+    els.toggle.textContent = els.calendar.hidden ? t("Elegir otra fecha") : t("Ocultar calendario");
     if (!els.calendar.hidden) renderCalendar();
   });
   els.prev?.addEventListener("click", () => {
@@ -345,15 +380,15 @@
     const serviceCode = serviceCodeValue();
     const isExisting = patientType === "existing";
 
-    if (promoCode() && (!appliedPromo || appliedPromo.code !== promoCode())) return showMessage("Aplica el código o retíralo antes de reservar.", "error");
-    if (!state.selected) return showMessage("Selecciona primero una fecha y una hora.", "error");
-    if (!name) return showMessage("Escribe tu nombre y apellidos.", "error");
-    if (!email) return showMessage("Escribe tu correo electrónico.", "error");
-    if (!form.elements.patient_email.checkValidity()) return showMessage("Comprueba que el correo electrónico sea válido.", "error");
-    if (!phone) return showMessage("Escribe tu número de teléfono.", "error");
+    if (promoCode() && (!appliedPromo || appliedPromo.code !== promoCode())) return showMessage(t("Aplica el código o retíralo antes de reservar."), "error");
+    if (!state.selected) return showMessage(t("Selecciona primero una fecha y una hora."), "error");
+    if (!name) return showMessage(t("Escribe tu nombre y apellidos."), "error");
+    if (!email) return showMessage(t("Escribe tu correo electrónico."), "error");
+    if (!form.elements.patient_email.checkValidity()) return showMessage(t("Comprueba que el correo electrónico sea válido."), "error");
+    if (!phone) return showMessage(t("Escribe tu número de teléfono."), "error");
     window.gtag?.("event", "booking_submit");
     els.submit.disabled = true;
-    els.submit.textContent = "Registrando…";
+    els.submit.textContent = t("Registrando…");
     try {
       const response = await rpc("create_public_booking_quick", {
         p_starts_at: state.selected.starts_at,
@@ -369,22 +404,22 @@
         const body = await response.json().catch(() => ({}));
         const message = String(body.message || body.details || body.hint || "");
         if (message.includes("ya no está disponible")) {
-          throw new Error("Ese horario acaba de reservarse. Elige otro.");
+          throw new Error(t("Ese horario acaba de reservarse. Elige otro."));
         }
         throw new Error(message ? `No se ha podido registrar la reserva: ${message}` : `No se ha podido registrar la reserva (HTTP ${response.status}).`);
       }
 
-      const existingMessage = "Solicitud registrada. El horario queda reservado mientras comprobamos que eres paciente actual.";
-      const newMessage = "Reserva registrada correctamente. Recibirás la confirmación por el canal indicado.";
+      const existingMessage = t("Solicitud registrada. El horario queda reservado mientras comprobamos que eres paciente actual.");
+      const newMessage = t("Reserva registrada correctamente. Recibirás la confirmación por el canal indicado.");
       form.reset();
       resetPromo();
       state.duration = 60;
-      showMessage((isExisting ? existingMessage : newMessage) + " No se ha realizado ningún cobro online.", "success");
+      showMessage((isExisting ? existingMessage : newMessage) + t(" No se ha realizado ningún cobro online."), "success");
       updateServiceChoice();
       await loadSlots();
     } catch (error) {
       console.error("[booking] Error al registrar", error);
-      showMessage(`${error.message} Inténtalo de nuevo dentro de unos minutos.`, "error");
+      showMessage(ca ? "No s’ha pogut registrar la reserva. Torna-ho a provar d’aquí a uns minuts o consulta un altre horari." : `${error.message} Inténtalo de nuevo dentro de unos minutos.`, "error");
       els.submit.disabled = false;
     } finally {
       els.submit.innerHTML = 'Confirmar reserva <span aria-hidden="true">→</span>';
@@ -396,6 +431,6 @@
     loadSlots();
   } catch (error) {
     console.error("[booking] Error de inicialización", error);
-    els.status.textContent = "No hemos podido iniciar el calendario. Recarga la página.";
+    els.status.textContent = t("No hemos podido iniciar el calendario. Recarga la página.");
   }
 })();

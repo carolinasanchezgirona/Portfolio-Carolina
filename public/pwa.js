@@ -72,7 +72,7 @@
     }
 
     if (isIOS && installHint) {
-      installHint.textContent = "En iPhone o iPad: toca Compartir y después “Añadir a pantalla de inicio”.";
+      installHint.textContent = document.querySelector(".booking-page")?.getAttribute("lang") === "ca" ? "A l’iPhone o iPad: toca Compartir i després «Afegir a la pantalla d’inici»." : "En iPhone o iPad: toca Compartir y después “Añadir a pantalla de inicio”.";
       installHint.removeAttribute("hidden");
     }
   });
