@@ -93,13 +93,8 @@ function SiteHeader({ pathname }: { pathname: string }) {
             {serviceGroups.map(group => <div key={group.label} className="service-nav-category"><strong>{group.label}</strong>{group.links.map(({href,label}) => <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>)}</div>)}
           </div>
         </details>
-        <details className="site-nav-group">
-          <summary>Recursos <ChevronIcon /></summary>
-          <div className="site-nav-submenu">
-            <a href="/recursos/" aria-current={currentPage("/recursos/")}>Materiales y cuadernos</a>
-            <a href="/articulos/" aria-current={currentPage("/articulos/")}>Artículos</a>
-          </div>
-        </details>
+        <a href="/recursos/" aria-current={currentPage("/recursos/")}>Recursos</a>
+        <a href="/articulos/" aria-current={currentPage("/articulos/")}>Blog</a>
         <a href="/como-trabajo/" aria-current={currentPage("/como-trabajo/")}>Cómo trabajo</a>
         <a href="/sobre-mi/" aria-current={currentPage("/sobre-mi/")}>Sobre mí</a>
         <a href={caPath} lang="ca" aria-label="Informació en català">Català</a>
@@ -121,13 +116,8 @@ function SiteHeader({ pathname }: { pathname: string }) {
                 {serviceGroups.map(group => <div key={group.label} className="service-nav-category"><strong>{group.label}</strong>{group.links.map(({href,label}) => <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>)}</div>)}
               </div>
             </details>
-            <details className="site-mobile-nav-section">
-              <summary>Recursos <ChevronIcon /></summary>
-              <div className="site-mobile-nav-items">
-                <a href="/recursos/" aria-current={currentPage("/recursos/")}>Materiales y cuadernos</a>
-                <a href="/articulos/" aria-current={currentPage("/articulos/")}>Artículos</a>
-              </div>
-            </details>
+            <a href="/recursos/" aria-current={currentPage("/recursos/")}>Recursos</a>
+            <a href="/articulos/" aria-current={currentPage("/articulos/")}>Blog</a>
             <a href="/como-trabajo/" aria-current={currentPage("/como-trabajo/")}>Cómo trabajo</a>
             <a href="/sobre-mi/" aria-current={currentPage("/sobre-mi/")}>Sobre mí</a>
             <a href={caPath} lang="ca">Informació en català</a>
@@ -195,7 +185,7 @@ function SiteFooter() {
           <a href="/profesionales-y-centros/">Profesionales y centros</a>
           <a href="/ca/" lang="ca">Informació en català</a>
           <a href="/recursos/">Recursos y materiales</a>
-          <a href="/articulos/">Artículos</a>
+          <a href="/articulos/">Blog</a>
           <a href="/mi-espacio/">Mi espacio</a>
           <a href="/psicologa-arenys-de-mar/">Psicóloga en Arenys de Mar</a>
           <a href="/psicologa-maresme/">Psicóloga en el Maresme</a>
