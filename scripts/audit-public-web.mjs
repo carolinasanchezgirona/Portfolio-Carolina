@@ -11,7 +11,7 @@ const browser=await chromium.launch({headless:true});
 const report=[];
 const errors=[];
 const accessibility=[];
-const routes=["/","/psicologia/","/neuropsicologia/","/articulos/","/recursos/","/primera-visita/","/cita/","/ca/","/ca/psicologia/","/ca/cita/"];
+const routes=["/","/psicologia/","/neuropsicologia/","/articulos/","/recursos/","/primera-visita/","/cita/","/ca/","/ca/psicologia/","/ca/cita/","/privacidad/","/cookies/","/ca/privacitat/","/ca/galetes/"];
 const tomorrow=new Date(Date.now()+86400000);
 tomorrow.setUTCHours(10,0,0,0);
 const starts_at=tomorrow.toISOString(), ends_at=new Date(tomorrow.getTime()+3600000).toISOString();
@@ -47,6 +47,11 @@ try{
     await page.addScriptTag({path:axePath});
     const axe=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}}));
     accessibility.push({path,width,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+    if(/\/(privacidad|cookies|privacitat|galetes)\/$/.test(path)){
+      const table=page.locator(".legal-table-wrap table").first();await table.waitFor({state:"visible"});
+      assert.equal(await table.locator("tr").count(),/privacidad|privacitat/.test(path)?11:7);
+      result.checks.push("legal table integrity");
+    }
     if(path==="/"){
       const nav=width===1440?page.locator(".site-global-nav .site-nav-group").first():page.locator(".site-mobile-nav");
       await nav.locator("summary").first().focus();
