@@ -1,7 +1,6 @@
 import LegalLinks from "../components/legal-links";
 import type { Metadata } from "next";
 import Script from "next/script";
-import { PortalPatientMessages } from "../../components/patient-messages";
 import "./mi-espacio.css";
 import "./patient-goals.css";
 
@@ -116,9 +115,6 @@ export default function MiEspacioPage() {
                 <h3 id="space-appointment-title">Accede para ver tu próxima cita</h3>
                 <p id="space-appointment-copy">La información de agenda solo se muestra después de identificarte.</p>
               </article>
-              <section className="space-section space-today-messages" aria-label="Mis mensajes">
-                <PortalPatientMessages />
-              </section>
             <section className="space-section space-consents-section" hidden aria-labelledby="space-consents-title">
               <div className="space-section-heading">
                 <div><p className="space-eyebrow">Documentación de tu consulta</p><h3 id="space-consents-title">Documentos pendientes de firma</h3></div>
