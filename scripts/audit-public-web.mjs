@@ -1,5 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url);
+const axePath=require.resolve("axe-core/axe.min.js");
 import { mkdir, writeFile } from "node:fs/promises";
 const origin="http://127.0.0.1:4173";
 const output="audit-public";
@@ -7,7 +10,8 @@ await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true});
 const report=[];
 const errors=[];
-const routes=["/","/psicologia/","/neuropsicologia/","/articulos/","/recursos/","/primera-visita/","/cita/","/ca/","/ca/psicologia/","/ca/cita/"];
+const accessibility=[];
+const routes=["/","/psicologia/","/neuropsicologia/","/articulos/","/recursos/","/primera-visita/","/cita/","/ca/","/ca/psicologia/","/ca/cita/","/privacidad/","/cookies/","/ca/privacitat/","/ca/galetes/"];
 const tomorrow=new Date(Date.now()+86400000);
 tomorrow.setUTCHours(10,0,0,0);
 const starts_at=tomorrow.toISOString(), ends_at=new Date(tomorrow.getTime()+3600000).toISOString();
@@ -39,10 +43,20 @@ try{
     const geometry=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang}));
     assert.equal(geometry.lang,path.startsWith("/ca/")?"ca":"es");
     const result={path,width,overflow:Math.max(0,geometry.scrollWidth-geometry.viewport),checks:[]};
+    assert.ok(result.overflow<=1,"Horizontal overflow");
+    await page.addScriptTag({path:axePath});
+    const axe=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}}));
+    accessibility.push({path,width,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+    if(/\/(privacidad|cookies|privacitat|galetes)\/$/.test(path)){
+      const table=page.locator(".legal-table-wrap table").first();await table.waitFor({state:"visible"});
+      assert.equal(await table.locator("tr").count(),/privacidad|privacitat/.test(path)?11:7);
+      result.checks.push("legal table integrity");
+    }
     if(path==="/"){
       const nav=width===1440?page.locator(".site-global-nav .site-nav-group").first():page.locator(".site-mobile-nav");
-      await nav.locator("summary").first().click();
-      if(width!==1440)await nav.locator(".site-mobile-nav-section summary").first().click();
+      await nav.locator("summary").first().focus();
+      await page.keyboard.press("Enter");
+      if(width!==1440){await nav.locator(".site-mobile-nav-section summary").first().focus();await page.keyboard.press("Enter");}
       const link=nav.getByRole("link",{name:"Psicología sanitaria",exact:true});
       await link.waitFor({state:"visible"});
       result.checks.push("service navigation");
@@ -57,8 +71,12 @@ try{
       await page.locator(".first-slot-button").click();
       assert.equal(await page.locator("#booking-submit").isEnabled(),true);
       assert.match(await page.locator("#selection-summary").innerText(),/75/);
-      await page.locator("#toggle-calendar").click();
-      await page.locator(".calendar-day.has-slots").first().waitFor({state:"visible"});
+      const toggle=page.locator("#toggle-calendar"); await toggle.focus();await page.keyboard.press("Enter");
+      assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+      const day=page.locator(".calendar-day.has-slots").first();await day.waitFor({state:"visible"});await day.focus();await page.keyboard.press("Enter");
+      assert.equal(await day.getAttribute("aria-pressed"),"true");
+      assert.equal(await day.evaluate(el=>el===document.activeElement),true,"Calendar focus is retained");
+      await page.locator(".time-option").first().waitFor({state:"visible"});
       result.checks.push("mock availability, neuropsychology price, selection, calendar; no submission");
     }
     await page.screenshot({path:output+"/"+label+".png"});
@@ -67,6 +85,6 @@ try{
   }
   await context.close();
  }
-}finally{await browser.close();await writeFile(output+"/report.json",JSON.stringify({report,errors},null,2));}
-console.log(JSON.stringify({report,errors},null,2));
-if(errors.length)process.exitCode=1;
+}finally{await browser.close();await writeFile(output+"/report.json",JSON.stringify({report,errors,accessibility},null,2));}
+console.log(JSON.stringify({report,errors,accessibility},null,2));
+if(errors.length || accessibility.some(entry=>entry.violations.length>0))process.exitCode=1;
