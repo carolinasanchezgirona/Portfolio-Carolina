@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Poner límites en las relaciones",
   description: "Atención psicológica para dificultad para poner límites, relaciones desgastantes, culpa al decir no y conflictos repetidos. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/limites-y-relaciones-dificiles/" },
+  alternates: { canonical: "/limites-y-relaciones-dificiles/", languages: { es: "/limites-y-relaciones-dificiles/", ca: "/ca/limits-i-relacions/" } },
   openGraph: {
     title: "Límites y relaciones difíciles | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar límites, culpa, sobreimplicación y patrones relacionales que generan desgaste.",
