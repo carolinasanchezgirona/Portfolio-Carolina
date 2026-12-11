@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Citas Carolina",
+    title: "Cites Carolina",
     statusBarStyle: "default",
   },
 };
@@ -113,7 +113,7 @@ export default function BookingPage() {
             obligació legal; poden existir transferències internacionals amb garanties.
             Pots exercir els teus drets escrivint a{" "}
             <a href="mailto:contact@carolinasanchezgirona.com">contact@carolinasanchezgirona.com</a>.
-            Consulta la <a href="/ca/privacitat/" target="_blank" rel="noopener noreferrer">informació de privacitat i accés al text complet</a>.
+            Consulta la <a href="/ca/privacitat/" target="_blank" rel="noopener noreferrer">informació de privacitat i accés al text complet (castellà)</a>.
           </div>
           <p className="booking-terms">En confirmar la reserva acceptes les{" "}
             <a href="#cancellation-information">condicions de cancel·lació</a>.
@@ -130,7 +130,7 @@ export default function BookingPage() {
 
       <Script src="/booking.js?v=20261211-ca" strategy="afterInteractive" />
       <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
-      <Script src="/pwa.js" strategy="afterInteractive" />
+      <Script src="/pwa.js?v=20261211-ca" strategy="afterInteractive" />
     </main>
   );
 }
