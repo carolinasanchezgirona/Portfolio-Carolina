@@ -53,6 +53,7 @@ try{
       await page.locator(".first-slot-button").waitFor({state:"visible"});
       await page.locator('input[name="service_code"][value="neuropsicologia"]').check();
       assert.match(await page.locator("#selected-service-price").innerText(),/75/);
+      assert.match(await page.locator(".first-slot-price").innerText(),/75/);
       await page.locator(".first-slot-button").click();
       assert.equal(await page.locator("#booking-submit").isEnabled(),true);
       assert.match(await page.locator("#selection-summary").innerText(),/75/);
