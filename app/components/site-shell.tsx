@@ -29,23 +29,35 @@ function usesGlobalChrome(pathname: string) {
   return pathname !== "/entre-sesiones" && pathname !== "/entre-sesiones/";
 }
 
-const serviceNavigation = [
-  { href: "/psicologia/", label: "Psicología" },
-  { href: "/neuropsicologia/", label: "Neuropsicología" },
-  { href: "/evaluacion-neuropsicologica/", label: "Evaluación neuropsicológica" },
-  { href: "/evaluacion-tdah-adultos/", label: "Evaluación de TDAH en adultos" },
-  { href: "/evaluacion-tea-adultos/", label: "Evaluación de TEA en adultos" },
-  { href: "/orientacion-tdah-tea-adultos/", label: "¿TDAH, TEA u otra causa?" },
-  { href: "/evaluacion-altas-capacidades-adultos/", label: "Altas capacidades en adultos" },
-  { href: "/evaluacion-dislexia/", label: "Evaluación de dislexia" },
-  { href: "/consultoria-neuropsicologica-juridica/", label: "Consultoría neuropsicológica" },
-] as const;
-
-const servicePaths = [
-  "/psicologia/", "/neuropsicologia/", "/ansiedad/",
-  "/duelo/", "/evaluacion-neuropsicologica/", "/evaluacion-tdah-adultos/", "/evaluacion-tea-adultos/", "/orientacion-tdah-tea-adultos/", "/evaluacion-altas-capacidades-adultos/",
-  "/problemas-de-memoria/", "/psicologa-arenys-de-mar/", "/evaluacion-dislexia/", "/consultoria-neuropsicologica-juridica/",
+const serviceGroups = [
+  { label: "Psicología", links: [
+    {href:"/psicologia/",label:"Psicología sanitaria"},
+    {href:"/ansiedad/",label:"Ansiedad y preocupación"},
+    {href:"/rumiacion-y-pensamientos-repetitivos/",label:"Rumiación"},
+    {href:"/depresion/",label:"Estado de ánimo"},
+    {href:"/autoestima-y-autocritica/",label:"Autoestima"},
+    {href:"/limites-y-relaciones-dificiles/",label:"Relaciones y límites"},
+    {href:"/duelo/",label:"Duelo y pérdidas"},
+    {href:"/estres-y-sobrecarga/",label:"Estrés y sobrecarga"},
+  ]},
+  { label: "Neuropsicología", links: [
+    {href:"/neuropsicologia/",label:"Neuropsicología clínica"},
+    {href:"/problemas-de-memoria/",label:"Memoria y cambios cognitivos"},
+    {href:"/familiares-y-cuidadores-de-personas-con-demencia/",label:"Familiares y cuidadores"},
+    {href:"/evaluacion-neuropsicologica/",label:"Evaluación neuropsicológica"},
+    {href:"/evaluacion-tdah-adultos/",label:"TDAH en adultos"},
+    {href:"/evaluacion-tea-adultos/",label:"TEA en adultos"},
+    {href:"/orientacion-tdah-tea-adultos/",label:"¿TDAH, TEA u otra causa?"},
+    {href:"/evaluacion-altas-capacidades-adultos/",label:"Altas capacidades"},
+    {href:"/evaluacion-dislexia/",label:"Evaluación de dislexia"},
+    {href:"/rehabilitacion-neuropsicologica/",label:"Rehabilitación neuropsicológica"},
+  ]},
+  { label: "Servicios especializados", links: [
+    {href:"/consultoria-neuropsicologica-juridica/",label:"Consultoría neuropsicológica"},
+    {href:"/residencias/",label:"Residencias y centros"},
+  ]},
 ];
+const servicePaths = serviceGroups.flatMap(group => group.links.map(link => link.href));
 
 function ChevronIcon() {
   return <svg className="site-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
@@ -73,10 +85,8 @@ function SiteHeader({ pathname }: { pathname: string }) {
       <nav className="nav site-global-nav" aria-label="Navegación principal">
         <details className={"site-nav-group" + (servicesActive ? " is-current" : "")}>
           <summary>Servicios <ChevronIcon /></summary>
-          <div className="site-nav-submenu">
-            {serviceNavigation.map(({ href, label }) =>
-              <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>
-            )}
+          <div className="site-nav-submenu service-nav-balanced">
+            {serviceGroups.map(group => <div key={group.label} className="service-nav-category"><strong>{group.label}</strong>{group.links.map(({href,label}) => <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>)}</div>)}
           </div>
         </details>
         <details className="site-nav-group">
@@ -103,9 +113,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
             <details className="site-mobile-nav-section">
               <summary>Servicios <ChevronIcon /></summary>
               <div className="site-mobile-nav-items">
-                {serviceNavigation.map(({ href, label }) =>
-                  <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>
-                )}
+                {serviceGroups.map(group => <div key={group.label} className="service-nav-category"><strong>{group.label}</strong>{group.links.map(({href,label}) => <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>)}</div>)}
               </div>
             </details>
             <details className="site-mobile-nav-section">
@@ -158,11 +166,16 @@ function SiteFooter() {
           <a href="/psicologia/">Psicología General Sanitaria</a>
           <a href="/ansiedad/">Ansiedad</a>
           <a href="/duelo/">Duelo y pérdidas</a>
+          <a href="/depresion/">Estado de ánimo</a>
+          <a href="/autoestima-y-autocritica/">Autoestima</a>
+          <a href="/limites-y-relaciones-dificiles/">Relaciones y límites</a>
         </nav>
 
         <nav className="site-footer-column" aria-label="Neuropsicología">
           <p className="site-footer-heading">Neuropsicología</p>
           <a href="/neuropsicologia/">Neuropsicología</a>
+          <a href="/problemas-de-memoria/">Memoria</a>
+          <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Familiares y cuidadores</a>
           <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a>
           <a href="/orientacion-tdah-tea-adultos/">¿TDAH, TEA u otra causa?</a>
           <a href="/consultoria-neuropsicologica-juridica/">Consultoría neuropsicológica</a>
