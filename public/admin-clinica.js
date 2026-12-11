@@ -2807,7 +2807,18 @@
     active.forEach((item) => els.todayList.append(appointmentCard(item)));
   }
 
+  function renderDirectoryMetrics() {
+    const updateDirectoryMetric = (id, value) => { const node = $(id); if (node) node.textContent = String(value); };
+    const now = Date.now(), limit = now + 7 * 86400000;
+    const upcoming = appointments.filter(item => item.patient_email !== "bloqueo@agenda.interno" && ["confirmed","pending"].includes(item.status) && Date.parse(item.starts_at) >= now && Date.parse(item.starts_at) < limit);
+    updateDirectoryMetric("#clinic-directory-active", patients.filter(p=>p.status!=="archived").length);
+    updateDirectoryMetric("#clinic-directory-upcoming", upcoming.length);
+    updateDirectoryMetric("#clinic-directory-pending", upcoming.filter(item=>item.status==="pending").length);
+    updateDirectoryMetric("#clinic-directory-archived", patients.filter(p=>p.status==="archived").length);
+  }
+
   function renderPatients(query = "") {
+    renderDirectoryMetrics();
     const term = String(query || "").trim().toLowerCase();
     // Privacy by default: never expose the full patient directory on entry.
     // Require a meaningful search before revealing any patient record.
@@ -2842,25 +2853,18 @@
       const body = create("div");
       body.append(create("h3", "", patient.full_name || patient.public_code), create("p", "", patient.public_code));
       const data = create("div", "clinic-directory-data");
-      const birth = patient.birth_date && Number.isFinite(Date.parse(patient.birth_date)) ? dateShort.format(new Date(patient.birth_date+"T00:00:00")) : "No consta";
       const next = bookings.filter(b => ["confirmed","pending"].includes(b.status) && Date.parse(b.starts_at) > Date.now()).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at))[0];
+      const last = patientSessions(patient.id).filter(s=>s.status==="approved" && s.session_date).sort((a,b)=>String(b.session_date).localeCompare(String(a.session_date)))[0];
       const values = [
-        ["Nacimiento", birth + (patientAge(patient.birth_date) ? " · "+patientAge(patient.birth_date)+" años" : "")],
-        ["Correo", patient.email || "No consta"],
-        ["Móvil", patient.phone || "No consta"],
-        ["Forma de pago habitual", clinicalProfile(patient).administrative_payment_methods || "No registrada"],
-        ["Próxima cita propia", next ? dateShort.format(new Date(next.starts_at))+" · "+timeFormat.format(new Date(next.starts_at))+" · "+statusLabel(next.status) : "Sin próxima cita"]
+        ["Próxima cita propia", next ? dateShort.format(new Date(next.starts_at))+" · "+timeFormat.format(new Date(next.starts_at)) : "Sin próxima cita"],
+        ["Estado", patient.status === "archived" ? "Archivado" : "Activo"],
+        ["Última sesión", last ? dateShort.format(new Date(String(last.session_date).slice(0,10)+"T12:00:00")) : "No consta"]
       ];
       for (const [label,value] of values) {
         const cell = create("div");
         cell.append(create("span","clinic-directory-label",label),create("span","clinic-directory-value",value));
         data.append(cell);
       }
-      if (patient.status === "archived") body.append(create("span", "clinic-archived-badge", "Archivado"));
-      if (visits[0]) {
-        body.append(create("p", "", `${visits[0].external_provider} · ${externalCenterLabel(visits[0].center)} · ${visits[0].insurance_provider} · ${externalVisitWhen(visits[0])}`));
-      }
-      const summary = create("p", "", `${bookings.length} cita(s) propia(s) · ${visits.length} visita(s) externa(s) · ${patientAttendance(patient.id).length} registro(s) de asistencia · ${patientSessions(patient.id).length} sesión(es) clínica(s)`);
       const button = create("button", "clinic-secondary", "Abrir ficha");
       button.type = "button";
       button.addEventListener("click", () => openPatient(patient));

@@ -21,7 +21,6 @@ export default function AdminWorkspaceNav({ active }: { active: Area }) {
   const options = [
     { key: "today", icon: "today", label: "Inicio", href: "/admin/" },
     { key: "agenda", icon: "agenda", label: "Agenda", href: "/admin/agenda/" },
-    { key: "mensajes", icon: "messages", label: "Mensajes de pacientes", href: "/admin/mensajes/" },
     { key: "notificaciones", icon: "bell", label: "Centro de avisos", href: "/admin/notificaciones/" },
     { key: "patients", icon: "patients", label: "Pacientes", href: "/admin/clinica/?panel=1&view=patients" },
   ] as const;
@@ -31,14 +30,23 @@ export default function AdminWorkspaceNav({ active }: { active: Area }) {
         aria-current={active === item.key ? "page" : undefined}>
         <NavIcon name={item.icon} /><span>{item.label}</span>
       </a>)}
+      <div className="workspace-sidebar-direct">
+        <p className="admin-workspace-more-label">Trabajo clínico</p>
+        <a href="/admin/clinica/informes/" aria-current={active === "informes" ? "page" : undefined}><NavIcon name="pending" /> Informes y valoraciones</a>
+        <a href="/admin/clinica/protocolos/" aria-current={active === "protocolos" ? "page" : undefined}><NavIcon name="pending" /> Protocolos clínicos</a>
+        <a href="/admin/clinica/documentacion/" aria-current={active === "biblioteca" ? "page" : undefined}><NavIcon name="pending" /> Documentación</a>
+        <p className="admin-workspace-more-label">Organización</p>
+        <a href="/admin/residencia/" aria-current={active === "residencia" ? "page" : undefined}><NavIcon name="patients" /> Residencia</a>
+        <a href="/admin/tareas/" aria-current={active === "tareas" ? "page" : undefined}><NavIcon name="pending" /> Tareas y notas</a>
+        <a href="/admin/economia/" aria-current={active === "economia" ? "page" : undefined}><NavIcon name="pending" /> Economía</a>
+      </div>
       <details className="admin-workspace-more">
-        <summary className={!["agenda", "otra", "mensajes", "notificaciones"].includes(active) ? "is-active" : undefined}><NavIcon name="more" /><span>Más</span></summary>
+        <summary className={!["agenda", "otra", "mensajes", "notificaciones"].includes(active) ? "is-active" : undefined}><NavIcon name="more" /><span>Herramientas</span></summary>
         <div className="admin-workspace-more-panel">
           <p className="admin-workspace-more-label">Clínica y evaluación</p>
           <a href="/admin/clinica/?panel=1">Gestión clínica</a>
           <a href="/admin/clinica/protocolos/" aria-current={active === "protocolos" ? "page" : undefined}>Protocolos clínicos</a>
           <a href="/admin/clinica/informes/" aria-current={active === "informes" ? "page" : undefined}>Informes y valoraciones</a>
-          <a href="/admin/clinica/materiales-externos/">Biblioteca clínica</a>
           <a href="/admin/clinica/documentacion/" aria-current={active === "biblioteca" ? "page" : undefined}>Documentación</a>
           <p className="admin-workspace-more-label">Organización y seguimiento</p>
           <a href="/admin/tareas/" aria-current={active === "tareas" ? "page" : undefined}>Tareas y notas</a>

@@ -59,3 +59,49 @@
 
 /* Accesos directos de comunicación */
 .clinic-page .clinic-navigation > a:is([href="/admin/mensajes/"],[href="/admin/notificaciones/"]):not(.is-active){background:var(--admin-soft);color:var(--admin-action)}
+
+/* Panel profesional: navegación lateral de trabajo, barra inferior en móvil. */
+.clinic-sidebar-direct{display:none}
+.clinic-page .clinic-patients-primary{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}
+.clinic-page .clinic-patients-primary>a{display:inline-flex;align-items:center;text-decoration:none}
+.clinic-page #clinic-patients-view .clinic-page-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:12px 0 24px;padding:0;border:0}
+.clinic-page #clinic-patients-view .clinic-page-heading>div:first-child{flex:1 1 270px;min-width:0}
+.clinic-page #clinic-patients-view .clinic-page-heading h2{font-size:clamp(2rem,4vw,3rem);line-height:1.04;letter-spacing:-.03em}
+.clinic-page .clinic-directory-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.clinic-page .clinic-directory-summary article{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px;border:1px solid #e0e5e3;border-radius:13px;background:#edf1f0;color:#304750;min-width:0}
+.clinic-page .clinic-directory-summary article:nth-child(2){background:#eff3ea}.clinic-page .clinic-directory-summary article:nth-child(3){background:#f7f0e5}.clinic-page .clinic-directory-summary article:nth-child(4){background:#f0eeee}
+.clinic-page .clinic-directory-summary span{font-size:.84rem;font-weight:650;line-height:1.35}.clinic-page .clinic-directory-summary strong{font-family:var(--font-newsreader),Georgia,serif;font-size:2rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.clinic-page #clinic-patients-view .clinic-patients-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;padding:12px 0;margin:0 0 12px;width:100%;min-width:0}
+.clinic-page #clinic-patients-view .clinic-search-field{flex:1 1 320px;max-width:100%;min-width:0}
+.clinic-page #clinic-patients-view .clinic-search-field input{width:100%;min-width:0;max-width:100%}
+.clinic-page #clinic-patients-view .clinic-archived-toggle{white-space:normal;flex:0 1 auto;font-size:.85rem}
+.clinic-page #clinic-patients-view .clinic-inline-info{font-size:.8rem;margin:10px 0;color:var(--admin-muted)}
+.clinic-page #clinic-patient-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid #dfe4e2;border-radius:14px;background:#fff;overflow:hidden}
+.clinic-page #clinic-patient-list .clinic-directory-card{display:grid;grid-template-columns:minmax(145px,1.1fr) minmax(0,2fr) auto;align-items:center;gap:16px;margin:0;padding:16px 18px;border:0;border-bottom:1px solid #e4e8e6;border-radius:0;box-shadow:none;background:#fff;min-width:0}
+.clinic-page #clinic-patient-list .clinic-directory-card:last-child{border-bottom:0}
+.clinic-page #clinic-patient-list .clinic-directory-card:hover{background:#f7f9f8}
+.clinic-page #clinic-patient-list .clinic-directory-card h3{font-size:1rem;font-weight:700;overflow-wrap:anywhere;margin:0 0 4px}
+.clinic-page #clinic-patient-list .clinic-directory-card p{font-size:.8rem;margin:0;color:var(--admin-muted)}
+.clinic-page #clinic-patient-list .clinic-directory-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;min-width:0}
+.clinic-page #clinic-patient-list .clinic-directory-data>div{min-width:0}
+.clinic-page #clinic-patient-list .clinic-directory-label{font-size:.7rem;line-height:1.3;color:#52666e}
+.clinic-page #clinic-patient-list .clinic-directory-value{font-size:.84rem;line-height:1.4;overflow-wrap:anywhere;color:#304750}
+.clinic-page #clinic-patient-list .clinic-private-search-empty{border:0;min-height:110px;padding:26px;font-size:.9rem;line-height:1.6;background:#fff;color:#52666e}
+@media(min-width:801px){
+ .clinic-page .clinic-app{width:100%!important;max-width:none!important;margin:0!important;padding:20px 28px 32px 258px!important}
+ .clinic-page .clinic-navigation{position:fixed!important;top:0!important;left:0!important;bottom:0!important;right:auto!important;width:232px!important;max-width:232px!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;gap:3px!important;padding:22px 12px!important;margin:0!important;border:0!important;border-right:1px solid #dce1de!important;border-radius:0!important;background:#f8f6f1!important;box-shadow:none!important;overflow-y:auto!important;overscroll-behavior:contain}
+ .clinic-page .clinic-navigation:before{content:"DEMEMORIA · ÁREA PROFESIONAL";display:block;padding:10px 9px 22px;font-size:.76rem;font-weight:800;letter-spacing:.07em;color:#304750}
+ .clinic-page .clinic-navigation>button,.clinic-page .clinic-navigation>a,.clinic-page .clinic-navigation>details>summary{justify-content:flex-start;flex:0 0 auto;min-width:0;width:100%;min-height:43px;text-align:left;padding:9px 10px;font-size:.83rem}
+ .clinic-page .clinic-navigation>details{flex:0 0 auto;width:100%}
+ .clinic-page .clinic-sidebar-direct{display:grid;gap:2px}
+ .clinic-page .clinic-sidebar-direct .clinic-more-item{gap:9px;font-size:.83rem;min-height:39px;padding:8px 10px;line-height:1.3}
+ .clinic-page .clinic-sidebar-direct .clinic-more-heading{margin-top:13px}
+ .clinic-page .clinic-more-panel{position:static!important;width:100%!important;max-height:none!important;margin-top:3px;box-shadow:none;border:0;background:transparent;padding:0}
+ .clinic-page .clinic-more-panel>a:is([href="/admin/clinica/protocolos/"],[href="/admin/clinica/informes/"],[href="/admin/clinica/materiales-externos/"],[href="/admin/clinica/documentacion/"],[href="/admin/residencia/"],[href="/admin/tareas/"],[href="/admin/economia/"]){display:none}
+ .clinic-page .clinic-more-panel>.clinic-more-heading:first-child{display:none}
+}
+@media(max-width:999px){.clinic-page .clinic-directory-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.clinic-page .clinic-navigation{grid-template-columns:repeat(5,minmax(0,1fr))}.clinic-page #clinic-patient-list .clinic-directory-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:15px}.clinic-page #clinic-patient-list .clinic-directory-data{grid-template-columns:repeat(2,minmax(0,1fr))}.clinic-page .clinic-patients-primary{justify-content:flex-start}.clinic-page .clinic-directory-summary article{padding:14px}.clinic-page .clinic-directory-summary strong{font-size:1.7rem}}
+@media print{.clinic-page .clinic-navigation{display:none!important}.clinic-page .clinic-app{padding:0!important}}
+
+@media(min-width:801px) and (max-width:1099px){.clinic-page .clinic-app{padding-left:206px!important;padding-right:16px!important}.clinic-page .clinic-navigation{width:190px!important;max-width:190px!important;padding:14px 8px!important}.clinic-page .clinic-navigation>button,.clinic-page .clinic-navigation>a,.clinic-page .clinic-navigation>details>summary{white-space:normal}.clinic-page #clinic-patient-list .clinic-directory-card{grid-template-columns:minmax(0,1fr) auto;gap:8px}.clinic-page #clinic-patient-list .clinic-directory-data{grid-column:1/-1;grid-row:2}.clinic-page #clinic-patient-list .clinic-directory-card>button{grid-column:2;grid-row:1}}
