@@ -37,6 +37,34 @@ const data:CatalanPageData={
     [
       "Primera visita",
       "/ca/primera-visita/"
+    ],
+    [
+      "TDAH en adults",
+      "/ca/avaluacio-tdah-adults/"
+    ],
+    [
+      "TEA en adults",
+      "/ca/avaluacio-tea-adults/"
+    ],
+    [
+      "Altes capacitats",
+      "/ca/avaluacio-altes-capacitats-adults/"
+    ],
+    [
+      "Dislèxia",
+      "/ca/avaluacio-dislexia/"
+    ],
+    [
+      "Memòria",
+      "/ca/problemes-de-memoria/"
+    ],
+    [
+      "Rehabilitació",
+      "/ca/rehabilitacio-neuropsicologica/"
+    ],
+    [
+      "Tarifes",
+      "/ca/tarifes-avaluacions/"
     ]
   ]
 };
