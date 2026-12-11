@@ -25,3 +25,14 @@
   .site-global-header .brand-name { font-size: 1rem; }
   .site-global-header .brand-sub { font-size: .56rem; letter-spacing: .03em; }
 }
+
+/* Agrupación equilibrada de servicios, navegación con teclado y móvil. */
+.service-nav-category {display:grid;gap:.25rem;align-content:start;min-width:0;}
+.service-nav-category strong {display:block;padding:.5rem .75rem;font-size:.85rem;line-height:1.4;border-bottom:1px solid currentColor;}
+.service-nav-category a {white-space:normal;overflow-wrap:anywhere;}
+.site-nav-submenu.service-nav-balanced {width:min(740px,calc(100vw - 48px));max-height:70vh;overflow-y:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;}
+.site-nav-group[open] > .service-nav-balanced {display:grid;}
+.site-mobile-nav-items .service-nav-category {margin-bottom:.75rem;}
+#primera-visita details {margin:1rem 0;}
+#primera-visita summary {cursor:pointer;font-weight:600;min-height:44px;}
+@media (max-width:760px){.site-nav-submenu.service-nav-balanced{grid-template-columns:1fr;width:auto;}}

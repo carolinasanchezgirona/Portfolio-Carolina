@@ -125,7 +125,7 @@ function PublicAnalyticsConsent({ pathname }: { pathname: string }) {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (!(link instanceof HTMLAnchorElement)) return;
       const href = link.getAttribute("href") || "";
-      const eventName = href.startsWith("tel:") ? "contact_phone_click" : href.startsWith("mailto:") ? "contact_email_click" : /^\/cita\/?(?:\?|$)/.test(href) ? "booking_click" : null;
+      const eventName = href.startsWith("tel:") ? "contact_phone_click" : href.startsWith("mailto:") ? "contact_email_click" : /^\/cita\/?(?:[?#]|$)/.test(href) ? "booking_click" : null;
       if (eventName) window.gtag?.("event", eventName);
     };
     document.addEventListener("click", onClick, true);
