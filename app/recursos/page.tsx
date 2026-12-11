@@ -38,8 +38,13 @@ export default function RecursosPage() {
             <div className="resources-hero-tags" aria-label="Tipos de recursos">
               <span>Cuadernos</span><span>Guías</span><span>Profesionales</span>
             </div>
-            <figure className="resources-library-photo">
-              <img src="/carolina-sanchez-como-trabajo.webp" alt="Carolina Sánchez trabajando con una libreta" loading="eager" decoding="async" />
+            <figure className="resources-library-covers">
+              <div className="resources-library-cover-grid">
+                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/minimi-y-la-fabrica-de-los-y-si.png" alt="Portada de Minimi y la fábrica de los «¿Y si…?»" width="200" height="280" decoding="async" />
+                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/busca-las-12-diferencias-adultos.png" alt="Portada de Busca las 12 diferencias" width="200" height="280" decoding="async" />
+                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/el-dia-en-que-todo-se-volvio-del-reves.png" alt="Portada de El día en que todo se volvió del revés" width="200" height="280" decoding="async" />
+              </div>
+              <figcaption>Una selección de materiales originales de la biblioteca.</figcaption>
             </figure>
           </aside>
         </div>
