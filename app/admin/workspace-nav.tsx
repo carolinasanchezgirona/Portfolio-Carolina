@@ -34,7 +34,6 @@ export default function AdminWorkspaceNav({ active }: { active: Area }) {
         <p className="admin-workspace-more-label">Trabajo clínico</p>
         <a href="/admin/clinica/informes/" aria-current={active === "informes" ? "page" : undefined}><NavIcon name="pending" /> Informes y valoraciones</a>
         <a href="/admin/clinica/protocolos/" aria-current={active === "protocolos" ? "page" : undefined}><NavIcon name="pending" /> Protocolos clínicos</a>
-        <a href="/admin/clinica/materiales-externos/"><NavIcon name="pending" /> Biblioteca clínica</a>
         <a href="/admin/clinica/documentacion/" aria-current={active === "biblioteca" ? "page" : undefined}><NavIcon name="pending" /> Documentación</a>
         <p className="admin-workspace-more-label">Organización</p>
         <a href="/admin/residencia/" aria-current={active === "residencia" ? "page" : undefined}><NavIcon name="patients" /> Residencia</a>
@@ -48,7 +47,6 @@ export default function AdminWorkspaceNav({ active }: { active: Area }) {
           <a href="/admin/clinica/?panel=1">Gestión clínica</a>
           <a href="/admin/clinica/protocolos/" aria-current={active === "protocolos" ? "page" : undefined}>Protocolos clínicos</a>
           <a href="/admin/clinica/informes/" aria-current={active === "informes" ? "page" : undefined}>Informes y valoraciones</a>
-          <a href="/admin/clinica/materiales-externos/">Biblioteca clínica</a>
           <a href="/admin/clinica/documentacion/" aria-current={active === "biblioteca" ? "page" : undefined}>Documentación</a>
           <p className="admin-workspace-more-label">Organización y seguimiento</p>
           <a href="/admin/tareas/" aria-current={active === "tareas" ? "page" : undefined}>Tareas y notas</a>
