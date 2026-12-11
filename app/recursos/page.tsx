@@ -26,12 +26,11 @@ export default function RecursosPage() {
             <p className="resources-lead">Diseño cuadernos, guías y ejercicios desde mi práctica clínica, con una finalidad concreta. Para personas adultas, familias y profesionales.</p>
             <div className="editorial-actions resources-hero-actions">
               <a className="editorial-btn editorial-btn-primary" href="#destacados-title">Explorar materiales <span aria-hidden="true">↗</span></a>
-              <a className="editorial-btn editorial-btn-secondary" href="#free-title">Ver recursos gratuitos</a>
+              <a className="editorial-btn editorial-btn-secondary" href="#recursos-gratuitos">Ver recursos gratuitos</a>
             </div>
             <div className="resources-hero-meta" aria-label="Características de los materiales">
               <span>Recursos gratuitos y de pago</span><span>Descarga digital</span>
             </div>
-            <a className="resources-hero-articles" href="/articulos/">Consultar artículos de divulgación →</a>
           </div>
           <aside className="resources-hero-note" aria-labelledby="resources-library-title">
             <span>Biblioteca digital · Carolina Sánchez</span>
@@ -57,14 +56,13 @@ export default function RecursosPage() {
         </div>
       </section>
 
-      <section className="editorial-section resources-free" aria-labelledby="navidades-con-sentido-title">
-        <div className="editorial-wrap resources-free-grid">
-          <div>
+      <section className="editorial-section resources-free resources-feature-visual" id="recursos-gratuitos" aria-labelledby="navidades-con-sentido-title">
+        <div className="editorial-wrap resources-feature-grid">
+          <figure className="resources-feature-cover"><img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Actividades navideñas con sentido, por Carolina Sánchez" width="220" height="312" loading="lazy" decoding="async" /></figure>
+          <div className="resources-feature-copy">
             <p className="editorial-section-eyebrow">Nuevo recurso gratuito · Neuropsicología</p>
             <h2 id="navidades-con-sentido-title">Navidades con sentido</h2>
-            <p>Actividades terapéuticas navideñas para personas con demencia.</p>
-          </div>
-          <div>
+            <p className="resources-feature-subtitle">Actividades terapéuticas navideñas para personas con demencia.</p>
             <p>Guía práctica ilustrada para profesionales y equipos asistenciales. Incluye actividades de reminiscencia, estimulación sensorial, música, manualidades y dinámicas grupales, con propuestas adaptadas a distintos niveles de deterioro cognitivo y fichas imprimibles.</p>
             <p><strong>PDF · 70 páginas · Gratuito</strong></p>
             <a className="editorial-btn editorial-btn-primary" href="https://drive.google.com/file/d/1EeZBdzSEQt7LreQ0W8jmUXFV2zwik5GB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Descargar gratis (PDF)</a>
@@ -89,6 +87,7 @@ export default function RecursosPage() {
       <section className="editorial-section resources-newsletter-refined" aria-labelledby="newsletter-title">
         <div className="editorial-wrap">
           <div className="resources-newsletter-card">
+            <img className="resources-newsletter-illustration" src="/recursos-boletin.svg" width="180" height="140" alt="" loading="lazy" />
             <div className="resources-newsletter-copy">
               <p className="editorial-section-eyebrow">RECURSOS GRATUITOS POR CORREO</p>
               <h2 id="newsletter-title" >¿Quieres recibir nuevos cuadernos y ejercicios?</h2>
@@ -99,16 +98,15 @@ export default function RecursosPage() {
         </div>
       </section>
 
-      <section className="editorial-section resources-free" aria-labelledby="cuadernos-estimulacion-title">
-        <div className="editorial-wrap resources-free-grid">
-          <div>
+      <section className="editorial-section resources-free resources-feature-visual" aria-labelledby="cuadernos-estimulacion-title">
+        <div className="editorial-wrap resources-feature-grid">
+          <figure className="resources-feature-cover"><img src="/recursos-coleccion-cognitiva.svg" alt="Representación editorial de la colección de cuadernos de estimulación cognitiva, en preparación" width="280" height="360" loading="lazy" decoding="async" /><figcaption>Propuesta de portada · colección en preparación</figcaption></figure>
+          <div className="resources-feature-copy">
             <p className="editorial-section-eyebrow">Nueva colección · Neuropsicología</p>
             <h2 id="cuadernos-estimulacion-title">Cuadernos de estimulación cognitiva para adultos.</h2>
-          </div>
-          <div>
             <p>Una colección original de actividades de atención, memoria y funciones ejecutivas, pensada para personas adultas, profesionales y centros. Los volúmenes comerciales están en preparación; ya puedes consultar una muestra gratuita, imprimible y con soluciones.</p>
-            <a className="editorial-btn editorial-btn-primary" href="/recursos/cuadernos-estimulacion-cognitiva/">Conocer la colección</a>
-            <a className="editorial-btn editorial-btn-secondary" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver muestra gratuita</a>
+            <div className="editorial-actions"><a className="editorial-btn editorial-btn-primary" href="/recursos/cuadernos-estimulacion-cognitiva/">Conocer la colección</a>
+            <a className="editorial-btn editorial-btn-secondary" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver muestra gratuita</a></div>
           </div>
         </div>
       </section>
@@ -123,16 +121,6 @@ export default function RecursosPage() {
             <article><span>01</span><h3>Uso personal</h3><p>Cuadernos de trabajo sobre ansiedad, sueño, duelo, autoestima y regulación emocional.</p></article>
             <article><span>02</span><h3>Neuropsicología</h3><p>Materiales de memoria, atención, funciones ejecutivas y estimulación cognitiva para el día a día.</p></article>
             <article><span>03</span><h3>Profesionales</h3><p>Psicoeducación, registros y hojas de trabajo preparadas para integrar en la práctica clínica.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section className="editorial-section resources-free" aria-labelledby="free-title">
-        <div className="editorial-wrap resources-free-grid">
-          <div><p className="editorial-section-eyebrow">Recursos gratuitos</p><h2 id="free-title">Materiales para descargar y utilizar.</h2></div>
-          <div>
-            <p>La biblioteca incluye y seguirá incorporando materiales gratuitos de apoyo y psicoeducación.</p>
-            <a className="editorial-btn editorial-btn-secondary" href="/articulos/">Ver artículos</a><p><a href="/primera-visita/">Guía para preparar la primera visita</a> · <a href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Muestra gratuita de estimulación cognitiva</a></p>
           </div>
         </div>
       </section>
