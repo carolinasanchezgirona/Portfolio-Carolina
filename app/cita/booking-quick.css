@@ -5,3 +5,17 @@
 .booking-terms{margin:0 0 10px;color:#36556B;font-size:.84rem;line-height:1.6}
 .booking-first-visit-help{margin-bottom:12px}
 @media(max-width:680px){.booking-privacy{padding:12px;font-size:.77rem}.booking-terms{font-size:.82rem}}
+
+/* Controles de reserva: contraste, legibilidad y foco sin afectar el panel clínico. */
+.booking-page .booking-submit,.booking-page .calendar-day.is-selected,.booking-page .time-option.is-selected,.booking-page .time-option:hover{background:#304750!important;border-color:#304750!important;color:#fff!important}
+.booking-page .booking-submit:hover:not(:disabled){background:#405a65!important;border-color:#405a65!important;color:#fff!important}
+.booking-page :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #304750!important;outline-offset:3px}
+.booking-page .form-field input{border-color:#637675}
+.booking-page :is(.first-slot-button,.text-button,.calendar-nav,.privacy-details summary){min-height:44px}
+.booking-page .calendar-nav{width:44px;height:44px}
+.booking-page .calendar-toolbar{grid-template-columns:44px 1fr 44px}
+.booking-page .calendar-weekdays{color:#53636b}
+.booking-page :is(.form-help,.booking-terms,.booking-privacy,.privacy-details p){font-size:.9rem;line-height:1.65;color:#40535d}
+.booking-page :is(.booking-privacy,.booking-terms) a{color:#145c63;text-decoration:underline}
+.booking-page .patient-type-option small{font-size:.875rem;line-height:1.55}
+.booking-page .first-available>span{white-space:normal}

@@ -208,7 +208,8 @@
     showMessage("");
     window.gtag?.("event", "booking_slot_selected");
     if (window.matchMedia("(max-width: 760px)").matches) {
-      window.setTimeout(() => form.scrollIntoView({ behavior: "smooth", block: "start" }), 180);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => form.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "start" }), 180);
     }
     document.querySelectorAll(".time-option, .first-slot-button").forEach((button) => {
       const selected = button.dataset.startsAt === slot.starts_at;
@@ -257,7 +258,7 @@
     if (els.toggle) els.toggle.hidden = false;
   }
 
-  function renderTimes(key) {
+  function renderTimes(key, restoreFocus = false) {
     state.selectedDate = key;
     const daySlots = slotsByDate().get(key) || [];
     els.times?.replaceChildren();
@@ -268,6 +269,7 @@
     daySlots.forEach((slot) => options.append(slotButton(slot, "time-option")));
     els.times?.append(heading, options);
     renderCalendar();
+    if (restoreFocus) els.grid?.querySelector(`button[data-date="${key}"]`)?.focus();
   }
 
   function renderCalendar() {
@@ -290,12 +292,14 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "calendar-day";
+      button.dataset.date = key;
+      button.setAttribute("aria-pressed", String(state.selectedDate === key));
       button.textContent = String(day);
       button.disabled = !available.has(key);
       button.classList.toggle("has-slots", available.has(key));
       button.classList.toggle("is-selected", state.selectedDate === key);
       button.setAttribute("aria-label", available.has(key) ? `${day}, ${ca ? "amb cites disponibles" : "con citas disponibles"}` : `${day}, ${ca ? "sense disponibilitat" : "sin disponibilidad"}`);
-      if (available.has(key)) button.addEventListener("click", () => renderTimes(key));
+      if (available.has(key)) button.addEventListener("click", () => renderTimes(key, true));
       els.grid.append(button);
     }
 
@@ -318,6 +322,7 @@
     if (els.first) els.first.hidden = true;
     if (els.toggle) {
       els.toggle.hidden = true;
+      els.toggle.setAttribute("aria-expanded", "false");
       els.toggle.textContent = t("Elegir otra fecha");
     }
     if (els.calendar) els.calendar.hidden = true;
@@ -350,6 +355,7 @@
   els.toggle?.addEventListener("click", () => {
     if (!els.calendar) return;
     els.calendar.hidden = !els.calendar.hidden;
+    els.toggle.setAttribute("aria-expanded", String(!els.calendar.hidden));
     els.toggle.textContent = els.calendar.hidden ? t("Elegir otra fecha") : t("Ocultar calendario");
     if (!els.calendar.hidden) renderCalendar();
   });
