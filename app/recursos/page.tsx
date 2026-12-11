@@ -39,6 +39,7 @@ export default function RecursosPage() {
         </div>
       </section>
 
+      <section className="editorial-section" aria-label="Accesos rápidos"><div className="editorial-wrap editorial-actions"><a className="editorial-btn editorial-btn-primary" href="#destacados-title">Buscar materiales</a><a className="editorial-btn editorial-btn-secondary" href="#free-title">Recursos gratuitos</a><a className="editorial-btn editorial-btn-secondary" href="/articulos/">Buscar artículos</a></div></section>
       <section className="editorial-section" aria-labelledby="newsletter-title">
         <div className="editorial-wrap">
           <div style={{background:"#EAF6FB",borderRadius:22,padding:"clamp(24px,4vw,46px)",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:24}}>
@@ -114,7 +115,7 @@ export default function RecursosPage() {
           <div><p className="editorial-section-eyebrow">Recursos gratuitos</p><h2 id="free-title">Materiales para descargar y utilizar.</h2></div>
           <div>
             <p>La biblioteca incluye y seguirá incorporando materiales gratuitos de apoyo y psicoeducación.</p>
-            <a className="editorial-btn editorial-btn-secondary" href="/articulos/">Ver artículos</a>
+            <a className="editorial-btn editorial-btn-secondary" href="/articulos/">Ver artículos</a><p><a href="/primera-visita/">Guía para preparar la primera visita</a> · <a href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Muestra gratuita de estimulación cognitiva</a></p>
           </div>
         </div>
       </section>
