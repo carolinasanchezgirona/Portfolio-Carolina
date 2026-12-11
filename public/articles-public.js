@@ -70,6 +70,22 @@
       card.hidden = Boolean(category && card.dataset.articleCategory !== category);
     });
     const hasStaticArticles = Array.from(grid.querySelectorAll("[data-article-category]")).some((card) => !card.hidden);
+    const search = document.querySelector("#articles-search");
+    const searchStatus = document.querySelector("#articles-search-status");
+    const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es");
+    function applySearch() {
+      const terms = normalize(search?.value).trim().split(/\s+/).filter(Boolean);
+      let count = 0;
+      grid.querySelectorAll("[data-article-category]").forEach(card => {
+        const relevant = !category || card.dataset.articleCategory === category;
+        const haystack = normalize(card.textContent + " " + (card.dataset.articleTags || ""));
+        card.hidden = !relevant || !terms.every(term => haystack.includes(term));
+        if (!card.hidden) count++;
+      });
+      if (searchStatus) searchStatus.textContent = terms.length ? (count ? count + (count === 1 ? " artículo encontrado" : " artículos encontrados") : "No se han encontrado artículos. Prueba otras palabras.") : "";
+    }
+    search?.addEventListener("input", applySearch);
+    applySearch();
     status.hidden = hasStaticArticles;
     if (!hasStaticArticles) status.textContent = emptyMessage;
 
@@ -90,12 +106,14 @@
         const card = document.createElement("article");
         card.className = `articles-card${index === 0 ? " featured" : ""}`;
         card.dataset.articleCategory = article.category;
+        card.dataset.articleTags = Array.isArray(article.tags) ? article.tags.join(" ") : "";
         const href = articleHref(article.slug, staticSlugs);
         const summary = article.subtitle || article.excerpt || "";
         const mins = readingMinutes(article.content);
         card.innerHTML = `${article.image_url ? `<a class="articles-card-image" href="${href}" aria-label="Leer ${escapeHtml(article.title)}"><img src="${escapeHtml(article.image_url)}" alt="${escapeHtml(article.image_alt || "")}" loading="lazy" decoding="async"></a>` : ""}<div class="articles-card-body"><div class="articles-card-meta"><span class="articles-card-category">${categoryLabel(article.category)}</span>${article.published_at ? `<span>${formatDate(article.published_at)}</span>` : ""}${mins ? `<span>${mins} min</span>` : ""}</div><h2><a href="${href}">${escapeHtml(article.title)}</a></h2>${summary ? `<p>${escapeHtml(summary)}</p>` : ""}<a class="articles-card-link" href="${href}">Leer artículo →</a></div>`;
         grid.append(card);
       });
+      applySearch();
     } catch {
       // Keep the filtered exported list when the live update is unavailable.
       status.hidden = hasStaticArticles;
