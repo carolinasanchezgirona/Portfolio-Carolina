@@ -37,7 +37,6 @@ type AdminMenuGroup = { id: string; title: string; links: AdminMenuLink[] };
 const quickLinks: AdminMenuLink[] = [
   { href: "/admin/", icon: "home", label: "Inicio" },
   { href: "/admin/agenda/", icon: "calendar", label: "Agenda" },
-  { href: "/admin/mensajes/", icon: "messages", label: "Mensajes de pacientes" },
   { href: "/admin/notificaciones/", icon: "bell", label: "Centro de avisos" },
   { href: "/admin/clinica/?panel=1&view=patients", icon: "patients", label: "Pacientes", keywords: "historiales fichas pacientes" },
 ];
@@ -46,6 +45,7 @@ const adminMenuGroups: AdminMenuGroup[] = [
   {
     id: "clinical", title: "Clínica y evaluación", links: [
       { href: "/admin/clinica/?panel=1", icon: "clinical", label: "Gestión clínica", keywords: "historia consulta terapia seguimiento informes" },
+      { href: "/admin/clinica/informes/", icon: "clinical", label: "Informes y valoraciones" },
       { href: "/admin/clinica/protocolos/", icon: "clinical", label: "Protocolos clínicos", keywords: "evaluación neuropsicología adultos infantil pruebas batería" },
       { href: "/admin/clinica/materiales-externos/", icon: "resources", label: "Biblioteca clínica", keywords: "cuadernos ejercicios material pacientes" },
       { href: "/admin/clinica/documentacion/", icon: "resources", label: "Documentación", keywords: "consentimientos documentos entrevistas informes" },
