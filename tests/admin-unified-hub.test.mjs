@@ -33,7 +33,6 @@ test("other areas remain available exclusively from the sidebar navigation", () 
     "/admin/clinica/?panel=1", "/admin/agenda/", "/admin/economia/",
     "/admin/articulos/", "/admin/recursos/", "/admin/residencia/",
     "/admin/marketing/", "/admin/notificaciones/", "/admin/tareas/",
-    "/admin/clinica/materiales-externos/",
     "/admin/clinica/documentacion/",
   ]) assert.ok(page.includes(href), "Sidebar is missing " + href);
   assert.match(page, /admin-hub-desktop-navigation/);
@@ -81,3 +80,5 @@ test("users return to admin from modules and sign in to the same page", () => {
 });
 
 test("No vuelve a aparecer el acceso de mensajería retirada",()=>{assert.ok(!page.includes("/admin/mensajes/"));});
+
+test("No se ofrece la biblioteca independiente retirada",()=>assert.ok(!page.includes("/admin/clinica/materiales-externos/")));
