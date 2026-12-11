@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: homepageLastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/ca/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.8 },
-    ...["psicologia","neuropsicologia","avaluacio-neuropsicologica","familiars-i-cuidadors","primera-visita","avaluacio-tdah-adults","avaluacio-tea-adults","avaluacio-altes-capacitats-adults","avaluacio-dislexia","problemes-de-memoria","rehabilitacio-neuropsicologica","tarifes-avaluacions"].map(slug=>({url:`${base}/ca/${slug}/`,lastModified:homepageLastModified,changeFrequency:"monthly" as const,priority:0.75})),
+    ...["psicologia","neuropsicologia","avaluacio-neuropsicologica","familiars-i-cuidadors","primera-visita","avaluacio-tdah-adults","avaluacio-tea-adults","avaluacio-altes-capacitats-adults","avaluacio-dislexia","problemes-de-memoria","rehabilitacio-neuropsicologica","tarifes-avaluacions","ansietat","rumiacio","atacs-de-panic","depressio","dol","ruptures-de-parella","limits-i-relacions","autoestima","perfeccionisme","estres","insomni","canvis-vitals","ansietat-social","toc","trauma-psicologic"].map(slug=>({url:`${base}/ca/${slug}/`,lastModified:homepageLastModified,changeFrequency:"monthly" as const,priority:0.75})),
     { url: `${base}/primera-visita/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/profesionales-y-centros/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/tarifas-evaluaciones/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.7 },
