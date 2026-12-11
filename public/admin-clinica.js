@@ -2807,7 +2807,7 @@
     active.forEach((item) => els.todayList.append(appointmentCard(item)));
   }
 
-  function renderPatients(query = "") {
+  function renderDirectoryMetrics() {
     const updateDirectoryMetric = (id, value) => { const node = $(id); if (node) node.textContent = String(value); };
     const now = Date.now(), limit = now + 7 * 86400000;
     const upcoming = appointments.filter(item => item.patient_email !== "bloqueo@agenda.interno" && ["confirmed","pending"].includes(item.status) && Date.parse(item.starts_at) >= now && Date.parse(item.starts_at) < limit);
@@ -2815,6 +2815,10 @@
     updateDirectoryMetric("#clinic-directory-upcoming", upcoming.length);
     updateDirectoryMetric("#clinic-directory-pending", upcoming.filter(item=>item.status==="pending").length);
     updateDirectoryMetric("#clinic-directory-archived", patients.filter(p=>p.status==="archived").length);
+  }
+
+  function renderPatients(query = "") {
+    renderDirectoryMetrics();
     const term = String(query || "").trim().toLowerCase();
     // Privacy by default: never expose the full patient directory on entry.
     // Require a meaningful search before revealing any patient record.
