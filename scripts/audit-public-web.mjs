@@ -82,4 +82,4 @@ try{
  }
 }finally{await browser.close();await writeFile(output+"/report.json",JSON.stringify({report,errors,accessibility},null,2));}
 console.log(JSON.stringify({report,errors,accessibility},null,2));
-if(errors.length)process.exitCode=1;
+if(errors.length || accessibility.some(entry=>entry.violations.length>0))process.exitCode=1;
