@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Perfeccionismo y autoexigencia",
   description: "Atención psicológica para perfeccionismo, autoexigencia, miedo a equivocarse y dificultad para descansar. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/perfeccionismo-y-autoexigencia/" },
+  alternates: { canonical: "/perfeccionismo-y-autoexigencia/", languages: { es: "/perfeccionismo-y-autoexigencia/", ca: "/ca/perfeccionisme/" } },
   openGraph: {
     title: "Perfeccionismo y autoexigencia | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar estándares rígidos, miedo al error, sobrecarga y autocrítica.",
