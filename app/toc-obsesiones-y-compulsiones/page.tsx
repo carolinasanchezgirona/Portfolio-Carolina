@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "TOC, obsesiones y compulsiones",
   description: "Atención psicológica para trastorno obsesivo-compulsivo, obsesiones, compulsiones, comprobaciones y rituales. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/toc-obsesiones-y-compulsiones/" },
+  alternates: { canonical: "/toc-obsesiones-y-compulsiones/", languages: { es: "/toc-obsesiones-y-compulsiones/", ca: "/ca/toc/" } },
   openGraph: {
     title: "TOC, obsesiones y compulsiones | Carolina Sánchez Girona",
     description: "Psicología sanitaria para trabajar obsesiones, compulsiones, rituales, comprobaciones y neutralizaciones.",
