@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function BookingPage() {
   return (
-    <main className="editorial-site booking-page">
+    <main lang="es" className="editorial-site booking-page"><a className="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
       <header className="site-header booking-header">
         <a className="brand" href="/" aria-label="Carolina Sánchez, inicio">
           <span className="brand-name">Carolina Sánchez</span>
@@ -35,7 +35,7 @@ export default function BookingPage() {
         </nav>
       </header>
 
-      <section className="booking-intro">
+      <section id="contenido-principal" tabIndex={-1} className="booking-intro">
         <div className="editorial-wrap booking-intro-inner">
           <p className="editorial-eyebrow">Consulta profesional · Reserva online</p>
           <h1>Pedir cita</h1>
@@ -82,7 +82,7 @@ export default function BookingPage() {
             También puedes <a href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">abrir WhatsApp</a> fuera de esta web si necesitas orientación sobre horarios o el proceso de reserva. No envíes datos de salud, síntomas ni documentos clínicos por correo o WhatsApp. Ninguno de estos mensajes confirma una cita.
           </p>
           <div id="first-available" className="first-available" hidden />
-          <button id="toggle-calendar" className="text-button" type="button" hidden>Elegir otra fecha</button>
+          <button id="toggle-calendar" className="text-button" type="button" aria-controls="calendar-section" aria-expanded="false" hidden>Elegir otra fecha</button>
           <div id="calendar-section" className="calendar-section" hidden>
             <div className="calendar-toolbar">
               <button id="calendar-prev" className="calendar-nav" type="button" aria-label="Mes anterior">←</button>
@@ -90,7 +90,7 @@ export default function BookingPage() {
               <button id="calendar-next" className="calendar-nav" type="button" aria-label="Mes siguiente">→</button>
             </div>
             <div className="calendar-weekdays" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-            <div id="calendar-grid" className="calendar-grid" role="grid" aria-label="Calendario de citas" />
+            <div id="calendar-grid" className="calendar-grid" role="group" aria-label="Calendario de citas" />
             <div id="day-times" className="day-times" aria-live="polite" />
           </div>
         </section>
@@ -98,7 +98,7 @@ export default function BookingPage() {
         <form id="booking-form" className="booking-panel booking-form">
           <div className="booking-panel-heading"><span className="booking-step" aria-hidden="true">03</span><div><p className="booking-kicker">Un último paso</p><h2>¿A quién confirmamos la cita?</h2></div></div>
           <input id="selected-slot" name="starts_at" type="hidden" />
-          <div id="selection-summary" className="selection-summary">Todavía no has elegido un horario.</div>
+          <div id="selection-summary" className="selection-summary" role="status" aria-live="polite">Todavía no has elegido un horario.</div>
           <div className="form-field"><label htmlFor="patient-name">Nombre y apellidos</label><input id="patient-name" name="patient_name" type="text" autoComplete="name" maxLength={120} required /></div>
           <div className="form-grid">
             <div className="form-field"><label htmlFor="patient-email">Correo electrónico</label><input id="patient-email" name="patient_email" type="email" autoComplete="email" maxLength={254} required /></div>
@@ -129,7 +129,7 @@ export default function BookingPage() {
 
       <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicóloga</p><p>Consulta de Psicología Sanitaria y Neuropsicología</p><LegalLinks /></div><div><p>Arenys de Mar · Atención online</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
-      <Script src="/booking.js?v=20261211-price" strategy="afterInteractive" />
+      <Script src="/booking.js?v=20261211-a11y" strategy="afterInteractive" />
       <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
       <Script src="/pwa.js" strategy="afterInteractive" />
     </main>
