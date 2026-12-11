@@ -57,3 +57,6 @@
 .catalan-header,.catalan-nav{width:min(1120px,calc(100% - 36px));margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.catalan-header{padding:18px 0;justify-content:space-between}.catalan-header .brand{display:grid;min-width:0;gap:4px;text-decoration:none}.catalan-header .brand span{font-size:.85rem}.catalan-nav{padding:0 0 16px}.catalan-nav a{display:inline-flex;align-items:center;padding:8px 12px;min-height:44px;border:1px solid #c8d1cf;border-radius:8px;text-decoration:none;color:#304750}.catalan-nav a[aria-current="page"]{background:#304750;color:white}.catalan-service h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.12;overflow-wrap:anywhere}.catalan-service a{overflow-wrap:anywhere}
 @media(max-width:480px){.catalan-header .brand{flex-basis:100%}.catalan-nav{gap:6px}.catalan-nav a{font-size:.875rem;padding:8px 10px}}
 @media print{body:has(.printable-guide) .catalan-header,body:has(.printable-guide) .catalan-nav{display:none!important}}
+
+/* Contrastes detectados por axe en la auditoría pública del 11/12/2026. */
+.global-shell :is(.captacion-index,.psychology-reason-index,.resources-hero-note>span,.resource-card-status,.seo-breadcrumbs>span,.site-global-nav .site-nav-group>summary){color:#304750!important}
