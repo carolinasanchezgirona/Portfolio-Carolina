@@ -115,3 +115,12 @@
 .legal-sign-typed{display:grid;gap:12px;}
 .legal-sign-typed label{display:grid;gap:8px;max-width:520px;}
 .legal-sign-typed label input{width:100%;box-sizing:border-box;}
+
+/* Documentación pública: contraste de textos y controles sin alterar los flujos de firma. */
+.legal-page :is(.legal-back,.legal-eyebrow,.legal-footer){color:#304750}
+.legal-page :is(.legal-print,.editorial-btn-primary){background:#304750!important;border-color:#304750!important;color:#fff!important;min-height:44px}
+.legal-page :is(.legal-print,.editorial-btn-primary):hover{background:#405a65!important;border-color:#405a65!important;color:#fff!important}
+.legal-page :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #304750;outline-offset:3px}
+.legal-page .legal-table-wrap{max-width:100%;overflow-x:auto}
+.legal-page .legal-document{overflow-wrap:anywhere}
+@media(max-width:680px){.legal-page .legal-document :is(th,td){padding:9px;font-size:.875rem;line-height:1.55}.legal-page .legal-document h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1}}
