@@ -18,11 +18,11 @@ test("one consistent authenticated professional nav, with working clinical deep 
   assert.doesNotMatch(nav, /view=pending/);
   assert.match(clinicJs, /requestedView/);
   assert.match(clinicJs, /setView\(requestedView\)/);
-  for (const href of ["/admin/agenda/", "/admin/mensajes/", "/admin/notificaciones/", "/admin/recursos/", "/admin/economia/", "/admin/"]) {
+  for (const href of ["/admin/agenda/", "/admin/notificaciones/", "/admin/recursos/", "/admin/economia/", "/admin/"]) {
     assert.ok(nav.includes(href));
   }
   assert.match(styles, /@media\(max-width:800px\)/);
-  assert.match(styles, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(styles, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
   assert.match(styles, /@media\(min-width:1100px\)/);
 });
 
@@ -51,3 +51,5 @@ test("accounting separates cash movements from issued invoices", () => {
   assert.match(econJs, /function exportMovements/);
   assert.match(economy, /Los ingresos externos deben estar documentados y no pueden duplicar cobros ya registrados/);
 });
+
+test("No vuelve a aparecer el acceso de mensajería retirada",()=>{assert.ok(!nav.includes("/admin/mensajes/"));});
