@@ -4,7 +4,7 @@ import "../seo-pages.css";
 export const metadata: Metadata = {
   title: "Familiares y cuidadores en demencias",
   description: "Orientación para familiares y cuidadores sobre comunicación, cambios de conducta, sobrecarga y rutinas. Consulta en Arenys de Mar y online.",
-  alternates: { canonical: "/familiares-y-cuidadores-de-personas-con-demencia/" },
+  alternates: { canonical: "/familiares-y-cuidadores-de-personas-con-demencia/", languages: { es: "/familiares-y-cuidadores-de-personas-con-demencia/", ca: "/ca/familiars-i-cuidadors/" } },
   openGraph: {
     title: "Familiares y cuidadores de personas con demencia | Carolina Sánchez Girona",
     description: "Neuropsicología y orientación práctica para comprender cambios cognitivos, conductuales y emocionales asociados a la demencia.",
