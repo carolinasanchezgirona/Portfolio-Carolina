@@ -196,7 +196,7 @@ const structuredData = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${newsreader.variable}`}>
       <body>
         <SiteShell>{children}</SiteShell>
         <GoogleAnalyticsConsent />
