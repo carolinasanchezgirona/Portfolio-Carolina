@@ -6,6 +6,7 @@
   const submit = document.querySelector("#booking-submit");
   if (!form || !message || !submit) return;
 
+  const ca = document.querySelector(".booking-page")?.getAttribute("lang") === "ca";
   let pendingCalendar = null;
   let actions = null;
 
@@ -14,8 +15,8 @@
   }
 
   function serviceLabel() {
-    const selected = form.querySelector('input[name="service_code"]:checked');
-    return selected?.value === "neuropsicologia" ? "Neuropsicología" : "Psicología General Sanitaria";
+    const selected = document.querySelector('input[name="service_code"]:checked');
+    return selected?.value === "neuropsicologia" ? (ca ? "Neuropsicologia" : "Neuropsicología") : (ca ? "Psicologia General Sanitària" : "Psicología General Sanitaria");
   }
 
   function calendarData() {
@@ -30,9 +31,9 @@
   function googleCalendarUrl(data) {
     const params = new URLSearchParams({
       action: "TEMPLATE",
-      text: "Cita con Carolina Sánchez",
+      text: ca ? "Cita amb Carolina Sánchez" : "Cita con Carolina Sánchez",
       dates: `${googleDate(data.start)}/${googleDate(data.end)}`,
-      details: `Cita profesional con Carolina Sánchez · ${data.service} · 60 minutos. Si necesitas cambiar o cancelar la cita, avisa con al menos 24 horas de antelación.`,
+      details: ca ? `Cita professional amb Carolina Sánchez · ${data.service} · 60 minuts. Si has de canviar o anul·lar la cita, avisa amb un mínim de 24 hores d’antelació.` : `Cita profesional con Carolina Sánchez · ${data.service} · 60 minutos. Si necesitas cambiar o cancelar la cita, avisa con al menos 24 horas de antelación.`,
       ctz: "Europe/Madrid",
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -51,8 +52,8 @@
       `DTSTAMP:${stamp}`,
       `DTSTART:${googleDate(data.start)}`,
       `DTEND:${googleDate(data.end)}`,
-      `SUMMARY:${escape("Cita con Carolina Sánchez")}`,
-      `DESCRIPTION:${escape(`Cita profesional · ${data.service} · 60 minutos.`)}`,
+      `SUMMARY:${escape(ca ? "Cita amb Carolina Sánchez" : "Cita con Carolina Sánchez")}`,
+      `DESCRIPTION:${escape(ca ? `Cita professional · ${data.service} · 60 minuts.` : `Cita profesional · ${data.service} · 60 minutos.`)}`,
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -69,18 +70,18 @@
     actions = document.createElement("div");
     actions.className = "calendar-save-actions";
     actions.setAttribute("role", "group");
-    actions.setAttribute("aria-label", "Guardar la cita en el calendario");
+    actions.setAttribute("aria-label", ca ? "Desar la cita al calendari" : "Guardar la cita en el calendario");
 
     const label = document.createElement("p");
     label.className = "form-help";
-    label.textContent = "¿Quieres guardar esta cita en tu calendario?";
+    label.textContent = ca ? "Vols desar aquesta cita al calendari?" : "¿Quieres guardar esta cita en tu calendario?";
 
     const google = document.createElement("a");
     google.className = "text-button";
     google.href = googleCalendarUrl(data);
     google.target = "_blank";
     google.rel = "noopener";
-    google.textContent = "Añadir a Google Calendar";
+    google.textContent = ca ? "Afegir a Google Calendar" : "Añadir a Google Calendar";
 
     const ics = document.createElement("a");
     ics.className = "text-button";
