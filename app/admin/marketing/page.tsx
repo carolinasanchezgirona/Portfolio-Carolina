@@ -86,7 +86,7 @@ export default function MarketingPage(){
  </section>
  <section style={{margin:"26px 0",padding:"22px",border:"1px solid var(--admin-soft)",borderRadius:16,background:"#fff"}}>
  <h2 style={{margin:"0 0 8px",fontSize:21}}>¿En qué parte de la reserva se pierden visitas?</h2>
- <p style={{color:"var(--admin-muted)",lineHeight:1.65,margin:"0 0 13px"}}>En Google Analytics, cuando la persona ha aceptado las cookies, puedes consultar los eventos <strong>booking_click</strong> (abre la reserva), <strong>booking_slot_selected</strong> (elige horario), <strong>booking_submit</strong> (intenta reservar) y <strong>booking_complete</strong> (la solicitud se ha registrado). Son métricas parciales, porque quienes rechazan la analítica no se incluyen.</p>
+ <p style={{color:"var(--admin-muted)",lineHeight:1.65,margin:"0 0 13px"}}>Google Analytics registra <strong>booking_click</strong> únicamente en páginas públicas autorizadas y con consentimiento analítico. La página de reserva y las páginas clínicas se excluyen deliberadamente de Google Analytics. Las reservas registradas y realizadas se consultan en los recuentos privados anteriores. No se puede calcular una tasa de conversión individual fiable dividiendo estos recuentos: representan poblaciones distintas.</p>
  <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",borderRadius:9,padding:"11px 16px",background:"var(--admin-action)",color:"white",textDecoration:"none"}}>Abrir Google Analytics ↗</a>
  </section>
  {state?<p role="status" style={{color:"#9e4e43"}}>{state} <a href="/admin/clinica/acceso/">Iniciar sesión</a></p>:null}
