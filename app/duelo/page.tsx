@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Psicóloga para duelo en Arenys de Mar y online",
   description:
     "Atención psicológica para procesos de duelo, fallecimientos, rupturas y otras pérdidas. Consulta para adultos en Arenys de Mar y online.",
-  alternates: { canonical: "/duelo/" },
+  alternates: { canonical: "/duelo/", languages: { es: "/duelo/", ca: "/ca/dol/" } },
   twitter: { card: "summary", title: "Psicóloga para duelo en Arenys de Mar y online | Carolina Sánchez", description: "Atención psicológica para procesos de duelo, fallecimientos, rupturas y otras pérdidas. Consulta para adultos en Arenys de Mar y online." },
   openGraph: {
     title: "Psicóloga para duelo en Arenys de Mar y online | Carolina Sánchez",
