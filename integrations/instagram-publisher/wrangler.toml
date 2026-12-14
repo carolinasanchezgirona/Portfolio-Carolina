@@ -1,0 +1,13 @@
+name = "carolina-instagram-editorial"
+main = "worker.mjs"
+compatibility_date = "2026-09-21"
+workers_dev = false
+
+[vars]
+PUBLISH_ENABLED = "false"
+IG_EXPECTED_USERNAME = "carolina_tupsicologa"
+# Set IG_API_VERSION, IG_USER_ID, SUPABASE_URL and MEDIA_PREFIX only after setup.
+# Store IG_ACCESS_TOKEN and SUPABASE_SERVICE_ROLE_KEY as Worker secrets.
+
+[triggers]
+crons = ["*/10 * * * *"]
