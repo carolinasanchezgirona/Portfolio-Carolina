@@ -39,10 +39,10 @@ export default function RecursosPage() {
               <span>Cuadernos</span><span>Guías</span><span>Profesionales</span>
             </div>
             <figure className="resources-library-covers">
-              <div className="resources-library-cover-grid">
-                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/minimi-y-la-fabrica-de-los-y-si.png" alt="Portada de Minimi y la fábrica de los «¿Y si…?»" width="200" height="280" decoding="async" />
-                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/busca-las-12-diferencias-adultos.png" alt="Portada de Busca las 12 diferencias" width="200" height="280" decoding="async" />
-                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/el-dia-en-que-todo-se-volvio-del-reves.png" alt="Portada de El día en que todo se volvió del revés" width="200" height="280" decoding="async" />
+              <div className="resources-library-cover-grid resources-library-cover-grid-featured">
+                <img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Navidades con sentido" width="220" height="312" decoding="async" />
+                <img className="resources-library-cover-primary" src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/1792329595242-portada-mi-cuerpo-mis-criterios.png" alt="Portada de Mi cuerpo, mis criterios" width="280" height="392" decoding="async" />
+                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/1789937325267-1000101287.png" alt="Portada de Salir del bucle" width="200" height="280" decoding="async" />
               </div>
               <figcaption>Una selección de materiales originales de la biblioteca.</figcaption>
             </figure>
