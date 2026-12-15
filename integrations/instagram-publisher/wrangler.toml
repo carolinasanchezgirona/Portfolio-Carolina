@@ -8,8 +8,9 @@ PUBLISH_ENABLED = "false"
 IG_EXPECTED_USERNAME = "carolina_tupsicologa"
 IG_API_VERSION = "v27.0"
 IG_USER_ID = "17841431024254284"
-# Set SUPABASE_URL and MEDIA_PREFIX only after setup.
-# Store IG_ACCESS_TOKEN and SUPABASE_SERVICE_ROLE_KEY as Worker secrets.
+# Set MEDIA_PREFIX only after setting up editorial image storage.
+# Bind the dedicated D1 database as EDITORIAL_DB in the dashboard or wrangler config.
+# Store IG_ACCESS_TOKEN as Worker secrets.
 
 [triggers]
 crons = ["*/10 * * * *"]
