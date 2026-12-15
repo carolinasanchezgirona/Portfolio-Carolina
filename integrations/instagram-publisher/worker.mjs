@@ -1,4 +1,4 @@
-// Isolated scheduled Worker. No public API; publishing disabled by default.
+// Isolated scheduled Worker. Only expiring signed JPEG delivery; publishing disabled by default.
 const checks = ['clinical','sources','visual','orthography','originality','rights','ai_disclosure','media_transfer'];
 const fail = code => { throw new Error(code); };
 const request = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'error' });
@@ -17,14 +17,16 @@ export function validateJob(job, env, now = Date.now()) {
   }
 }
 function config(env) {
-  if (!/^v\d+\.\d+$/.test(env.IG_API_VERSION || '') || !/^\d+$/.test(env.IG_USER_ID || '') || !env.IG_ACCESS_TOKEN || !env.EDITORIAL_DB || !env.MEDIA_PREFIX || env.IG_EXPECTED_USERNAME !== 'carolina_tupsicologa') fail('CONFIGURATION_INCOMPLETE');
+  if (!/^v\d+\.\d+$/.test(env.IG_API_VERSION || '') || !/^\d+$/.test(env.IG_USER_ID || '') || !env.IG_ACCESS_TOKEN || !env.EDITORIAL_DB || !env.MEDIA_BUCKET || !env.MEDIA_SIGNING_KEY || String(env.MEDIA_SIGNING_KEY).length < 32 || !env.MEDIA_PREFIX || env.IG_EXPECTED_USERNAME !== 'carolina_tupsicologa') fail('CONFIGURATION_INCOMPLETE');
+  const prefix=new URL(env.MEDIA_PREFIX);
+  if(prefix.protocol!=='https:' || prefix.pathname!=='/media/' || prefix.search || prefix.hash || prefix.username || prefix.password) fail('INVALID_MEDIA_PREFIX');
 }
 async function graph(env, path, method = 'GET', params = {}) {
   const url = new URL('https://graph.facebook.com/'+env.IG_API_VERSION+'/'+path);
   const init = {method,headers:{Authorization:'Bearer '+String(env.IG_ACCESS_TOKEN).trim()}};
   if (method === 'POST') { init.body = new URLSearchParams(params); }
   else for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
-  const response = await request(url,init);
+  const response = await request(url,{...init,redirect:'manual'});
   const result = await response.json().catch(()=>({}));
   if (!response.ok || result.error) {
     const code = Number.isInteger(result.error?.code) ? '_'+result.error.code : '';
@@ -50,10 +52,49 @@ async function ready(env,id) {
   }
   fail('META_CONTAINER_TIMEOUT');
 }
-async function preflightMedia(raw) {
-  const r=await request(raw,{method:'HEAD'});
-  const length=Number(r.headers.get('content-length'));
-  if (!r.ok || r.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='image/jpeg' || !Number.isFinite(length) || length<=0 || length>8*1024*1024) fail('MEDIA_NOT_PUBLIC_JPEG');
+// The bucket remains private. Only content-addressed editorial JPEGs can be
+// retrieved with a valid short-lived HMAC signature; no list/upload HTTP route.
+const encoder=new TextEncoder();
+const mediaNamePattern=/^[a-f0-9]{64}\.jpg$/;
+const toHex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+const fromHex=hex=>Uint8Array.from(hex.match(/../g)||[],x=>parseInt(x,16));
+async function signingKey(env) {
+  if(typeof env.MEDIA_SIGNING_KEY!=='string' || env.MEDIA_SIGNING_KEY.length<32) fail('MEDIA_SIGNING_UNCONFIGURED');
+  return crypto.subtle.importKey('raw',encoder.encode(env.MEDIA_SIGNING_KEY),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+}
+function storedMediaName(raw,env) {
+  const url=new URL(raw),prefix=new URL(env.MEDIA_PREFIX);
+  if(url.origin!==prefix.origin || !url.pathname.startsWith(prefix.pathname) || url.search || url.hash) fail('UNTRUSTED_MEDIA_URL');
+  const name=url.pathname.slice(prefix.pathname.length);
+  if(!mediaNamePattern.test(name)) fail('INVALID_MEDIA_NAME');
+  return name;
+}
+export async function signedMediaUrl(raw,env,now=Date.now()) {
+  const name=storedMediaName(raw,env);
+  const object=await env.MEDIA_BUCKET.head('editorial/'+name);
+  if(!object || object.httpMetadata?.contentType!=='image/jpeg' || object.size<=0 || object.size>8*1024*1024) fail('INVALID_STORED_JPEG');
+  const expires=String(Math.floor(now/1000)+3600);
+  const signature=toHex(await crypto.subtle.sign('HMAC',await signingKey(env),encoder.encode(name+'|'+expires)));
+  const url=new URL(raw);
+  url.searchParams.set('expires',expires);
+  url.searchParams.set('sig',signature);
+  return url.href;
+}
+export async function serveMedia(request,env,now=Date.now()) {
+  const reject=()=>new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
+  try {
+    if(!['GET','HEAD'].includes(request.method) || !env.MEDIA_BUCKET || !env.MEDIA_PREFIX) return reject();
+    const url=new URL(request.url),prefix=new URL(env.MEDIA_PREFIX);
+    if(url.origin!==prefix.origin || prefix.pathname!=='/media/' || !url.pathname.startsWith(prefix.pathname)) return reject();
+    const name=url.pathname.slice(prefix.pathname.length),expires=url.searchParams.get('expires'),sig=url.searchParams.get('sig');
+    if(!mediaNamePattern.test(name) || !/^\\d{10}$/.test(expires||'') || !/^[a-f0-9]{64}$/.test(sig||'') || url.searchParams.getAll('expires').length!==1 || url.searchParams.getAll('sig').length!==1) return reject();
+    const current=Math.floor(now/1000);
+    if(Number(expires)<current || Number(expires)>current+3600) return reject();
+    if(!await crypto.subtle.verify('HMAC',await signingKey(env),fromHex(sig),encoder.encode(name+'|'+expires))) return reject();
+    const object=request.method==='HEAD'?await env.MEDIA_BUCKET.head('editorial/'+name):await env.MEDIA_BUCKET.get('editorial/'+name);
+    if(!object || object.httpMetadata?.contentType!=='image/jpeg' || object.size<=0 || object.size>8*1024*1024) return reject();
+    return new Response(request.method==='HEAD'?null:object.body,{headers:{'Content-Type':'image/jpeg','Content-Length':String(object.size),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+  } catch {return reject();}
 }
 export async function publishNext(env) {
   if(env.PUBLISH_ENABLED!=='true') return {status:'disabled'};
@@ -72,10 +113,10 @@ export async function publishNext(env) {
     // Guard against accidental authorization to a different account.
     const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
     if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
-    for(const url of job.image_urls) await preflightMedia(url);
+    const deliveryUrls=await Promise.all(job.image_urls.map(url=>signedMediaUrl(url,env)));
     const carousel=job.image_urls.length>1;
     const children=[];
-    for(const image_url of job.image_urls) {
+    for(const image_url of deliveryUrls) {
       const params=carousel?{image_url,is_carousel_item:'true'}:{image_url,caption:job.caption};
       const id=numericId((await graph(env,env.IG_USER_ID+'/media','POST',params)).id);
       await ready(env,id);
@@ -100,6 +141,13 @@ export async function publishNext(env) {
   }
 }
 export default {
-  async fetch() {return new Response('Not found',{status:404});},
+  async fetch(request,env) {
+    const path=new URL(request.url).pathname;
+    if(path.startsWith('/media/')) return serveMedia(request,env);
+    if(path==='/' && request.method==='GET' && env.PUBLISH_ENABLED==='false') {
+      return Response.json({estado:'PUBLICADOR INSTALADO',base_de_datos_vinculada:!!env.EDITORIAL_DB,almacen_vinculado:!!env.MEDIA_BUCKET,publicacion_automatica:false},{headers:{'Cache-Control':'no-store'}});
+    }
+    return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
+  },
   async scheduled(_event,env,ctx) {ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))));}
 };
