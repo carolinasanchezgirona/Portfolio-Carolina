@@ -28,8 +28,8 @@ async function db(env, query, method = 'GET', body) {
   return response.json();
 }
 async function graph(env, path, method = 'GET', params = {}) {
-  const url = new URL('https://graph.instagram.com/'+env.IG_API_VERSION+'/'+path);
-  const init = {method,headers:{Authorization:'Bearer '+env.IG_ACCESS_TOKEN}};
+  const url = new URL('https://graph.facebook.com/'+env.IG_API_VERSION+'/'+path);
+  const init = {method,headers:{Authorization:'Bearer '+String(env.IG_ACCESS_TOKEN).trim()}};
   if (method === 'POST') { init.body = new URLSearchParams(params); }
   else for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
   const response = await request(url,init);
