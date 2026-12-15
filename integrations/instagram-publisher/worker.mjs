@@ -17,15 +17,7 @@ export function validateJob(job, env, now = Date.now()) {
   }
 }
 function config(env) {
-  if (!/^v\d+\.\d+$/.test(env.IG_API_VERSION || '') || !/^\d+$/.test(env.IG_USER_ID || '') || !env.IG_ACCESS_TOKEN || !env.SUPABASE_SERVICE_ROLE_KEY || !env.SUPABASE_URL || !env.MEDIA_PREFIX || env.IG_EXPECTED_USERNAME !== 'carolina_tupsicologa') fail('CONFIGURATION_INCOMPLETE');
-  if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(env.SUPABASE_URL)) fail('INVALID_DB_URL');
-}
-async function db(env, query, method = 'GET', body) {
-  const url = new URL('/rest/v1/instagram_editorial_queue', env.SUPABASE_URL);
-  for (const [k,v] of Object.entries(query)) url.searchParams.set(k,v);
-  const response = await request(url, {method, headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY, Authorization:'Bearer '+env.SUPABASE_SERVICE_ROLE_KEY, 'Content-Type':'application/json', Prefer:'return=representation'}, ...(body ? {body:JSON.stringify(body)} : {})});
-  if (!response.ok) fail('QUEUE_HTTP_'+response.status);
-  return response.json();
+  if (!/^v\d+\.\d+$/.test(env.IG_API_VERSION || '') || !/^\d+$/.test(env.IG_USER_ID || '') || !env.IG_ACCESS_TOKEN || !env.EDITORIAL_DB || !env.MEDIA_PREFIX || env.IG_EXPECTED_USERNAME !== 'carolina_tupsicologa') fail('CONFIGURATION_INCOMPLETE');
 }
 async function graph(env, path, method = 'GET', params = {}) {
   const url = new URL('https://graph.facebook.com/'+env.IG_API_VERSION+'/'+path);
@@ -42,8 +34,12 @@ async function graph(env, path, method = 'GET', params = {}) {
 }
 const numericId = value => { if (!/^\d+$/.test(String(value||''))) fail('META_MISSING_ID'); return String(value); };
 async function patch(env,id,expected,body) {
-  const rows = await db(env,{id:'eq.'+id,status:'eq.'+expected},'PATCH',{...body,updated_at:new Date().toISOString()});
-  return rows.length === 1;
+  const keys=Object.keys(body);
+  const allowed=new Set(['status','error_code','container_id','media_id','permalink']);
+  if(!keys.length || keys.some(k=>!allowed.has(k))) fail('INVALID_QUEUE_PATCH');
+  const sql='UPDATE instagram_editorial_queue SET '+keys.map(k=>k+' = ?').join(', ')+', updated_at = ? WHERE id = ? AND status = ?';
+  const result=await env.EDITORIAL_DB.prepare(sql).bind(...keys.map(k=>body[k]),new Date().toISOString(),id,expected).run();
+  return result.meta.changes===1;
 }
 async function ready(env,id) {
   for (let i=0;i<5;i++) {
@@ -63,11 +59,11 @@ export async function publishNext(env) {
   if(env.PUBLISH_ENABLED!=='true') return {status:'disabled'};
   config(env);
   // A stuck/ambiguous attempt blocks new publishing until reconciled by an operator.
-  const unresolved=await db(env,{select:'id',status:'in.(publishing,needs_review,published_unverified)',limit:'1'});
-  if(unresolved.length) return {status:'blocked_unresolved'};
-  const jobs=await db(env,{select:'*',status:'eq.queued',scheduled_at:'lte.'+new Date().toISOString(),order:'scheduled_at.asc',limit:'1'});
-  if(!jobs.length) return {status:'empty'};
-  const job=jobs[0];
+  const unresolved=await env.EDITORIAL_DB.prepare("SELECT id FROM instagram_editorial_queue WHERE status IN ('publishing','needs_review','published_unverified') LIMIT 1").first();
+  if(unresolved) return {status:'blocked_unresolved'};
+  const row=await env.EDITORIAL_DB.prepare("SELECT * FROM instagram_editorial_queue WHERE status = 'queued' AND scheduled_at <= ? ORDER BY scheduled_at ASC LIMIT 1").bind(new Date().toISOString()).first();
+  if(!row) return {status:'empty'};
+  const job={...row,image_urls:JSON.parse(row.image_urls),quality_checks:JSON.parse(row.quality_checks)};
   if(!await patch(env,job.id,'queued',{status:'publishing',error_code:null})) return {status:'not_claimed'};
   let publishAttempted=false;
   let mediaId=null;
