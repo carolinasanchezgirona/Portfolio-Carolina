@@ -81,20 +81,19 @@ export default function RecursosPage() {
       <section className="editorial-section resources-newsletter-refined" aria-labelledby="newsletter-title">
         <div className="editorial-wrap">
           <div className="resources-newsletter-card">
-            <img className="resources-newsletter-illustration" src="/recursos-boletin.svg" width="180" height="140" alt="" loading="lazy" />
             <div className="resources-newsletter-copy">
               <p className="editorial-section-eyebrow">RECURSOS GRATUITOS POR CORREO</p>
-              <h2 id="newsletter-title" >¿Quieres recibir nuevos cuadernos y ejercicios?</h2>
-              <p >Suscríbete para recibir recursos de psicología y neuropsicología y novedades de la consulta. Puedes darte de baja cuando quieras.</p>
+              <h2 id="newsletter-title" >Nuevos recursos, directamente en tu correo.</h2>
+              <p >Recibe materiales gratuitos de psicología y neuropsicología y novedades de la biblioteca. Sin compromiso, puedes darte de baja cuando quieras.</p>
             </div>
-            <a className="editorial-btn editorial-btn-primary" href="/suscribete/" style={{whiteSpace:"normal",textAlign:"center"}}>Quiero recibir recursos gratuitos →</a>
+            <a className="editorial-btn editorial-btn-primary" href="/suscribete/">Recibir recursos gratuitos →</a>
           </div>
         </div>
       </section>
 
       <section className="editorial-section resources-free resources-feature-visual" aria-labelledby="cuadernos-estimulacion-title">
         <div className="editorial-wrap resources-feature-grid">
-          <figure className="resources-feature-cover"><img src="/recursos-coleccion-cognitiva.svg" alt="Representación editorial de la colección de cuadernos de estimulación cognitiva, en preparación" width="280" height="360" loading="lazy" decoding="async" /><figcaption>Propuesta de portada · colección en preparación</figcaption></figure>
+          <figure className="resources-feature-cover"><img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/mineuri-import/el-dia-en-que-todo-se-volvio-del-reves.png" alt="Portada de El día en que todo se volvió del revés, actividad de estimulación cognitiva de la biblioteca" width="280" height="360" loading="lazy" decoding="async" /><figcaption>Ejemplo de material cognitivo ya disponible en la biblioteca.</figcaption></figure>
           <div className="resources-feature-copy">
             <p className="editorial-section-eyebrow">Nueva colección · Neuropsicología</p>
             <h2 id="cuadernos-estimulacion-title">Cuadernos de estimulación cognitiva para adultos.</h2>

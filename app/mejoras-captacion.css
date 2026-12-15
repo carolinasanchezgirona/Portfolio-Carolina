@@ -185,3 +185,11 @@
 .resources-library-cover-grid.resources-library-cover-grid-featured{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr) minmax(0,.8fr);align-items:end;gap:clamp(6px,1vw,12px)}
 .resources-library-cover-grid-featured img{aspect-ratio:5/7;object-fit:contain;object-position:center bottom;min-width:0}
 .resources-library-cover-grid-featured .resources-library-cover-primary{aspect-ratio:5/7;object-fit:contain;filter:drop-shadow(0 6px 7px #30475028)}
+
+/* Boletín editorial compacto, sin ilustración decorativa. */
+.global-shell .site-public-content .resources-newsletter-refined .resources-newsletter-card{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:18px 32px;align-items:center;background:#fff;border:1px solid #d6dcd8;border-left:4px solid #405a65;border-radius:12px;padding:clamp(20px,3vw,32px);max-width:980px;margin-inline:auto;box-shadow:none}
+.resources-newsletter-card .resources-newsletter-copy{min-width:0;max-width:62ch}
+.resources-newsletter-card .resources-newsletter-copy h2{margin:0 0 8px;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.2;color:#304750}
+.resources-newsletter-card .resources-newsletter-copy p:not(.editorial-section-eyebrow){margin:0;color:#405a65;line-height:1.6}
+.resources-newsletter-card>a{justify-self:end;white-space:normal;text-align:center;max-width:240px;border-radius:8px;min-height:44px}
+@media(max-width:720px){.global-shell .site-public-content .resources-newsletter-refined .resources-newsletter-card{grid-template-columns:minmax(0,1fr);gap:16px}.resources-newsletter-card>a{justify-self:start;max-width:none}}
