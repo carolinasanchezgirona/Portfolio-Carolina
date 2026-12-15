@@ -87,7 +87,7 @@ export async function serveMedia(request,env,now=Date.now()) {
     const url=new URL(request.url),prefix=new URL(env.MEDIA_PREFIX);
     if(url.origin!==prefix.origin || prefix.pathname!=='/media/' || !url.pathname.startsWith(prefix.pathname)) return reject();
     const name=url.pathname.slice(prefix.pathname.length),expires=url.searchParams.get('expires'),sig=url.searchParams.get('sig');
-    if(!mediaNamePattern.test(name) || !/^\\d{10}$/.test(expires||'') || !/^[a-f0-9]{64}$/.test(sig||'') || url.searchParams.getAll('expires').length!==1 || url.searchParams.getAll('sig').length!==1) return reject();
+    if(!mediaNamePattern.test(name) || !/^\d{10}$/.test(expires||'') || !/^[a-f0-9]{64}$/.test(sig||'') || url.searchParams.getAll('expires').length!==1 || url.searchParams.getAll('sig').length!==1) return reject();
     const current=Math.floor(now/1000);
     if(Number(expires)<current || Number(expires)>current+3600) return reject();
     if(!await crypto.subtle.verify('HMAC',await signingKey(env),fromHex(sig),encoder.encode(name+'|'+expires))) return reject();
