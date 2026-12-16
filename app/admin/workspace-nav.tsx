@@ -1,4 +1,4 @@
-type Area = "agenda" | "economia" | "articulos" | "recursos" | "preguntas" | "tareas" | "residencia" | "mensajes" | "notificaciones" | "marketing" | "seo" | "biblioteca" | "protocolos" | "informes" | "seguridad" | "logs" | "otra";
+type Area = "direccion" | "agenda" | "economia" | "articulos" | "recursos" | "preguntas" | "tareas" | "residencia" | "mensajes" | "notificaciones" | "marketing" | "seo" | "biblioteca" | "protocolos" | "informes" | "seguridad" | "logs" | "otra";
 
 type Icon = "messages" | "bell" | "today" | "agenda" | "patients" | "pending" | "more";
 
@@ -52,6 +52,7 @@ export default function AdminWorkspaceNav({ active }: { active: Area }) {
           <a href="/admin/tareas/" aria-current={active === "tareas" ? "page" : undefined}>Tareas y notas</a>
           <a href="/admin/residencia/" aria-current={active === "residencia" ? "page" : undefined}>Residencia</a>
           <p className="admin-workspace-more-label">Gestión y difusión</p>
+          <a href="/admin/direccion/" aria-current={active === "direccion" ? "page" : undefined}>Dirección de consulta</a>
           <a href="/admin/economia/" aria-current={active === "economia" ? "page" : undefined}>Contabilidad</a>
           <a href="/admin/articulos/" aria-current={active === "articulos" ? "page" : undefined}>Centro editorial</a>
           <a href="/admin/recursos/" aria-current={active === "recursos" ? "page" : undefined}>Recursos</a>
