@@ -58,6 +58,7 @@ const adminMenuGroups: AdminMenuGroup[] = [
   },
   {
     id: "business", title: "Gestión y difusión", links: [
+      { href: "/admin/direccion/", icon: "economy", label: "Dirección de consulta", keywords: "negocio indicadores rentabilidad captación" },
       { href: "/admin/economia/", icon: "economy", label: "Contabilidad", keywords: "facturas cobros ingresos gastos" },
       { href: "/admin/articulos/", icon: "editorial", label: "Centro editorial", keywords: "blog publicaciones artículos" },
       { href: "/admin/recursos/", icon: "resources", label: "Recursos", keywords: "catálogo venta tienda mineuri" },
