@@ -47,12 +47,12 @@ export default function HomePage() {
           <figure className="editorial-photo">
             <Image
               className="editorial-photo-image"
-              src="/carolina-sanchez-portada-720.webp"
+              src="/carolina-sanchez-portada-hd.webp"
               alt="Carolina Sánchez, psicóloga y neuropsicóloga"
-              width={720}
-              height={1080}
+              width={1024}
+              height={1536}
               sizes="(max-width: 680px) calc(100vw - 48px), (max-width: 900px) 360px, 420px"
-              quality={82}
+              quality={92}
               priority
               fetchPriority="high"
               unoptimized
