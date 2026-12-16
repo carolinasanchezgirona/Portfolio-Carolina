@@ -53,7 +53,7 @@ async function ready(env,id) {
   fail('META_CONTAINER_TIMEOUT');
 }
 // The bucket remains private. Only content-addressed editorial JPEGs can be
-// retrieved with a valid short-lived HMAC signature; no list/upload HTTP route.
+// retrieved with a valid short-lived HMAC signature; no anonymous list/upload HTTP route.
 const encoder=new TextEncoder();
 const mediaNamePattern=/^[a-f0-9]{64}\.jpg$/;
 const toHex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
@@ -140,9 +140,94 @@ export async function publishNext(env) {
     return {status,id:job.id,error_code};
   }
 }
+
+// Separate producer credential; never expose tokens or allow anonymous writes.
+const responseJson=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+async function intakeAuthorized(request,env) {
+  const key=env.EDITORIAL_INGEST_KEY,header=request.headers.get('Authorization')||'';
+  if(typeof key!=='string'||!/^[a-f0-9]{64}$/.test(key)||!/^Bearer [a-f0-9]{64}$/.test(header)) return false;
+  const [a,b]=await Promise.all([key,header.slice(7)].map(x=>crypto.subtle.digest('SHA-256',encoder.encode(x))));
+  const left=new Uint8Array(a),right=new Uint8Array(b);
+  let diff=0; for(let i=0;i<left.length;i++) diff|=left[i]^right[i];
+  return diff===0;
+}
+async function boundedBody(request,max) {
+  const length=request.headers.get('Content-Length');
+  if(length!==null&&(!/^\d+$/.test(length)||Number(length)>max)) fail('BODY_TOO_LARGE');
+  if(!request.body) fail('EMPTY_BODY');
+  const reader=request.body.getReader(), chunks=[];
+  let size=0;
+  try {
+    for(;;) {
+      const {done,value}=await reader.read();
+      if(done) break;
+      size+=value.byteLength;
+      if(size>max) { await reader.cancel(); fail('BODY_TOO_LARGE'); }
+      chunks.push(value);
+    }
+  } finally {reader.releaseLock();}
+  if(!size) fail('EMPTY_BODY');
+  const out=new Uint8Array(size);
+  let offset=0; for(const chunk of chunks){out.set(chunk,offset);offset+=chunk.byteLength;}
+  return out;
+}
+async function editorialIntake(request,env) {
+  if(!await intakeAuthorized(request,env)) return responseJson({error:'NOT_AUTHORIZED'},401);
+  try {
+    config(env);
+    const url=new URL(request.url);
+    const prefix=new URL(env.MEDIA_PREFIX);
+    if(url.origin!==prefix.origin) return responseJson({error:'WRONG_ORIGIN'},403);
+    if(url.pathname==='/editorial/health'&&request.method==='GET'){
+      const db=await env.EDITORIAL_DB.prepare("SELECT COUNT(*) AS n FROM instagram_editorial_queue").first();
+      await env.MEDIA_BUCKET.list({limit:1,prefix:'editorial/'});
+      await signingKey(env);
+      return responseJson({estado:'INFRAESTRUCTURA_VERIFICADA',base_de_datos:true,almacen:true,firma_configurada:true,publicaciones_registradas:db.n,publicacion_automatica:env.PUBLISH_ENABLED==='true'});
+    }
+    if(url.pathname==='/editorial/image'&&request.method==='POST') {
+      if(request.headers.get('Content-Type')!=='image/jpeg') return responseJson({error:'JPEG_REQUIRED'},415);
+      const bytes=await boundedBody(request,8*1024*1024);
+      if(bytes.length<4||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217) fail('INVALID_JPEG_SIGNATURE');
+      const name=toHex(await crypto.subtle.digest('SHA-256',bytes))+'.jpg';
+      const key='editorial/'+name;
+      await env.MEDIA_BUCKET.put(key,bytes,{httpMetadata:{contentType:'image/jpeg'},onlyIf:{etagDoesNotMatch:'*'}});
+      const object=await env.MEDIA_BUCKET.head(key);
+      if(!object||object.size!==bytes.length||object.httpMetadata?.contentType!=='image/jpeg') fail('MEDIA_WRITE_NOT_VERIFIED');
+      return responseJson({estado:'IMAGEN_GUARDADA',url:new URL(name,env.MEDIA_PREFIX).href});
+    }
+    if(url.pathname==='/editorial/jobs'&&request.method==='POST') {
+      if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type')||'')) return responseJson({error:'JSON_REQUIRED'},415);
+      let job;
+      try{job=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedBody(request,32768)));}catch{fail('INVALID_JOB_JSON');}
+      if(!job||typeof job!=='object'||Array.isArray(job)) fail('INVALID_JOB');
+      if(!/^[a-zA-Z0-9_-]{1,200}$/.test(job.editorial_key||'')) fail('INVALID_EDITORIAL_KEY');
+      if(!['draft','queued'].includes(job.status)) fail('INVALID_STATUS');
+      if(typeof job.scheduled_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(job.scheduled_at)) fail('UTC_TIMESTAMP_REQUIRED');
+      const timestamp=Date.parse(job.scheduled_at),now=Date.now();
+      if(!Number.isFinite(timestamp)||new Date(timestamp).toISOString()!==job.scheduled_at||timestamp<now||timestamp>now+30*86400000) fail('INVALID_SCHEDULE');
+      // Reuse publication validation at the intended publication time, but allow
+      // incomplete checks only for drafts. Producer must actually verify each check.
+      if(job.status==='queued'&&!checks.every(key=>job.quality_checks?.[key]===true)) fail('QUALITY_CHECKS_INCOMPLETE');
+      const quality=Object.fromEntries(checks.map(key=>[key,job.quality_checks?.[key]===true]));
+      validateJob({...job,quality_checks:Object.fromEntries(checks.map(key=>[key,true]))},env,timestamp);
+      for(const image of job.image_urls){
+        const name=storedMediaName(image,env),object=await env.MEDIA_BUCKET.head('editorial/'+name);
+        if(!object||object.size<=0||object.size>8*1024*1024||object.httpMetadata?.contentType!=='image/jpeg') fail('INVALID_STORED_JPEG');
+      }
+      const values=[job.editorial_key,job.scheduled_at,job.caption,JSON.stringify(job.image_urls),JSON.stringify(quality),job.status];
+      // Never overwrite an existing queued or published item or silently replace a slot.
+      const result=await env.EDITORIAL_DB.prepare("INSERT INTO instagram_editorial_queue (id,editorial_key,scheduled_at,caption,image_urls,quality_checks,status,updated_at,created_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING").bind(crypto.randomUUID(),...values,new Date(now).toISOString(),new Date(now).toISOString()).run();
+      if(result.meta.changes!==1) return responseJson({error:'DUPLICATE_KEY_OR_SLOT'},409);
+      return responseJson({estado:'CONTENIDO_REGISTRADO',editorial_key:job.editorial_key,status:job.status,publicacion_automatica:env.PUBLISH_ENABLED==='true'},201);
+    }
+    return responseJson({error:'NOT_FOUND'},404);
+  }catch(e){const code=/^[A-Z_0-9]+$/.test(e?.message||'')?e.message:'EDITORIAL_OPERATION_FAILED';return responseJson({error:code},400);}
+}
+
 export default {
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
+    if(path.startsWith('/editorial/')) return editorialIntake(request,env);
     if(path.startsWith('/media/')) return serveMedia(request,env);
     if(path==='/' && request.method==='GET' && env.PUBLISH_ENABLED==='false') {
       return Response.json({estado:'PUBLICADOR INSTALADO',base_de_datos_vinculada:!!env.EDITORIAL_DB,almacen_vinculado:!!env.MEDIA_BUCKET,publicacion_automatica:false},{headers:{'Cache-Control':'no-store'}});
