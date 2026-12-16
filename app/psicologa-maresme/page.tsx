@@ -6,9 +6,9 @@ import "./maresme.css";
 const pageUrl = "https://carolinasanchezgirona.com/psicologa-maresme/";
 
 export const metadata: Metadata = {
-  title: "Psicóloga en el Maresme para adultos",
+  title: "Psicóloga y neuropsicóloga en el Maresme",
   description:
-    "Psicóloga General Sanitaria y neuropsicóloga en Arenys de Mar, Maresme. Psicoterapia para adultos, evaluación neuropsicológica y atención online.",
+    "Psicóloga y neuropsicóloga en el Maresme. Consulta en Arenys de Mar: terapia para adultos, ansiedad, memoria y evaluación neuropsicológica.",
   alternates: { canonical: "/psicologa-maresme/" },
   openGraph: {
     title: "Psicóloga en el Maresme | Carolina Sánchez Girona",
@@ -97,13 +97,15 @@ export default function PsychologistMaresmePage() {
               <p className="editorial-section-eyebrow">Psicología sanitaria</p>
               <h3>Atención psicológica para adultos</h3>
               <p>Ansiedad y rumiación, estrés, estado de ánimo, duelo, dificultades relacionales, límites y adaptación a cambios vitales. La intervención parte de una evaluación clínica y de objetivos acordados.</p>
-              <a className="editorial-card-link" href="/psicologia/">Conocer los motivos de consulta →</a>
+              <a className="editorial-card-link" href="/psicologia/">Conocer la atención psicológica →</a>
+              <p><a href="/ansiedad/">Ansiedad</a> · <a href="/rumiacion-y-pensamientos-repetitivos/">Rumiación</a> · <a href="/duelo/">Duelo</a></p>
             </article>
             <article className="maresme-service-card">
               <p className="editorial-section-eyebrow">Neuropsicología clínica</p>
               <h3>Evaluación del funcionamiento cognitivo</h3>
               <p>Valoración de memoria, atención y funciones ejecutivas, incluyendo el estudio de cambios cognitivos, deterioro cognitivo y, según la indicación, evaluaciones específicas de TDAH y TEA en adultos.</p>
-              <a className="editorial-card-link" href="/neuropsicologia/">Conocer la evaluación neuropsicológica →</a>
+              <a className="editorial-card-link" href="/neuropsicologia/">Conocer la atención neuropsicológica →</a>
+              <p><a href="/problemas-de-memoria/">Problemas de memoria</a> · <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a> · <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Apoyo a familiares</a></p>
             </article>
           </div>
         </div>
@@ -129,7 +131,7 @@ export default function PsychologistMaresmePage() {
           </section>
           <section aria-labelledby="maresme-faq-title">
             <h2 id="maresme-faq-title">Preguntas habituales</h2>
-            <h3>¿Atienes de forma presencial en Mataró?</h3>
+            <h3>¿Atiendes de forma presencial en Mataró?</h3>
             <p>No. La atención presencial se realiza en Arenys de Mar. También puedes consultar la modalidad online cuando resulte clínicamente adecuada.</p>
             <h3>¿Realizas evaluaciones de TDAH y TEA en adultos?</h3>
             <p>Sí. Son valoraciones diferenciadas de la psicoterapia. Puedes consultar la <a href="/evaluacion-tdah-adultos/">evaluación de TDAH adulto</a> y la <a href="/evaluacion-tea-adultos/">evaluación de TEA adulto</a>, que incluyen un proceso clínico y diagnóstico diferencial ajustado a cada caso.</p>
