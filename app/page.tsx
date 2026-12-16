@@ -47,7 +47,7 @@ export default function HomePage() {
           <figure className="editorial-photo">
             <Image
               className="editorial-photo-image"
-              src="/carolina-sanchez-portada-hd.webp"
+              src="/carolina-sanchez-portada-enfoque.webp"
               alt="Carolina Sánchez, psicóloga y neuropsicóloga"
               width={1024}
               height={1536}
