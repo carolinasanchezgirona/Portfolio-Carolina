@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import SocialLinks from "./components/social-links";
-import NextAvailability from "./components/next-availability";
 import HomeBooking from "./components/home-booking";
 import HomeBlog from "./components/home-blog";
 
@@ -36,12 +35,11 @@ export default function HomePage() {
             <h1 className="home-professional-heading">Psicóloga sanitaria y neuropsicóloga en Arenys de Mar</h1>
             <p className="editorial-hero-statement home-emotional-heading">Entender lo que te ocurre.<br /><em>Encontrar cómo avanzar.</em></p>
             <p className="editorial-lead">
-              Atención psicológica y neuropsicológica especializada para personas adultas y familias. Un espacio para comprender el malestar emocional y los cambios en la memoria y la atención.
+              Atención especializada para adultos y familias. Presencial y online.
             </p>
             <div className="editorial-actions">
-              <a className="editorial-card-link" href="#orientador">No sé qué consulta necesito →</a>
+              <a className="editorial-card-link" href="#orientador">¿No sabes qué consulta necesitas? →</a>
             </div>
-            <NextAvailability />
           </div>
 
           <HomeBooking />

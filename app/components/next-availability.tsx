@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from "../lib/supabase-public";
-export default function NextAvailability(){
+export default function NextAvailability({lang="es"}:{lang?:"es"|"ca"}){
  const [slot,setSlot]=useState<string|null>(null);
  useEffect(()=>{
    const controller=new AbortController();
@@ -11,9 +11,9 @@ export default function NextAvailability(){
    .then(rows=>{
      if(!Array.isArray(rows)||controller.signal.aborted)return;
      const dates=rows.map(row=>Date.parse(row?.starts_at)).filter(n=>Number.isFinite(n)&&n>Date.now()).sort((a,b)=>a-b);
-     if(dates.length)setSlot(new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}).format(new Date(dates[0])));
+     if(dates.length)setSlot(new Intl.DateTimeFormat(lang==="ca"?"ca-ES":"es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}).format(new Date(dates[0])));
    }).catch(()=>{}).finally(()=>window.clearTimeout(timeout));
    return()=>{window.clearTimeout(timeout);controller.abort();};
- },[]);
- return <p className="home-next-availability" role="status">{slot?<><strong>Próximo horario orientativo:</strong> {slot}. Sujeto a disponibilidad al reservar. </>:null}<a href="/cita/">Ver horarios actualizados</a></p>;
+ },[lang]);
+ return <p className="home-next-availability" role="status">{slot?<><strong>{lang==="ca"?"Proper horari orientatiu:":"Próximo horario orientativo:"}</strong> {slot}. {lang==="ca"?"Subjecte a disponibilitat en reservar.":"Sujeto a disponibilidad al reservar."}</>:null}</p>;
 }
