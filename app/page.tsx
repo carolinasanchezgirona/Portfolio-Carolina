@@ -225,29 +225,37 @@ export default function HomePage() {
       <section className="editorial-section home-authored-resources" aria-labelledby="home-authored-resources-title">
         <div className="editorial-wrap home-authored-resources-grid">
           <div className="home-authored-resources-copy">
-            <p className="editorial-section-eyebrow">Creación de materiales propios</p>
+            <p className="editorial-section-eyebrow">Materiales de creación propia</p>
             <h2 id="home-authored-resources-title">De la práctica clínica al papel.</h2>
-            <p>Diseño cuadernos, guías y ejercicios de psicología y neuropsicología para personas adultas, familias y profesionales. Materiales con un objetivo definido, explicaciones claras y actividades estructuradas.</p>
-            <div className="editorial-actions">
-              <a className="editorial-btn editorial-btn-primary" href="/recursos/">Explorar mis recursos <Arrow /></a>
+            <p className="home-authored-resources-lead">Cuadernos, guías y ejercicios de psicología y neuropsicología que ayudan a llevar lo trabajado en consulta a la vida cotidiana.</p>
+            <p className="home-authored-resources-audience">Para personas adultas, familias y profesionales, con explicaciones claras y actividades estructuradas.</p>
+            <div className="home-authored-resources-actions">
+              <a className="editorial-btn editorial-btn-primary" href="/recursos/">Explorar los recursos <Arrow /></a>
               <a className="editorial-card-link" href="/suscribete/">Recibir nuevos recursos →</a>
             </div>
-            <p className="home-authored-resources-note">Recursos de acceso gratuito y colecciones en desarrollo. No sustituyen una valoración individualizada.</p>
+            <p className="home-authored-resources-note">Materiales de acceso gratuito y colecciones en desarrollo. No sustituyen una valoración individualizada.</p>
           </div>
-          <article className="home-resource-preview" aria-labelledby="home-resource-preview-title">
-            <p className="home-resource-preview-label">Muestra gratuita · Estimulación cognitiva</p>
-            <h3 id="home-resource-preview-title">Dos ejercicios, con espacio para pensar.</h3>
-            <div className="home-resource-preview-sheet" aria-hidden="true">
-              <span>01 · Atención selectiva e inhibición</span>
-              <strong>Atención a dos reglas</strong>
-              <div className="home-resource-preview-grid">{["A","4","C","8","E","6","R","O","2","T","5","U"].map((item,i)=><span key={i}>{item}</span>)}</div>
-              <span>02 · Planificación y flexibilidad</span>
-              <strong>Una mañana de gestiones</strong>
-              <div className="home-resource-preview-lines"><i/><i/><i/></div>
-            </div>
-            <p>Dos actividades imprimibles para adultos, con soluciones y criterios de corrección.</p>
-            <a className="editorial-card-link" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver la muestra gratuita →</a>
-          </article>
+          <div className="home-resource-showcase">
+            <figure className="home-resource-covers">
+              <div className="home-resource-covers-grid">
+                <img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada de Navidades con sentido" width={220} height={312} loading="lazy" decoding="async" />
+                <img className="home-resource-cover-featured" src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/1792329595242-portada-mi-cuerpo-mis-criterios.png" alt="Portada de Mi cuerpo, mis criterios" width={280} height={392} loading="lazy" decoding="async" />
+                <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/1789937325267-1000101287.png" alt="Portada de Salir del bucle" width={200} height={280} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>Una selección de mis materiales originales</figcaption>
+            </figure>
+            <article className="home-resource-preview" aria-labelledby="home-resource-preview-title">
+              <div className="home-resource-preview-icon" aria-hidden="true">
+                <svg width="26" height="30" viewBox="0 0 26 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1.5h11.5L23 8v20.5H5a2 2 0 0 1-2-2v-23a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="M16 1.5V8h7M8 14h10M8 18.5h10M8 23h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              </div>
+              <div className="home-resource-preview-copy">
+                <p className="home-resource-preview-label">Muestra gratuita · Estimulación cognitiva</p>
+                <h3 id="home-resource-preview-title">Dos ejercicios para imprimir</h3>
+                <p>Atención y planificación, con soluciones y criterios de corrección.</p>
+                <a className="editorial-card-link" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver la muestra gratuita →</a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
