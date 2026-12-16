@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SocialLinks from "./components/social-links";
 import NextAvailability from "./components/next-availability";
+import HomeBooking from "./components/home-booking";
 import HomeBlog from "./components/home-blog";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ const Arrow = () => <span aria-hidden="true">↗</span>;
 export default function HomePage() {
   return (
     <main className="editorial-site">
-      <section className="editorial-hero home-editorial-hero" id="inicio">
+      <section className="editorial-hero home-editorial-hero home-hero-with-booking" id="inicio">
         <div className="editorial-wrap editorial-hero-grid">
           <div className="editorial-hero-copy">
             <h1 className="home-professional-heading">Psicóloga sanitaria y neuropsicóloga en Arenys de Mar</h1>
@@ -38,17 +39,12 @@ export default function HomePage() {
               Atención psicológica y neuropsicológica especializada para personas adultas y familias. Un espacio para comprender el malestar emocional y los cambios en la memoria y la atención.
             </p>
             <div className="editorial-actions">
-              <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad <Arrow /></a>
-              <a className="editorial-btn editorial-btn-secondary" href="#orientador">No sé qué consulta necesito</a>
-            </div>
-            <div className="editorial-meta" aria-label="Información práctica">
-              <span>Psicología <strong>60 €</strong></span>
-              <span>Neuropsicología <strong>75 €</strong></span>
-              <span>60 minutos</span>
-              <span>Presencial y online</span>
+              <a className="editorial-card-link" href="#orientador">No sé qué consulta necesito →</a>
             </div>
             <NextAvailability />
           </div>
+
+          <HomeBooking />
 
           <figure className="editorial-photo">
             <Image
