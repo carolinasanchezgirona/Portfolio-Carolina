@@ -12,3 +12,21 @@ test('outside editorial folder blocks',()=>assert.throws(()=>validateJob({...job
 test('duplicate slides block',()=>assert.throws(()=>validateJob({...job,image_urls:[job.image_urls[0],job.image_urls[0]]},env,now),/DUPLICATE_IMAGE/));
 test('future and stale jobs block',()=>{assert.throws(()=>validateJob(job,env,now-7200000),/OUTSIDE_PUBLICATION_WINDOW/);assert.throws(()=>validateJob(job,env,now+86400000),/OUTSIDE_PUBLICATION_WINDOW/);});
 test('enabled without credentials fails closed',async()=>assert.rejects(()=>publishNext({PUBLISH_ENABLED:'true'}),/CONFIGURATION_INCOMPLETE/));
+
+import worker from './worker.mjs';
+test('anonymous intake denied before touching bindings',async()=>{
+  for(const path of ['/editorial/health','/editorial/image','/editorial/jobs']){
+    const res=await worker.fetch(new Request('https://example.com'+path),{});
+    assert.equal(res.status,401);
+  }
+});
+test('wrong editorial credential denied',async()=>{
+  const res=await worker.fetch(new Request('https://example.com/editorial/health',{headers:{Authorization:'Bearer '+'b'.repeat(64)}}),{EDITORIAL_INGEST_KEY:'a'.repeat(64)});
+  assert.equal(res.status,401);
+});
+test('authorized intake fails closed without config',async()=>{
+  const key='a'.repeat(64);
+  const res=await worker.fetch(new Request('https://example.com/editorial/health',{headers:{Authorization:'Bearer '+key}}),{EDITORIAL_INGEST_KEY:key});
+  assert.equal(res.status,400);
+  assert.equal((await res.json()).error,'CONFIGURATION_INCOMPLETE');
+});
