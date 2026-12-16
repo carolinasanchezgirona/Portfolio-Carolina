@@ -18,6 +18,7 @@ export default function HomeBooking({lang="es"}:{lang?:"es"|"ca"}) {
           <label className="home-booking-choice"><input type="radio" name="home-service" checked={service==="neuropsicologia"} onChange={()=>setService("neuropsicologia")} /><span>{ca?"Neuropsicologia":"Neuropsicología"}</span><strong>75 €</strong></label>
         </fieldset>
         <p className="home-booking-details">{ca?"60 minuts · Presencial i en línia":"60 minutos · Presencial y online"}</p>
+        {service==="neuropsicologia"&&<p className="home-booking-assessment-note">{ca?"75 € per la primera visita. Les avaluacions completes tenen un pressupost específic.":"75 € por la primera visita. Las evaluaciones completas tienen presupuesto específico."} <a href={ca?"/ca/tarifes-avaluacions/":"/tarifas-evaluaciones/"}>{ca?"Veure tarifes":"Ver tarifas"}</a>.</p>}
         <button className="editorial-btn editorial-btn-primary home-booking-submit" type="submit">{ca?"Veure horaris disponibles":"Ver horarios disponibles"} <span aria-hidden="true">→</span></button>
       </form>
       <NextAvailability lang={lang} />
@@ -48,6 +49,8 @@ export default function HomeBooking({lang="es"}:{lang?:"es"|"ca"}) {
         .home-booking-choice strong{white-space:nowrap;font-weight:650}
         .home-booking-card .home-booking-details,.home-booking-card .home-booking-note{font-size:.84rem;line-height:1.55;color:#405a65;margin:16px 0}
         .home-booking-card .home-booking-note{margin:12px 0 0}
+        .home-booking-card .home-booking-assessment-note{font-size:.82rem;line-height:1.55;margin:-6px 0 14px;color:#405a65}
+        .home-booking-assessment-note a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
         .home-booking-card .home-booking-submit{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;cursor:pointer;font-family:var(--font-inter),system-ui,sans-serif;font-size:.94rem;line-height:1.35;text-align:center;white-space:normal}
         .home-booking-card :is(button,input,a):focus-visible{outline:2px solid #304750;outline-offset:3px}
         .global-shell .site-public-content .home-editorial-hero.home-hero-with-booking .home-next-availability{font-size:.77rem;line-height:1.5;margin:12px 0 0;color:#405a65}

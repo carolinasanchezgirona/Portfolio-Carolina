@@ -77,6 +77,7 @@ export default function NeuropsychologyPage() {
               <li>Olvidos o cambios de memoria que generan preocupación.</li>
               <li>Dificultades para mantener la atención o seguir tareas complejas, incluido el estudio clínico del <a href="/evaluacion-tdah-adultos/">TDAH en adultos</a> cuando corresponda.</li>
               <li>Consulta sobre posibles características del espectro autista en la edad adulta: <a href="/evaluacion-tea-adultos/">evaluación del TEA en adultos</a>.</li>
+              <li>Interés por comprender el perfil intelectual y sus fortalezas: <a href="/evaluacion-altas-capacidades-adultos/">evaluación de altas capacidades en adultos</a>.</li>
               <li>Dificultades persistentes de lectura y escritura desde la etapa escolar: <a href="/evaluacion-dislexia/">evaluación de dislexia en adultos</a>.</li>
               <li>Problemas de lenguaje, planificación u organización.</li>
               <li>Cambios cognitivos asociados al envejecimiento o a una enfermedad neurológica.</li>
@@ -170,7 +171,7 @@ export default function NeuropsychologyPage() {
               <li><span>Área</span><strong>Maresme</strong></li>
             </ul>
             <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
-            <p className="seo-local-note">La sesión de neuropsicología dura 60 minutos y cuesta 75 €. Las evaluaciones completas que requieran varias sesiones, pruebas específicas o informe se presupuestan aparte.</p>
+            <p className="seo-local-note">La sesión de neuropsicología dura 60 minutos y cuesta 75 €. Las evaluaciones completas que requieran varias sesiones, pruebas específicas o informe se presupuestan aparte. <a href="/tarifas-evaluaciones/">Consultar modalidades y tarifas</a>.</p>
           </div>
           <div className="seo-card">
             <h3>Áreas relacionadas</h3>

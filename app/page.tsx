@@ -107,7 +107,7 @@ export default function HomePage() {
               </p>
               <div className="editorial-card-bottom">
                 <p className="editorial-card-price">75 € <span>· Sesión de 60 minutos</span></p>
-                <p className="editorial-card-note">Las evaluaciones completas tienen un presupuesto específico.</p>
+                <p className="editorial-card-note">Las evaluaciones completas tienen un presupuesto específico. <a href="/tarifas-evaluaciones/">Consultar tarifas</a>.</p>
                 <a className="editorial-card-link" href="/neuropsicologia/">Conocer neuropsicología →</a>
               </div>
             </article>
@@ -152,15 +152,16 @@ export default function HomePage() {
       <section className="captacion-section" aria-labelledby="orientacion-title">
         <div className="editorial-wrap">
           <p className="editorial-section-eyebrow">Orientación antes de evaluar</p>
-          <h2 id="orientacion-title">¿Dudas entre TDAH, TEA u otra explicación?</h2>
-          <p className="captacion-intro">La falta de concentración, las dificultades para organizarse o la sensación de no encajar pueden tener distintas explicaciones, incluso coexistentes. Una entrevista clínica ayuda a decidir qué valoración tiene sentido antes de comenzar un proceso de evaluación.</p>
+          <h2 id="orientacion-title">Evaluaciones en adultos: entender tu perfil</h2>
+          <p className="captacion-intro">La atención, la organización, la comunicación o las capacidades intelectuales pueden plantear preguntas diferentes y, a veces, coexistentes. Una primera entrevista permite orientar qué evaluación tiene sentido, sin dar por hecho un diagnóstico.</p>
           <div className="captacion-grid">
             <article className="captacion-card"><span className="captacion-index">TDAH ADULTO</span><h3>Atención, impulsividad y organización</h3><p>Explorar síntomas persistentes, antecedentes y repercusión funcional sin asumir un diagnóstico de entrada.</p><a href="/evaluacion-tdah-adultos/">Evaluación del TDAH en adultos →</a></article>
             <article className="captacion-card"><span className="captacion-index">TEA ADULTO</span><h3>Comunicación, interacción y perfil sensorial</h3><p>Comprender la trayectoria evolutiva y las características del funcionamiento actual.</p><a href="/evaluacion-tea-adultos/">Evaluación del TEA en adultos →</a></article>
-            <article className="captacion-card"><span className="captacion-index">DIAGNÓSTICO DIFERENCIAL</span><h3>No todo es TDAH o TEA</h3><p>Ansiedad, sueño, estado de ánimo y otros factores pueden explicar parte de las dificultades.</p><a href="/orientacion-tdah-tea-adultos/">Orientación sobre TDAH y TEA →</a></article>
+            <article className="captacion-card"><span className="captacion-index">ALTAS CAPACIDADES</span><h3>Perfil intelectual y fortalezas cognitivas</h3><p>Comprender las capacidades intelectuales y sus posibles diferencias internas, en el contexto de la persona.</p><a href="/evaluacion-altas-capacidades-adultos/">Evaluación de altas capacidades en adultos →</a></article>
           </div>
-          <div className="captacion-actions"><a className="editorial-btn editorial-btn-primary" href="/orientacion-tdah-tea-adultos/">No sé qué evaluación necesito →</a><a className="editorial-btn editorial-btn-secondary" href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></div>
-          <p className="captacion-disclaimer">El botón abre WhatsApp fuera de esta web. Úsalo exclusivamente para consultar horarios y reservas. No envíes datos clínicos ni informes por este canal.</p>
+          <p className="captacion-intro">Si tienes dudas sobre varias posibilidades, incluidos TDAH, TEA o altas capacidades, podemos orientar una valoración diferencial. La ansiedad, el sueño y otros factores también pueden influir. <a href="/tarifas-evaluaciones/">Consulta las modalidades y tarifas de evaluación</a>.</p>
+          <div className="captacion-actions"><a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Reservar primera visita de neuropsicología →</a><a className="editorial-btn editorial-btn-secondary" href="/orientacion-tdah-tea-adultos/">No sé qué evaluación necesito</a></div>
+          <p className="captacion-disclaimer"><a href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">Consultar horarios por WhatsApp</a> (abre fuera de esta web). No envíes datos clínicos ni informes por este canal.</p>
         </div>
       </section>
 

@@ -6,7 +6,7 @@ const data:CatalanPageData={
   "desc": "Modalitats i honoraris orientatius d’avaluació en adults.",
   "lead": "Modalitats i honoraris orientatius d’avaluació en adults.",
   "price": "Primera visita de neuropsicologia: 75 € · 60 minuts",
-  "booking": "/cita/#neuropsicologia",
+  "booking": "/ca/cita/#neuropsicologia",
   "sections": [
     [
       "Avaluació neuropsicològica",
@@ -23,6 +23,10 @@ const data:CatalanPageData={
     [
       "Altes capacitats",
       "Perfil intel·lectual: 450 €. Ampliada: 600 €."
+    ],
+    [
+      "I si vull valorar més d’una possibilitat?",
+      "Comenta-ho a la primera visita. Si està clínicament indicat explorar conjuntament, per exemple, TEA i altes capacitats, es definiran les proves necessàries i es facilitarà un pressupost específic abans de començar."
     ],
     [
       "Què inclouen",
