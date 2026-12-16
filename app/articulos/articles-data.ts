@@ -53,6 +53,20 @@ export function isArticleVisible(article: PublicArticle, now = Date.now()) {
 }
 
 export function getAutomaticRelatedPage(article: PublicArticle) {
+  // Destinos revisados para artículos con visibilidad orgánica: orientación, no diagnóstico.
+  const curatedRelatedPages: Record<string, string> = {
+    "despertarse-tres-madrugada-insomnio": "/insomnio-y-dificultades-para-dormir/",
+    "maladaptive-daydreaming-ensonacion-desadaptativa": "/psicologia/",
+    "brain-stacking-que-es-propuesta-30-minutos": "/neuropsicologia/",
+    "brain-rot-tiktok-atencion": "/neuropsicologia/",
+    "rabbit-holes-busqueda-internet-ansiedad": "/ansiedad/",
+    "culpa-al-poner-limites": "/limites-y-relaciones-dificiles/",
+    "necesidad-de-aprobacion-cuando-tu-autoestima-depende-demasiado-de-lo-que-piensan-los-demas": "/autoestima-y-autocritica/",
+    "ansiedad-sintomas-fisicos": "/ansiedad/",
+    "fatiga-cognitiva-agotamiento-mental": "/neuropsicologia/",
+    "tdah-adultos-diagnostico-diferencial": "/orientacion-tdah-tea-adultos/",
+  };
+  if (Object.hasOwn(curatedRelatedPages, article.slug)) return curatedRelatedPages[article.slug];
   if (article.related_page && !["/psicologia/", "/neuropsicologia/"].includes(article.related_page)) {
     return article.related_page === "/deterioro-cognitivo/" ? "/evaluacion-neuropsicologica/" : article.related_page;
   }
