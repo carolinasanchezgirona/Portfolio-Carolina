@@ -49,7 +49,10 @@ const curatedArticleTitles: Record<string, string> = {
   "ansiedad-sintomas-fisicos": "Síntomas físicos de ansiedad: por qué aparecen",
   "por-que-no-puedo-dejar-de-darle-vueltas-a-las-cosas":
     "Rumiación: cómo dejar de darle vueltas",
-  "culpa-al-poner-limites": "Culpa al poner límites: por qué ocurre",
+  "culpa-al-poner-limites": "¿Por qué siento culpa al poner límites?",
+  "despertarse-tres-madrugada-insomnio": "¿Por qué me despierto a las 3 de la madrugada? Causas y qué hacer",
+  "maladaptive-daydreaming-ensonacion-desadaptativa": "Ensoñación desadaptativa: qué es y cuándo buscar ayuda",
+  "brain-rot-tiktok-atencion": "Brain rot: qué significa y cómo se relaciona con la atención",
   "necesidad-de-aprobacion-cuando-tu-autoestima-depende-demasiado-de-lo-que-piensan-los-demas":
     "Necesidad de aprobación y autoestima",
 };
@@ -100,6 +103,11 @@ function relatedLabel(path: string) {
     "/problemas-de-memoria/": "Problemas de memoria",
     "/alzheimer-primeros-sintomas-y-evaluacion/": "Alzheimer: primeros síntomas y evaluación",
     "/demencias/": "Demencias",
+    "/insomnio-y-dificultades-para-dormir/": "Insomnio y dificultades para dormir",
+    "/limites-y-relaciones-dificiles/": "Límites y relaciones difíciles",
+    "/autoestima-y-autocritica/": "Autoestima y autocrítica",
+    "/estres-y-sobrecarga/": "Estrés y sobrecarga",
+    "/evaluacion-tdah-adultos/": "Evaluación del TDAH en adultos",
   } as Record<string, string>)[path] || "Información relacionada";
 }
 
@@ -209,7 +217,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <aside className="article-cta">
             <div>
               <span>Siguiente paso</span>
-              <strong>¿Quieres consultar tu caso?</strong>
+              <strong>¿Necesitas orientación profesional?</strong>
+              <p>Consulta de psicología sanitaria y neuropsicología en Arenys de Mar. Atención online cuando esté indicada.</p>
             </div>
             <a href={cta.url}>{cta.label} →</a>
           </aside>
@@ -218,6 +227,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <strong>También puede interesarte</strong>
             <a href={relatedPage}>Ver {relatedLabel(relatedPage)} →</a>
             {relatedPage !== categoryPage ? <a href={categoryPage}>{categoryPageLabel} →</a> : null}
+            <a href="/primera-visita/">Cómo es la primera visita →</a>
+            <a href="/psicologa-maresme/">Consulta presencial en el Maresme →</a>
           </aside>
         </article>
       </div>
