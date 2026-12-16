@@ -125,7 +125,7 @@ export default function HomePage() {
                 <a className="editorial-card-link" href="/consultoria-neuropsicologica-juridica/">Consultoría neuropsicológica jurídica →</a>
               </div>
               </div>
-              <img src="/consultoria-foto-acordada.svg" alt="Fotografía de una balanza dorada y un modelo anatómico del cerebro sobre una mesa de trabajo" style={{display:"block",width:"100%",height:"clamp(260px,32vw,440px)",objectFit:"cover",borderRadius:"18px"}} />
+              <img src="/consultoria-neuropsicologica-hd.webp" width="1448" height="1086" decoding="async" loading="lazy" alt="Fotografía de una balanza dorada y un modelo anatómico del cerebro sobre una mesa de trabajo" style={{display:"block",width:"100%",height:"clamp(260px,32vw,440px)",objectFit:"cover",borderRadius:"18px"}} />
             </article>
           </div>
         </div>
