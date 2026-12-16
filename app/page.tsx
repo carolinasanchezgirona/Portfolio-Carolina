@@ -122,7 +122,7 @@ export default function HomePage() {
               <p className="editorial-card-copy">Evaluaciones e informes neuropsicológicos, autonomía y necesidades de apoyo, y asesoramiento técnico a despachos de abogados, familias y particulares.</p>
               <div className="editorial-card-bottom">
                 <p className="editorial-card-note">Presupuesto individual según el alcance del encargo.</p>
-                <a className="editorial-card-link" href="/consultoria-neuropsicologica-juridica/">Conocer el servicio →</a>
+                <a className="editorial-card-link" href="/consultoria-neuropsicologica-juridica/">Consultoría neuropsicológica jurídica →</a>
               </div>
               </div>
               <img src="/consultoria-foto-acordada.svg" alt="Fotografía de una balanza dorada y un modelo anatómico del cerebro sobre una mesa de trabajo" style={{display:"block",width:"100%",height:"clamp(260px,32vw,440px)",objectFit:"cover",borderRadius:"18px"}} />
@@ -155,9 +155,9 @@ export default function HomePage() {
           <h2 id="orientacion-title">¿Dudas entre TDAH, TEA u otra explicación?</h2>
           <p className="captacion-intro">La falta de concentración, las dificultades para organizarse o la sensación de no encajar pueden tener distintas explicaciones, incluso coexistentes. Una entrevista clínica ayuda a decidir qué valoración tiene sentido antes de comenzar un proceso de evaluación.</p>
           <div className="captacion-grid">
-            <article className="captacion-card"><span className="captacion-index">TDAH ADULTO</span><h3>Atención, impulsividad y organización</h3><p>Explorar síntomas persistentes, antecedentes y repercusión funcional sin asumir un diagnóstico de entrada.</p><a href="/evaluacion-tdah-adultos/">Conocer la evaluación →</a></article>
-            <article className="captacion-card"><span className="captacion-index">TEA ADULTO</span><h3>Comunicación, interacción y perfil sensorial</h3><p>Comprender la trayectoria evolutiva y las características del funcionamiento actual.</p><a href="/evaluacion-tea-adultos/">Conocer la evaluación →</a></article>
-            <article className="captacion-card"><span className="captacion-index">DIAGNÓSTICO DIFERENCIAL</span><h3>No todo es TDAH o TEA</h3><p>Ansiedad, sueño, estado de ánimo y otros factores pueden explicar parte de las dificultades.</p><a href="/orientacion-tdah-tea-adultos/">Ayuda para orientarte →</a></article>
+            <article className="captacion-card"><span className="captacion-index">TDAH ADULTO</span><h3>Atención, impulsividad y organización</h3><p>Explorar síntomas persistentes, antecedentes y repercusión funcional sin asumir un diagnóstico de entrada.</p><a href="/evaluacion-tdah-adultos/">Evaluación del TDAH en adultos →</a></article>
+            <article className="captacion-card"><span className="captacion-index">TEA ADULTO</span><h3>Comunicación, interacción y perfil sensorial</h3><p>Comprender la trayectoria evolutiva y las características del funcionamiento actual.</p><a href="/evaluacion-tea-adultos/">Evaluación del TEA en adultos →</a></article>
+            <article className="captacion-card"><span className="captacion-index">DIAGNÓSTICO DIFERENCIAL</span><h3>No todo es TDAH o TEA</h3><p>Ansiedad, sueño, estado de ánimo y otros factores pueden explicar parte de las dificultades.</p><a href="/orientacion-tdah-tea-adultos/">Orientación sobre TDAH y TEA →</a></article>
           </div>
           <div className="captacion-actions"><a className="editorial-btn editorial-btn-primary" href="/orientacion-tdah-tea-adultos/">No sé qué evaluación necesito →</a><a className="editorial-btn editorial-btn-secondary" href="https://wa.me/34604974857?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20cita." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></div>
           <p className="captacion-disclaimer">El botón abre WhatsApp fuera de esta web. Úsalo exclusivamente para consultar horarios y reservas. No envíes datos clínicos ni informes por este canal.</p>

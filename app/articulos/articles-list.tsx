@@ -71,7 +71,7 @@ export default function ArticlesList({ articles, category = "all" }: { articles:
                   </div>
                   <h2><a href={href}>{article.title}</a></h2>
                   {summary ? <p>{summary}</p> : null}
-                  <a className="articles-card-link" href={href}>Leer artículo →</a>
+                  <a className="articles-card-link" href={href} aria-label={`Leer artículo: ${article.title}`}>Leer artículo →</a>
                 </div>
               </article>
             );

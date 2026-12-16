@@ -104,3 +104,23 @@ test('a future scheduled article cannot displace the current featured article', 
   assert.match(grid.cards[0].className, /featured/);
   assert.match(grid.cards[0].innerHTML, /Actual/);
 });
+
+
+test('editorial article links identify the destination without changing the compact CTA', async () => {
+  const { grid } = await renderList({ rows: [
+    { slug: 'memoria', title: 'Memoria y atención', category: 'neuropsicologia', content: '' },
+  ] });
+  assert.match(grid.cards[0].innerHTML, /aria-label="Leer artículo: Memoria y atención"/);
+  assert.match(read('app/articulos/articles-list.tsx'), /aria-label=\{\x60Leer artículo: \$\{article\.title\}\x60\}/);
+  const related = read('app/articulos/[slug]/page.tsx');
+  assert.match(related, /"\/evaluacion-tea-adultos\/": "Evaluación del TEA en adultos"/);
+  assert.match(related, /"\/orientacion-tdah-tea-adultos\/": "Orientación clínica sobre TDAH y TEA en adultos"/);
+});
+
+test('clinical anchors describe the canonical destination instead of retired topic routes', () => {
+  const alzheimer = read('app/alzheimer-primeros-sintomas-y-evaluacion/page.tsx');
+  assert.match(alzheimer, /href="\/problemas-de-memoria\/">cuándo conviene valorar los problemas de memoria/);
+  assert.match(alzheimer, /href="\/evaluacion-neuropsicologica\/">evaluación neuropsicológica/);
+  assert.doesNotMatch(read('app/parkinson-y-cambios-cognitivos/page.tsx'), /href="\/evaluacion-neuropsicologica\/">deterioro cognitivo leve/);
+  assert.match(read('app/problemas-de-memoria/page.tsx'), /href="\/evaluacion-neuropsicologica\/">Evaluar la atención y la concentración/);
+});

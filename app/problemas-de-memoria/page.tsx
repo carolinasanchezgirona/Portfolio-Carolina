@@ -170,7 +170,7 @@ export default function MemoryProblemsPage() {
               <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a>
                             <a href="/demencias/">Demencias y Alzheimer</a>
               <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Familiares y cuidadores</a>
-              <a href="/evaluacion-neuropsicologica/">Problemas de atención y concentración</a>
+              <a href="/evaluacion-neuropsicologica/">Evaluar la atención y la concentración</a>
               <a href="/alzheimer-primeros-sintomas-y-evaluacion/">Alzheimer: primeros síntomas y evaluación</a>
               <a href="/psicologa-arenys-de-mar/">Consulta en Arenys de Mar</a>
             </div>

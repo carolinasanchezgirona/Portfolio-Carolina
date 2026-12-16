@@ -108,6 +108,13 @@ function relatedLabel(path: string) {
     "/autoestima-y-autocritica/": "Autoestima y autocrítica",
     "/estres-y-sobrecarga/": "Estrés y sobrecarga",
     "/evaluacion-tdah-adultos/": "Evaluación del TDAH en adultos",
+    "/evaluacion-tea-adultos/": "Evaluación del TEA en adultos",
+    "/orientacion-tdah-tea-adultos/": "Orientación clínica sobre TDAH y TEA en adultos",
+    "/familiares-y-cuidadores-de-personas-con-demencia/": "Orientación para familiares y cuidadores de personas con demencia",
+    "/evaluacion-altas-capacidades-adultos/": "Evaluación de altas capacidades en adultos",
+    "/evaluacion-dislexia/": "Evaluación de dislexia en adultos",
+    "/rehabilitacion-neuropsicologica/": "Rehabilitación neuropsicológica",
+    "/estimulacion-cognitiva/": "Estimulación cognitiva",
   } as Record<string, string>)[path] || "Información relacionada";
 }
 
