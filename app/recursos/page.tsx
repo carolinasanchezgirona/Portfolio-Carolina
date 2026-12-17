@@ -59,12 +59,17 @@ export default async function RecursosPage() {
       <section className="editorial-section resources-newsletter-refined" aria-labelledby="newsletter-title">
         <div className="editorial-wrap">
           <div className="resources-newsletter-card">
-            <img className="resources-newsletter-illustration" src="/recursos-boletin.svg" width="180" height="140" alt="" loading="lazy" />
-            <div className="resources-newsletter-copy">
-              <h2 id="newsletter-title">Recibe nuevos materiales gratuitos</h2>
-              <p >Suscríbete para recibir recursos de psicología y neuropsicología y novedades de la consulta. Puedes darte de baja cuando quieras.</p>
+            <div className="resources-newsletter-art" aria-hidden="true">
+              <img className="resources-newsletter-illustration" src="/recursos-boletin.svg" width="180" height="140" alt="" loading="lazy" />
             </div>
-            <a className="editorial-btn editorial-btn-primary" href="/suscribete/" style={{whiteSpace:"normal",textAlign:"center"}}>Quiero recibir recursos gratuitos →</a>
+            <div className="resources-newsletter-copy">
+              <h2 id="newsletter-title">Nuevos recursos, directamente en tu correo.</h2>
+              <p>Recibe materiales gratuitos de psicología y neuropsicología y novedades de la consulta.</p>
+            </div>
+            <div className="resources-newsletter-action">
+              <a className="editorial-btn editorial-btn-primary" href="/suscribete/">Suscribirme gratis <span aria-hidden="true">→</span></a>
+              <small>Puedes darte de baja cuando quieras.</small>
+            </div>
           </div>
         </div>
       </section>
