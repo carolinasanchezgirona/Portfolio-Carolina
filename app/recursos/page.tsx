@@ -59,6 +59,7 @@ export default async function RecursosPage() {
       <section className="editorial-section resources-newsletter-refined" aria-labelledby="newsletter-title">
         <div className="editorial-wrap">
           <div className="resources-newsletter-card">
+            <img className="resources-newsletter-photo" src="/recursos/fotografias/suscripcion.webp" width="660" height="440" alt="" loading="lazy" decoding="async" />
             <div className="resources-newsletter-copy">
               <h2 id="newsletter-title">Recibe nuevos recursos gratuitos</h2>
               <p>Materiales de psicología y neuropsicología y novedades de la consulta, en tu correo.</p>
