@@ -194,7 +194,7 @@ export default function ResourcesCatalog() {
                   alt={resource.cover_alt || resource.title}
                   width={560}
                   height={700}
-                  sizes="(max-width: 900px) 100vw, 33vw"
+                  sizes="(max-width: 500px) 100vw, (max-width: 700px) 50vw, (max-width: 960px) 33vw, 25vw"
                   unoptimized
                 />
               </div>
@@ -208,9 +208,17 @@ export default function ResourcesCatalog() {
                   ? "Profesionales"
                   : "Psicología"}
             </p>
-            <h2>{resource.title}</h2>
-            {resource.subtitle ? <p className="resource-card-subtitle">{resource.subtitle}</p> : null}
-            <p className="resource-card-copy">{resource.description}</p>
+            <h3>{resource.title}</h3>
+            {(resource.subtitle || resource.description) && (
+              <>
+                <p className="resource-card-preview">{resource.subtitle || resource.description}</p>
+                <details className="resource-card-details">
+                  <summary>Ver descripción completa</summary>
+                  {resource.subtitle && <p className="resource-card-detail-subtitle">{resource.subtitle}</p>}
+                  {resource.description && <p className="resource-card-detail-copy">{resource.description}</p>}
+                </details>
+              </>
+            )}
             <div className="resource-card-meta">
               <span>{resource.format_label}</span>
               <strong>{resource.price_cents === 0 ? "Gratuito" : euro(resource.price_cents)}</strong>
