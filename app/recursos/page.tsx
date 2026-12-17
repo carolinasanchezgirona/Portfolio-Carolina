@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ResourcesCatalog from "./resources-catalog";
+import "./library.css";
 
 export const metadata: Metadata = {
   title: "Recursos psicológicos y neuropsicológicos",
@@ -21,12 +22,12 @@ export default function RecursosPage() {
       <section className="resources-hero resources-hero-refined">
         <div className="editorial-wrap resources-hero-grid">
           <div className="resources-hero-copy">
-            <p className="editorial-eyebrow">Materiales propios · Psicología y neuropsicología</p>
-            <h1>Materiales para comprender, practicar y avanzar.</h1>
-            <p className="resources-lead">Diseño cuadernos, guías y ejercicios desde mi práctica clínica, con una finalidad concreta. Para personas adultas, familias y profesionales.</p>
+            <p className="editorial-eyebrow">Biblioteca digital · Psicología y neuropsicología</p>
+            <h1>Recursos para comprender, practicar y avanzar.</h1>
+            <p className="resources-lead">Materiales originales creados desde la práctica clínica: cuadernos, guías y actividades para personas adultas, familias y profesionales.</p>
             <div className="editorial-actions resources-hero-actions">
               <a className="editorial-btn editorial-btn-primary" href="#destacados-title">Explorar materiales <span aria-hidden="true">↗</span></a>
-              <a className="editorial-btn editorial-btn-secondary" href="#recursos-gratuitos">Ver recursos gratuitos</a>
+              <a className="editorial-btn editorial-btn-secondary" href="/recursos/?acceso=gratis#catalogo">Ver recursos gratuitos</a>
             </div>
             <div className="resources-hero-meta" aria-label="Características de los materiales">
               <span>Recursos gratuitos y de pago</span><span>Descarga digital</span>
@@ -50,6 +51,16 @@ export default function RecursosPage() {
         </div>
       </section>
 
+      <section className="editorial-section" aria-labelledby="destacados-title">
+        <div className="editorial-wrap">
+          <div className="editorial-section-head resources-heading">
+            <h2 id="destacados-title">Explora la biblioteca.</h2>
+            <p>Elige una colección o busca por temática, destinatario y formato.</p>
+          </div>
+          <ResourcesCatalog />
+        </div>
+      </section>
+
       <section className="editorial-section resources-free resources-feature-visual" id="recursos-gratuitos" aria-labelledby="navidades-con-sentido-title">
         <div className="editorial-wrap resources-feature-grid resources-feature-card">
           <figure className="resources-feature-cover"><img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Navidades con sentido" width="220" height="312" loading="lazy" decoding="async" /></figure>
@@ -61,20 +72,6 @@ export default function RecursosPage() {
             <p><strong>PDF · 70 páginas · Gratuito</strong></p>
             <a className="editorial-btn editorial-btn-primary" href="https://drive.google.com/file/d/1EeZBdzSEQt7LreQ0W8jmUXFV2zwik5GB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Descargar gratis (PDF)</a>
           </div>
-        </div>
-      </section>
-
-      <section className="editorial-section" aria-labelledby="destacados-title">
-        <div className="editorial-wrap">
-          <div className="editorial-section-head resources-heading">
-            <p className="editorial-section-eyebrow">Recursos</p>
-            <h2 id="destacados-title">Psicología aplicada y neuropsicología.</h2>
-            <p>
-              La biblioteca crecerá priorizando calidad, utilidad clínica y actualización, sin convertir la web en un
-              catálogo masivo de materiales.
-            </p>
-          </div>
-          <ResourcesCatalog />
         </div>
       </section>
 
@@ -101,20 +98,6 @@ export default function RecursosPage() {
             <p>Una colección original de actividades de atención, memoria y funciones ejecutivas, pensada para personas adultas, profesionales y centros. Los volúmenes comerciales están en preparación; ya puedes consultar una muestra gratuita, imprimible y con soluciones.</p>
             <div className="editorial-actions"><a className="editorial-btn editorial-btn-primary" href="/recursos/cuadernos-estimulacion-cognitiva/">Conocer la colección</a>
             <a className="editorial-btn editorial-btn-secondary" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver muestra gratuita</a></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="resources-audiences" aria-labelledby="audiences-title">
-        <div className="editorial-wrap">
-          <div className="editorial-section-head resources-heading">
-            <p className="editorial-section-eyebrow">Biblioteca en crecimiento</p>
-            <h2 id="audiences-title">Recursos según para quién estén pensados.</h2>
-          </div>
-          <div className="resources-audience-grid">
-            <article><span>01</span><h3>Uso personal</h3><p>Cuadernos de trabajo sobre ansiedad, sueño, duelo, autoestima y regulación emocional.</p></article>
-            <article><span>02</span><h3>Neuropsicología</h3><p>Materiales de memoria, atención, funciones ejecutivas y estimulación cognitiva para el día a día.</p></article>
-            <article><span>03</span><h3>Profesionales</h3><p>Psicoeducación, registros y hojas de trabajo preparadas para integrar en la práctica clínica.</p></article>
           </div>
         </div>
       </section>
