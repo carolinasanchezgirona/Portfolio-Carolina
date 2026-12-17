@@ -56,14 +56,14 @@ const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u0
 function resourceFormat(resource: Resource) {
   if (resource.kind) return resource.kind;
   // El formato declarado tiene prioridad; el título sirve de apoyo en registros antiguos.
-  for (const value of [resource.format_label, resource.title]) {
+  for (const value of [resource.format_label, resource.title, resource.subtitle, resource.description?.split(".")[0]]) {
     const text = normalize(value || "");
     if (/\b(audio|audios|mp3|wav|podcast)\b/.test(text)) return "audios";
     if (/interactiv|juego digital/.test(text)) return "interactivos";
     if (/curso|video|taller grabado/.test(text)) return "cursos";
     if (/cuaderno|workbook|programa descargable/.test(text)) return "cuadernos";
     if (/guia|manual/.test(text)) return "guias";
-    if (/ficha|ejercicio|registro|actividad|actividades|plantilla/.test(text)) return "fichas";
+    if (/ficha|ejercicio|registro|actividad|actividades|plantilla|\bjuegos?\b|aventura/.test(text)) return "fichas";
   }
   return "otros";
 }
