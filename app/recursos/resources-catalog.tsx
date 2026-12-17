@@ -43,13 +43,13 @@ const staticResources: Resource[] = [
 ];
 
 const formats = [
-  { id: "cuadernos", label: "Cuadernos terapéuticos", copy: "Procesos de trabajo personal.", image: "/modelo-sesion-psicologia.webp" },
-  { id: "guias", label: "Guías prácticas", copy: "Comprender y afrontar dificultades.", image: "/articulos/preparar-consulta-problemas-memoria.webp" },
-  { id: "fichas", label: "Fichas y ejercicios", copy: "Actividades breves para imprimir.", image: "/images/neuro-evaluacion.webp" },
-  { id: "audios", label: "Audios terapéuticos", copy: "Prácticas guiadas.", image: "/articulos/autodiagnostico-redes-sociales-videos.webp" },
-  { id: "interactivos", label: "Actividades interactivas", copy: "Ejercicios cognitivos y emocionales.", image: "/articulos/test-autismo-adultos-evaluacion-rigurosa.webp" },
-  { id: "cursos", label: "Minicursos", copy: "Aprendizaje a tu ritmo.", image: "/articulos/autodiagnostico-redes-sociales-videos.webp" },
-  { id: "otros", label: "Otros materiales", copy: "Recursos descargables.", image: "/consulta-carolina-sanchez-despacho.webp" },
+  { id: "cuadernos", label: "Cuadernos terapéuticos", copy: "Procesos de trabajo personal.", image: "/recursos/fotografias/cuadernos.webp" },
+  { id: "guias", label: "Guías prácticas", copy: "Comprender y afrontar dificultades.", image: "/recursos/fotografias/guias.webp" },
+  { id: "fichas", label: "Fichas y ejercicios", copy: "Actividades breves para imprimir.", image: "/recursos/fotografias/fichas.webp" },
+  { id: "audios", label: "Audios terapéuticos", copy: "Prácticas guiadas.", image: "/recursos/fotografias/audios.webp" },
+  { id: "interactivos", label: "Actividades interactivas", copy: "Ejercicios cognitivos y emocionales.", image: "/recursos/fotografias/interactivos.webp" },
+  { id: "cursos", label: "Minicursos", copy: "Aprendizaje a tu ritmo.", image: "/recursos/fotografias/cursos.webp" },
+  { id: "otros", label: "Otros materiales", copy: "Recursos descargables.", image: "/recursos/fotografias/profesionales.webp" },
 ];
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
@@ -136,8 +136,8 @@ export default function ResourcesCatalog() {
   const tiles = [
     ...availableFormats.map(item => ({ ...item, type: "format" as const })),
     ...[
-      { id: "familias", label: "Familiares y cuidadores", copy: "Orientación y acompañamiento.", image: "/images/neuro-familia.webp" },
-      { id: "profesionales", label: "Profesionales y centros", copy: "Material para la práctica clínica.", image: "/consulta-carolina-sanchez-despacho.webp" },
+      { id: "familias", label: "Familiares y cuidadores", copy: "Orientación y acompañamiento.", image: "/recursos/fotografias/familias.webp" },
+      { id: "profesionales", label: "Profesionales y centros", copy: "Material para la práctica clínica.", image: "/recursos/fotografias/profesionales.webp" },
     ].filter(item => allResources.some(resource => matchesAudience(resource, item.id))).map(item => ({...item, type: "audience" as const})),
   ];
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
