@@ -1,46 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-
-const SUPABASE_URL = "https://grgyvdxkjdstdyumdfyg.supabase.co";
-const KEY = "sb_publishable_b2MRfP0bPti87V2FXCzHGw_Y9vvcbii";
-type Resource = {
-  id: string;
-  title: string;
-  slug: string;
-  subtitle: string | null;
-  description: string | null;
-  category: "psicologia" | "neuropsicologia" | "profesionales";
-  audience: "general" | "pacientes" | "familias" | "profesionales";
-  format_label: string;
-  price_cents: number;
-  featured: boolean;
-  cover_url: string | null;
-  cover_alt: string | null;
-  href?: string;
-  actionLabel?: string;
-  kind?: string;
-};
-
-const staticResources: Resource[] = [
-  {
-    id: "local-navidades", title: "Navidades con sentido", slug: "navidades-con-sentido",
-    subtitle: "Actividades terapéuticas navideñas para personas con demencia.",
-    description: "Guía ilustrada con reminiscencia, estimulación sensorial y actividades adaptadas a distintos niveles de deterioro cognitivo.",
-    category: "neuropsicologia", audience: "profesionales", format_label: "Guía PDF · 70 páginas",
-    price_cents: 0, featured: true, cover_url: "/recursos-navidades-con-sentido-portada.svg", cover_alt: "Portada de Navidades con sentido",
-    href: "https://drive.google.com/file/d/1EeZBdzSEQt7LreQ0W8jmUXFV2zwik5GB/view?usp=drivesdk", actionLabel: "Descargar gratis (PDF)", kind: "guias",
-  },
-  {
-    id: "local-muestra-cognitiva", title: "Atención y planificación", slug: "muestra-estimulacion-cognitiva",
-    subtitle: "Dos ejercicios de estimulación cognitiva para imprimir.",
-    description: "Muestra de actividades para adultos, con soluciones y criterios de corrección.",
-    category: "neuropsicologia", audience: "general", format_label: "Fichas imprimibles",
-    price_cents: 0, featured: false, cover_url: "/recursos-coleccion-cognitiva.svg", cover_alt: "Colección de estimulación cognitiva",
-    href: "/recursos/cuadernos-estimulacion-cognitiva/muestra/", actionLabel: "Ver muestra gratuita", kind: "fichas",
-  },
-];
+import { fetchPublishedResources, mergeResources, normalize, resourceThemes, themes, type Resource } from "./resource-data";
 
 const formats = [
   { id: "cuadernos", label: "Cuadernos terapéuticos", copy: "Procesos de trabajo personal.", image: "/recursos/fotografias/cuadernos.webp" },
@@ -52,7 +13,6 @@ const formats = [
   { id: "otros", label: "Otros materiales", copy: "Recursos descargables.", image: "/recursos/fotografias/profesionales.webp" },
 ];
 
-const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
 function resourceFormat(resource: Resource) {
   if (resource.kind) return resource.kind;
   // El formato declarado tiene prioridad; el título sirve de apoyo en registros antiguos.
@@ -72,34 +32,53 @@ function euro(cents: number) {
   return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
 }
 
-export default function ResourcesCatalog() {
-  const [resources, setResources] = useState<Resource[] | null>(null);
+const audienceOptions = [
+  { id: "pacientes", label: "Uso personal" },
+  { id: "familias", label: "Familiares y cuidadores" },
+  { id: "profesionales", label: "Profesionales y centros" },
+];
+const matchesAudience = (resource: Resource, selected: string) =>
+  selected === "all" || resource.audience === selected ||
+  (selected === "pacientes" && resource.audience === "general") ||
+  (selected === "profesionales" && resourceThemes(resource).includes("profesionales"));
+
+function Cover({ resource }: { resource: Resource }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className="resource-card-cover">
+      {resource.cover_url && !failed ? (
+        <img src={resource.cover_url} alt={resource.cover_alt || "Portada de " + resource.title}
+          width={560} height={700} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      ) : <span className="library-cover-fallback"><strong>{resource.title}</strong><span>Portada no disponible</span></span>}
+    </span>
+  );
+}
+
+export default function ResourcesCatalog({ initialResources }: { initialResources: Resource[] }) {
+  const [resources, setResources] = useState(initialResources);
+  const [loading, setLoading] = useState(true);
   const [buyingId, setBuyingId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
+  const [theme, setTheme] = useState("all");
   const [audience, setAudience] = useState("all");
   const [price, setPrice] = useState("all");
   const [format, setFormat] = useState("all");
+  const [order, setOrder] = useState("featured");
+  const [selectedResource, setSelectedResource] = useState<string | null>(null);
+  const [minimiFailed, setMinimiFailed] = useState(false);
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("acceso") === "gratis") setPrice("free");
-    const select = "id,title,slug,subtitle,description,category,audience,format_label,price_cents,featured,cover_url,cover_alt";
-    fetch(
-      `${SUPABASE_URL}/rest/v1/digital_resources?select=${encodeURIComponent(select)}&status=eq.published&order=featured.desc,created_at.desc`,
-      { headers: { apikey: KEY }, cache: "no-store" },
-    )
-      .then(async (response) => {
-        if (!response.ok) throw new Error("No se han podido cargar los recursos.");
-        return response.json();
-      })
-      .then((rows) => setResources(Array.isArray(rows) ? rows : []))
-      .catch(() => {
-        setResources([]);
-        setMessage("Los recursos no se han podido cargar en este momento.");
-      });
+    if (new URLSearchParams(window.location.search).get("acceso") === "gratis" || window.location.hash === "#recursos-gratuitos") {
+      setPrice("free");
+    }
+    let active = true;
+    fetchPublishedResources("no-store")
+      .then(rows => { if (active) setResources(rows); })
+      .catch(() => { if (active) setMessage("No se ha podido actualizar el catálogo. Se muestra la última versión disponible."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
-
   async function startCheckout(resource: Resource) {
     setBuyingId(resource.id);
     setMessage("");
@@ -118,107 +97,88 @@ export default function ResourcesCatalog() {
     }
   }
 
-  const published = resources ?? [];
-  const allResources = [
-    ...published,
-    ...staticResources.filter(item => !published.some(resource => resource.slug === item.slug || normalize(resource.title) === normalize(item.title))),
-  ];
+  const allResources = mergeResources(resources).sort((a,b) => Number(b.featured) - Number(a.featured));
   const availableFormats = formats.filter(item => allResources.some(resource => resourceFormat(resource) === item.id));
-  const audienceOptions = [
-    { id: "pacientes", label: "Uso personal" },
-    { id: "familias", label: "Familiares y cuidadores" },
-    { id: "profesionales", label: "Profesionales y centros" },
-  ];
-  const matchesAudience = (resource: Resource, selected: string) =>
-    selected === "all" || resource.audience === selected ||
-    (selected === "pacientes" && resource.audience === "general") ||
-    (selected === "profesionales" && resource.category === "profesionales");
-  const tiles = [
-    ...availableFormats.map(item => ({ ...item, type: "format" as const })),
-    ...[
-      { id: "familias", label: "Familiares y cuidadores", copy: "Orientación y acompañamiento.", image: "/recursos/fotografias/familias.webp" },
-      { id: "profesionales", label: "Profesionales y centros", copy: "Material para la práctica clínica.", image: "/recursos/fotografias/profesionales.webp" },
-    ].filter(item => allResources.some(resource => matchesAudience(resource, item.id))).map(item => ({...item, type: "audience" as const})),
-  ];
+  const recent = [...allResources].filter(resource => resource.created_at).sort((a,b) => (b.created_at || "").localeCompare(a.created_at || ""));
+  const latest = (recent.length ? recent : allResources).slice(0, 3);
+  const minimiCover = allResources.find(resource => resourceThemes(resource).includes("minimi"))?.cover_url;
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
   const visible = allResources.filter(resource =>
-    (category === "all" || resource.category === category) &&
+    (theme === "all" || resourceThemes(resource).some(item => item === theme)) &&
     matchesAudience(resource, audience) &&
     (format === "all" || resourceFormat(resource) === format) &&
     (price === "all" || (price === "free" ? resource.price_cents === 0 : resource.price_cents > 0)) &&
-    terms.every(term => normalize([resource.title,resource.subtitle,resource.description,resource.format_label].filter(Boolean).join(" ")).includes(term))
+    (!selectedResource || resource.id === selectedResource) &&
+    terms.every(term => normalize([resource.title,resource.subtitle,resource.description,resource.format_label,...themes.filter(item=>resourceThemes(resource).includes(item.id)).map(item=>item.label)].filter(Boolean).join(" ")).includes(term))
   );
+  if (order === "recent") visible.sort((a,b) => (b.created_at || "").localeCompare(a.created_at || ""));
   function resetFilters() {
-    setQuery(""); setCategory("all"); setAudience("all"); setPrice("all"); setFormat("all");
+    setQuery(""); setTheme("all"); setAudience("all"); setPrice("all"); setFormat("all"); setOrder("featured"); setSelectedResource(null);
+  }
+  function showCatalog() {
+    document.getElementById("catalogo")?.scrollIntoView({ block: "start" });
+  }
+  function quickFilter(kind: "all" | "free" | "recent") {
+    resetFilters();
+    if (kind === "free") setPrice("free");
+    if (kind === "recent") setOrder("recent");
+    showCatalog();
   }
   return (
     <>
-      <div className="library-tiles" aria-label="Explorar la biblioteca por colección">
-        {tiles.map(tile => {
-          const selected = tile.type === "format" ? format === tile.id : audience === tile.id;
+      <div className="library-tiles" aria-label="Explorar la biblioteca por temática">
+        {themes.map(tile => {
+          const selected = theme === tile.id;
+          const cover = tile.id === "minimi" ? (minimiFailed ? undefined : minimiCover) : tile.image;
           return (
-            <button type="button" className="library-tile" key={tile.type + tile.id} aria-pressed={selected}
-              onClick={() => {
-                resetFilters();
-                if (!selected) {
-                  if (tile.type === "format") setFormat(tile.id);
-                  else setAudience(tile.id);
-                }
-                document.getElementById("catalogo")?.scrollIntoView({ block: "start" });
-              }}>
-              <img src={tile.image} alt="" width={400} height={225} loading="lazy" decoding="async" />
+            <button type="button" className={"library-tile library-tile-" + tile.id} key={tile.id} aria-pressed={selected}
+              onClick={() => { resetFilters(); if (!selected) setTheme(tile.id); showCatalog(); }}>
+              {cover ? <img src={cover} alt="" width={400} height={225} loading="lazy" decoding="async" onError={tile.id === "minimi" ? ()=>setMinimiFailed(true) : undefined} /> : <div className="library-minimi-placeholder" aria-hidden="true">Minimi</div>}
               <span className="library-tile-body"><strong>{tile.label}</strong><span>{tile.copy}</span><span className="library-tile-action">{selected ? "Ver todos" : "Explorar"} <span aria-hidden="true">→</span></span></span>
             </button>
           );
         })}
       </div>
-      <div className="library-catalog-heading" id="catalogo"><h2>Todos los recursos</h2><p>Encuentra el material que necesitas.</p></div>
+      <section className="library-latest" aria-labelledby="library-latest-title">
+        <div className="library-latest-heading"><h2 id="library-latest-title">Últimas incorporaciones</h2><button type="button" onClick={()=>quickFilter("recent")}>Ver novedades →</button></div>
+        <div className="library-latest-grid">
+          {latest.map(resource => (
+            <button type="button" className="library-latest-item" key={resource.id} onClick={()=>{ resetFilters(); setSelectedResource(resource.id); showCatalog(); }}>
+              <Cover key={resource.cover_url || resource.id} resource={resource}/>
+              <span><strong>{resource.title}</strong><small>{resource.price_cents === 0 ? "Gratuito" : euro(resource.price_cents)}</small><span className="library-tile-action">Ver recurso →</span></span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <div className="library-catalog-heading" id="catalogo"><h2>Todos los recursos</h2><div className="library-quick-filters" aria-label="Accesos rápidos">
+        <button type="button" aria-pressed={theme==="all" && price==="all" && order==="featured" && audience==="all" && format==="all" && !query && !selectedResource} onClick={()=>quickFilter("all")}>Todos</button>
+        <button type="button" id="recursos-gratuitos" aria-pressed={price==="free"} onClick={()=>quickFilter("free")}>Gratuitos</button>
+        <button type="button" aria-pressed={order==="recent"} onClick={()=>quickFilter("recent")}>Novedades</button>
+      </div></div>
       <div className="resource-filter-panel library-filters" aria-label="Filtros de materiales">
-        <label className="library-search">Buscar por tema<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Ej. memoria, ansiedad" autoComplete="off" maxLength={100}/></label>
-        <label>Área<select value={category} onChange={event=>setCategory(event.target.value)}><option value="all">Todas</option><option value="psicologia">Psicología</option><option value="neuropsicologia">Neuropsicología</option><option value="profesionales">Profesionales</option></select></label>
-        <label>Destinatario<select value={audience} onChange={event=>setAudience(event.target.value)}><option value="all">Todos</option>{audienceOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
-        <label>Formato<select value={format} onChange={event=>setFormat(event.target.value)}><option value="all">Todos</option>{availableFormats.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
-        <label>Acceso<select value={price} onChange={event=>setPrice(event.target.value)}><option value="all">Todos</option><option value="free">Gratuitos</option><option value="paid">De pago</option></select></label>
+        <label className="library-search">Buscar por tema<input type="search" value={query} onChange={event=>{setQuery(event.target.value); setSelectedResource(null);}} placeholder="Ej. memoria, ansiedad" autoComplete="off" maxLength={100}/></label>
+        <label>Temática<select value={theme} onChange={event=>{setTheme(event.target.value);setSelectedResource(null);}}><option value="all">Todas</option>{themes.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+        <label>Destinatario<select value={audience} onChange={event=>{setAudience(event.target.value);setSelectedResource(null);}}><option value="all">Todos</option>{audienceOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
+        <label>Formato<select value={format} onChange={event=>{setFormat(event.target.value);setSelectedResource(null);}}><option value="all">Todos</option>{availableFormats.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+        <label>Acceso<select value={price} onChange={event=>{setPrice(event.target.value);setSelectedResource(null);}}><option value="all">Todos</option><option value="free">Gratuitos</option><option value="paid">De pago</option></select></label>
         <button type="button" onClick={resetFilters}>Limpiar filtros</button>
       </div>
-      <p className="library-results" role="status" aria-live="polite">{visible.length === 1 ? "1 material encontrado" : visible.length + " materiales encontrados"}{resources === null ? " · Cargando más materiales…" : ""}.</p>
+      <p className="library-results" role="status" aria-live="polite">{visible.length === 1 ? "1 material encontrado" : visible.length + " materiales encontrados"}{loading ? " · Actualizando catálogo…" : ""}.</p>
       {!visible.length && <p>No hay materiales que coincidan. Prueba otros filtros.</p>}
       {message ? <p className="resources-catalog-message" role="status">{message}</p> : null}
       <div className="resources-grid">
-        {visible.map((resource) => (
+        {visible.map(resource => (
           <article key={resource.id} className="resource-card">
-            {resource.cover_url ? (
-              <div className="resource-card-cover">
-                <Image
-                  src={resource.cover_url}
-                  alt={resource.cover_alt || resource.title}
-                  width={560}
-                  height={700}
-                  sizes="(max-width: 500px) 100vw, (max-width: 700px) 50vw, (max-width: 960px) 33vw, 25vw"
-                  unoptimized
-                />
-              </div>
-            ) : (
-              <div className="resource-card-accent" />
-            )}
-            <p className="resource-card-eyebrow">
-              {resource.category === "neuropsicologia"
-                ? "Neuropsicología"
-                : resource.category === "profesionales"
-                  ? "Profesionales"
-                  : "Psicología"}
-            </p>
+            <Cover key={resource.cover_url || resource.id} resource={resource}/>
+            <p className="resource-card-eyebrow">{themes.find(item=>item.id===resourceThemes(resource)[0])?.label}</p>
             <h3>{resource.title}</h3>
-            {(resource.subtitle || resource.description) && (
-              <>
-                <p className="resource-card-preview">{resource.subtitle || resource.description}</p>
-                <details className="resource-card-details">
-                  <summary>Ver descripción completa</summary>
-                  {resource.subtitle && <p className="resource-card-detail-subtitle">{resource.subtitle}</p>}
-                  {resource.description && <p className="resource-card-detail-copy">{resource.description}</p>}
-                </details>
-              </>
-            )}
+            {(resource.subtitle || resource.description) ? <p className="resource-card-preview">{resource.subtitle || resource.description?.split(". ")[0]}</p> : null}
+            {resource.description ? <details className="library-resource-details resource-card-details"><summary>Ver descripción completa</summary>{resource.subtitle && <p className="resource-card-detail-subtitle">{resource.subtitle}</p>}<p className="resource-card-detail-copy">{resource.description}</p>
+              <p><strong>Destinatario:</strong> {audienceOptions.find(item=>item.id===resource.audience)?.label || "Uso personal / general"}</p>
+              {resource.slug === "mi-cuerpo-mis-criterios" && <a href="/recursos/mi-cuerpo-mis-criterios/">Más información del cuaderno</a>}
+              {resource.slug === "muestra-estimulacion-cognitiva" && <a href="/recursos/cuadernos-estimulacion-cognitiva/">Conocer la colección</a>}
+              <p><a href={resource.category === "neuropsicologia" ? "/neuropsicologia/" : resource.category === "profesionales" ? "/profesionales-y-centros/" : "/psicologia/"}>Consultar servicio relacionado</a></p>
+            </details> : null}
             <div className="resource-card-meta">
               <span>{resource.format_label}</span>
               <strong>{resource.price_cents === 0 ? "Gratuito" : euro(resource.price_cents)}</strong>
@@ -238,6 +198,13 @@ export default function ResourcesCatalog() {
           </article>
         ))}
       </div>
+      {(theme === "all" || theme === "cognicion") && !selectedResource && !query && price !== "paid" && (
+        <aside className="library-collection">
+          <img src="/recursos-coleccion-cognitiva.svg" width="100" height="128" alt="" loading="lazy" />
+          <div><h3>Cuadernos de estimulación cognitiva para adultos</h3><p>Colección en preparación. Ya está disponible una muestra gratuita con soluciones.</p></div>
+          <a className="editorial-btn editorial-btn-secondary" href="/recursos/cuadernos-estimulacion-cognitiva/">Conocer la colección</a>
+        </aside>
+      )}
     </>
   );
 }

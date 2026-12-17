@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ResourcesCatalog from "./resources-catalog";
+import { fetchPublishedResources } from "./resource-data";
 import "./library.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RecursosPage() {
+export default async function RecursosPage() {
+  // El catálogo publicado se incorpora al HTML durante la exportación estática.
+  // El navegador lo actualiza desde la misma fuente para reflejar cambios posteriores.
+  const initialResources = await fetchPublishedResources("force-cache").catch(() => []);
   return (
     <main className="resources-page">
       <section className="resources-hero resources-hero-refined">
@@ -24,28 +28,19 @@ export default function RecursosPage() {
           <div className="resources-hero-copy">
             <p className="editorial-eyebrow">Biblioteca digital · Psicología y neuropsicología</p>
             <h1>Recursos para comprender, practicar y avanzar.</h1>
-            <p className="resources-lead">Materiales originales creados desde la práctica clínica: cuadernos, guías y actividades para personas adultas, familias y profesionales.</p>
+            <p className="resources-lead">Cuadernos, guías y actividades originales de psicología y neuropsicología para uso personal, familias y profesionales.</p>
             <div className="editorial-actions resources-hero-actions">
               <a className="editorial-btn editorial-btn-primary" href="#destacados-title">Explorar materiales <span aria-hidden="true">↗</span></a>
               <a className="editorial-btn editorial-btn-secondary" href="/recursos/?acceso=gratis#catalogo">Ver recursos gratuitos</a>
             </div>
-            <div className="resources-hero-meta" aria-label="Características de los materiales">
-              <span>Recursos gratuitos y de pago</span><span>Descarga digital</span>
-            </div>
           </div>
-          <aside className="resources-hero-note" aria-labelledby="resources-library-title">
-            <span>Biblioteca digital · Carolina Sánchez</span>
-            <h2 id="resources-library-title">De la práctica clínica al papel.</h2>
-            <div className="resources-hero-tags" aria-label="Tipos de recursos">
-              <span>Cuadernos</span><span>Guías</span><span>Profesionales</span>
-            </div>
+          <aside className="resources-hero-note" aria-label="Selección de portadas de la biblioteca">
             <figure className="resources-library-covers">
               <div className="resources-library-cover-grid resources-library-cover-grid-featured">
                 <img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Navidades con sentido" width="220" height="312" decoding="async" />
                 <img className="resources-library-cover-primary" src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/1792329595242-portada-mi-cuerpo-mis-criterios.png" alt="Portada de Mi cuerpo, mis criterios" width="280" height="392" decoding="async" />
                 <img src="https://grgyvdxkjdstdyumdfyg.supabase.co/storage/v1/object/public/resource-covers/1789937325267-1000101287.png" alt="Portada de Salir del bucle" width="200" height="280" decoding="async" />
               </div>
-              <figcaption>Una selección de materiales originales de la biblioteca.</figcaption>
             </figure>
           </aside>
         </div>
@@ -54,24 +49,10 @@ export default function RecursosPage() {
       <section className="editorial-section" aria-labelledby="destacados-title">
         <div className="editorial-wrap">
           <div className="editorial-section-head resources-heading">
-            <h2 id="destacados-title">Explora la biblioteca.</h2>
-            <p>Elige una colección o busca por temática, destinatario y formato.</p>
+            <h2 id="destacados-title">Explora por temática</h2>
+            <p>Encuentra recursos para ti, tu familia o tu práctica profesional.</p>
           </div>
-          <ResourcesCatalog />
-        </div>
-      </section>
-
-      <section className="editorial-section resources-free resources-feature-visual" id="recursos-gratuitos" aria-labelledby="navidades-con-sentido-title">
-        <div className="editorial-wrap resources-feature-grid resources-feature-card">
-          <figure className="resources-feature-cover"><img src="/recursos-navidades-con-sentido-portada.svg" alt="Portada original de Navidades con sentido" width="220" height="312" loading="lazy" decoding="async" /></figure>
-          <div className="resources-feature-copy">
-            <p className="editorial-section-eyebrow">Nuevo recurso gratuito · Neuropsicología</p>
-            <h2 id="navidades-con-sentido-title">Navidades con sentido</h2>
-            <p className="resources-feature-subtitle">Actividades terapéuticas navideñas para personas con demencia.</p>
-            <p>Guía práctica ilustrada para profesionales y equipos asistenciales. Incluye actividades de reminiscencia, estimulación sensorial, música, manualidades y dinámicas grupales, con propuestas adaptadas a distintos niveles de deterioro cognitivo y fichas imprimibles.</p>
-            <p><strong>PDF · 70 páginas · Gratuito</strong></p>
-            <a className="editorial-btn editorial-btn-primary" href="https://drive.google.com/file/d/1EeZBdzSEQt7LreQ0W8jmUXFV2zwik5GB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Descargar gratis (PDF)</a>
-          </div>
+          <ResourcesCatalog initialResources={initialResources} />
         </div>
       </section>
 
@@ -80,24 +61,10 @@ export default function RecursosPage() {
           <div className="resources-newsletter-card">
             <img className="resources-newsletter-illustration" src="/recursos-boletin.svg" width="180" height="140" alt="" loading="lazy" />
             <div className="resources-newsletter-copy">
-              <p className="editorial-section-eyebrow">RECURSOS GRATUITOS POR CORREO</p>
-              <h2 id="newsletter-title" >¿Quieres recibir nuevos cuadernos y ejercicios?</h2>
+              <h2 id="newsletter-title">Recibe nuevos materiales gratuitos</h2>
               <p >Suscríbete para recibir recursos de psicología y neuropsicología y novedades de la consulta. Puedes darte de baja cuando quieras.</p>
             </div>
             <a className="editorial-btn editorial-btn-primary" href="/suscribete/" style={{whiteSpace:"normal",textAlign:"center"}}>Quiero recibir recursos gratuitos →</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="editorial-section resources-free resources-feature-visual" aria-labelledby="cuadernos-estimulacion-title">
-        <div className="editorial-wrap resources-feature-grid">
-          <figure className="resources-feature-cover"><img src="/recursos-coleccion-cognitiva.svg" alt="Representación editorial de la colección de cuadernos de estimulación cognitiva, en preparación" width="280" height="360" loading="lazy" decoding="async" /><figcaption>Propuesta de portada · colección en preparación</figcaption></figure>
-          <div className="resources-feature-copy">
-            <p className="editorial-section-eyebrow">Nueva colección · Neuropsicología</p>
-            <h2 id="cuadernos-estimulacion-title">Cuadernos de estimulación cognitiva para adultos.</h2>
-            <p>Una colección original de actividades de atención, memoria y funciones ejecutivas, pensada para personas adultas, profesionales y centros. Los volúmenes comerciales están en preparación; ya puedes consultar una muestra gratuita, imprimible y con soluciones.</p>
-            <div className="editorial-actions"><a className="editorial-btn editorial-btn-primary" href="/recursos/cuadernos-estimulacion-cognitiva/">Conocer la colección</a>
-            <a className="editorial-btn editorial-btn-secondary" href="/recursos/cuadernos-estimulacion-cognitiva/muestra/">Ver muestra gratuita</a></div>
           </div>
         </div>
       </section>

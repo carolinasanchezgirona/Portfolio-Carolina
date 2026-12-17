@@ -1,9 +1,9 @@
 /* Biblioteca de recursos — estilos acotados a la página pública. */
-.resources-page .library-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 42px}
+.resources-page .library-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 40px}
 .resources-page .library-tile{display:flex;flex-direction:column;text-align:left;overflow:hidden;padding:0;border:1px solid var(--e-line,#d9ddde);border-radius:14px;background:#fff;color:var(--e-ink,#173a5e);font:inherit;cursor:pointer;min-width:0;transition:border-color .18s,box-shadow .18s}
 .resources-page .library-tile:hover,.resources-page .library-tile[aria-pressed=true]{border-color:#087a78;box-shadow:0 8px 24px rgba(23,58,94,.10)}
 .resources-page .library-tile:focus-visible,.resources-page .library-filters :focus-visible{outline:3px solid #087a78;outline-offset:3px}
-.resources-page .library-tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#e9eeed}
+.resources-page .library-tile img{display:block;width:100%;height:auto;aspect-ratio:2.4/1;object-fit:cover;object-position:center;background:#e9eeed}
 .resources-page .library-tile-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:17px}
 .resources-page .library-tile-body strong{display:block;font-family:var(--font-newsreader),Georgia,serif;font-size:clamp(1.13rem,1.65vw,1.45rem);font-weight:500;line-height:1.18}
 .resources-page .library-tile-body>span:not(.library-tile-action){font-size:.84rem;color:var(--e-ink-soft,#536b77);line-height:1.45}
@@ -36,6 +36,58 @@
 @media(max-width:350px){.resources-page .library-tiles,.resources-page .library-filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.resources-page .library-tile{transition:none}}
 
+/* Jerarquía editorial y catálogo temático. Los estilos no afectan a otras rutas. */
+.resources-page .resources-hero.resources-hero-refined{padding:42px 0 38px}
+.resources-page .resources-hero-grid{align-items:center;gap:40px}
+.resources-page .resources-hero h1{max-width:21ch}
+.resources-page .resources-hero .resources-lead{margin-top:14px}
+.resources-page .resources-hero .resources-hero-actions{margin-top:18px}
+.resources-page .resources-hero-note{padding:16px;background:transparent;border:0}
+.resources-page .resources-library-covers{margin:0}
+.resources-page .resources-library-cover-grid{max-height:215px}
+.resources-page .resources-library-cover-grid img{max-height:190px;object-fit:contain}
+.resources-page .library-tile-minimi img{object-fit:contain;background:#f4e3ec;padding:8px;box-sizing:border-box}
+.resources-page .library-minimi-placeholder{display:grid;place-items:center;aspect-ratio:2.4/1;background:#f4e3ec;color:#69465f;font-family:var(--font-newsreader),Georgia,serif;font-size:2rem}
+.resources-page .library-latest{margin:0 0 42px}
+.resources-page .library-latest-heading,.resources-page .library-catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.resources-page .library-latest-heading{margin-bottom:14px}
+.resources-page .library-latest-heading h2{margin:0;font-size:clamp(1.55rem,2.4vw,2.1rem)}
+.resources-page .library-latest-heading button{border:0;background:transparent;color:#087a78;font:inherit;font-weight:650;cursor:pointer}
+.resources-page .library-latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.resources-page .library-latest-item{min-width:0;display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--e-line,#d9ddde);border-radius:11px;padding:12px;font:inherit;color:var(--e-ink,#173a5e);cursor:pointer}
+.resources-page .library-latest-item:hover{border-color:#087a78}
+.resources-page .library-latest-item .resource-card-cover{margin:0;padding:5px;border:0;border-radius:6px;aspect-ratio:3/4}
+.resources-page .library-latest-item>span{display:flex;flex-direction:column;gap:5px;line-height:1.28}
+.resources-page .library-latest-item strong{font-family:var(--font-newsreader),Georgia,serif;font-size:1.12rem;font-weight:600;overflow-wrap:anywhere}
+.resources-page .library-latest-item small{font-size:.77rem;color:var(--e-ink-soft,#536b77)}
+.resources-page .library-quick-filters{display:flex;flex-wrap:wrap;gap:7px}
+.resources-page .library-quick-filters button{border:1px solid var(--e-line,#d9ddde);border-radius:999px;background:#fff;color:var(--e-ink,#173a5e);padding:8px 14px;cursor:pointer;font:inherit;font-size:.84rem;font-weight:600}
+.resources-page .library-quick-filters button[aria-pressed=true]{background:#173a5e;border-color:#173a5e;color:#fff}
+.resources-page .library-quick-filters button:focus-visible,.resources-page .library-latest button:focus-visible,.resources-page .library-resource-details summary:focus-visible{outline:3px solid #087a78;outline-offset:3px}
+.resources-page .resource-card{min-height:0;padding:20px;gap:0}
+.resources-page .resource-card .resource-card-cover{margin:-20px -20px 17px;border-radius:14px 14px 0 0}
+.resources-page .resource-card h3{margin:0;font-family:var(--font-newsreader),Georgia,serif;font-size:clamp(1.34rem,2vw,1.72rem);line-height:1.15;letter-spacing:-.02em}
+.resources-page .resource-card-subtitle{margin:10px 0 0;font-weight:500;line-height:1.45}
+.resources-page .resource-card-meta{padding-top:14px;gap:12px}
+.resources-page .library-resource-details{margin:12px 0 16px;color:var(--e-ink-soft,#536b77);font-size:.85rem;line-height:1.55}
+.resources-page .library-resource-details summary{cursor:pointer;color:#087a78;font-weight:650}
+.resources-page .library-resource-details p{margin:9px 0}
+.resources-page .library-resource-details a{color:#087a78;text-decoration:underline}
+.resources-page .library-cover-fallback{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:8px;color:#536b77}
+.resources-page .library-cover-fallback strong{font-size:clamp(.65rem,1.8vw,1.1rem);overflow-wrap:anywhere}
+.resources-page .library-cover-fallback span{font-size:.72rem}
+.resources-page .library-collection{display:flex;gap:22px;align-items:center;margin-top:30px;padding:20px;background:#fff;border:1px solid var(--e-line,#d9ddde);border-radius:12px}
+.resources-page .library-collection img{flex:none;width:84px;height:auto;object-fit:contain}
+.resources-page .library-collection h3{font-size:1.3rem;line-height:1.2;margin:0 0 6px}
+.resources-page .library-collection p{margin:0;font-size:.88rem;color:var(--e-ink-soft,#536b77)}
+.resources-page .library-collection a{margin-left:auto;white-space:normal;text-align:center;flex:none}
+@media(min-width:651px) and (max-width:900px){.resources-page .resources-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.resources-page .library-latest-grid{grid-template-columns:1fr}.resources-page .library-latest-item{grid-template-columns:70px minmax(0,1fr)}.resources-page .library-collection{flex-wrap:wrap}.resources-page .library-collection div{flex:1;min-width:150px}.resources-page .library-collection a{margin-left:0}}
+@media(max-width:650px){.resources-page .resources-hero.resources-hero-refined{padding:30px 0}.resources-page .resources-hero-grid{gap:18px}.resources-page .resources-hero-note{padding:0}.resources-page .resources-library-cover-grid{max-height:150px}.resources-page .resources-library-cover-grid img{max-height:135px}.resources-page .library-tile img,.resources-page .library-minimi-placeholder{aspect-ratio:16/10}.resources-page .library-latest{margin-bottom:28px}.resources-page .library-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.resources-page .library-search{grid-column:1/-1}.resources-page .resource-card .resource-card-cover{aspect-ratio:5/3}}
+@media(max-width:350px){.resources-page .library-filters{grid-template-columns:1fr}}
+
+.resources-page .resource-card-cover{display:block}
+
 /* Catálogo compacto: más materiales a la vista sin perder el contenido completo. */
 .editorial-site .resources-page .editorial-wrap{width:min(1120px,calc(100% - 48px))}
 .editorial-site .resources-page .resources-hero{padding-block:34px 32px}
@@ -59,8 +111,8 @@
 .editorial-site .resources-page .library-results{margin:12px 0 14px}
 .editorial-site .resources-page .resources-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;align-items:stretch}
 .editorial-site .resources-page .resource-card{display:flex;flex-direction:column;min-width:0;min-height:0;padding:14px;border-radius:11px}
-.editorial-site .resources-page .resource-card-cover{box-sizing:border-box;aspect-ratio:auto;height:166px;margin:-14px -14px 13px;padding:10px;border-radius:11px 11px 0 0;overflow:hidden}
-.editorial-site .resources-page .resource-card-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.editorial-site .resources-page .resource-card .resource-card-cover{box-sizing:border-box;aspect-ratio:auto;height:166px;margin:-14px -14px 13px;padding:10px;border-radius:11px 11px 0 0;overflow:hidden}
+.editorial-site .resources-page .resource-card .resource-card-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .editorial-site .resources-page .resource-card-accent{margin-bottom:12px}
 .editorial-site .resources-page .resource-card-eyebrow{margin:0 0 5px;font-size:.65rem;line-height:1.3;letter-spacing:.045em}
 .editorial-site .resources-page .resource-card h3{margin:0 0 7px;font-family:var(--font-newsreader),Georgia,serif;font-size:1.2rem;line-height:1.22;font-weight:600;letter-spacing:-.012em}
@@ -84,11 +136,13 @@
  .editorial-site .resources-page .resources-hero{padding-block:24px}
  .editorial-site .resources-page>.editorial-section{padding-block:26px}
  .editorial-site .resources-page .library-tiles{gap:10px}
- .editorial-site .resources-page .resource-card-cover{height:150px}
+ .editorial-site .resources-page .resource-card .resource-card-cover{height:150px}
  .editorial-site .resources-page .resource-card .resource-buy-button{min-height:44px}
 }
 @media(max-width:440px){
  .editorial-site .resources-page .resources-grid{grid-template-columns:1fr}
  .editorial-site .resources-page .resource-card{padding:13px}
- .editorial-site .resources-page .resource-card-cover{height:156px;margin:-13px -13px 10px}
+ .editorial-site .resources-page .resource-card .resource-card-cover{height:156px;margin:-13px -13px 10px}
 }
+
+.resources-page .library-latest-item .resource-card-cover{height:auto;aspect-ratio:3/4}
