@@ -124,14 +124,14 @@ export default function LocalPsychologistPage() {
           </section>
 
           <section>
-            <h2>Evaluación e intervención neuropsicológica</h2>
+            <h2>Neuropsicología clínica en Arenys de Mar</h2>
             <p>
               La neuropsicología estudia la relación entre el funcionamiento cerebral y procesos como la memoria, la atención, el lenguaje, la planificación o la regulación de la conducta. Una evaluación puede ser útil cuando existen cambios cognitivos, dudas sobre el funcionamiento cotidiano o necesidad de definir un perfil cognitivo con mayor precisión.
             </p>
             <ul>
               <li>Quejas o cambios de memoria y atención.</li>
               <li>Dificultades de lenguaje o funciones ejecutivas.</li>
-              <li>Deterioro cognitivo y demencias.</li>
+              <li><a href="/demencias/">Deterioro cognitivo y demencias</a>, incluido el seguimiento neuropsicológico y la orientación familiar.</li>
               <li>Seguimiento de cambios cognitivos a lo largo del tiempo.</li>
               <li>Orientación a la persona y a la familia tras la evaluación.</li>
             </ul>
@@ -140,6 +140,9 @@ export default function LocalPsychologistPage() {
               <a href="/problemas-de-memoria/"> cuándo conviene valorar los olvidos</a>,
               <a href="/evaluacion-neuropsicologica/"> cómo es una evaluación neuropsicológica</a> y
               <a href="/familiares-y-cuidadores-de-personas-con-demencia/"> qué apoyo pueden recibir las familias</a>.
+            </p>
+            <p>
+              Mi trayectoria está especialmente vinculada a las demencias y el deterioro cognitivo. Puedes <a href="/neuropsicologia/">conocer la consulta de neuropsicología</a> o <a href="/cita/#neuropsicologia">reservar una primera visita de neuropsicología</a>.
             </p>
             <p>
               También realizo <a href="/evaluacion-tdah-adultos/">evaluaciones del TDAH en adultos</a> y
