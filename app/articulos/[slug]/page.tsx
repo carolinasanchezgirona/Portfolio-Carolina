@@ -50,11 +50,18 @@ const curatedArticleTitles: Record<string, string> = {
   "por-que-no-puedo-dejar-de-darle-vueltas-a-las-cosas":
     "Rumiación: cómo dejar de darle vueltas",
   "culpa-al-poner-limites": "¿Por qué siento culpa al poner límites?",
-  "despertarse-tres-madrugada-insomnio": "¿Por qué me despierto a las 3 de la madrugada? Causas y qué hacer",
-  "maladaptive-daydreaming-ensonacion-desadaptativa": "Ensoñación desadaptativa: qué es y cuándo buscar ayuda",
+  "despertarse-tres-madrugada-insomnio": "¿Por qué me despierto a las 3 de la madrugada?",
+  "maladaptive-daydreaming-ensonacion-desadaptativa": "Ensoñación desadaptativa (maladaptive daydreaming): qué es",
   "brain-rot-tiktok-atencion": "Brain rot: qué significa y cómo se relaciona con la atención",
   "necesidad-de-aprobacion-cuando-tu-autoestima-depende-demasiado-de-lo-que-piensan-los-demas":
     "Necesidad de aprobación y autoestima",
+};
+
+const curatedArticleDescriptions: Record<string, string> = {
+  "maladaptive-daydreaming-ensonacion-desadaptativa": "Qué es la ensoñación desadaptativa o maladaptive daydreaming, en qué se diferencia de fantasear y cuándo puede ser útil consultar a un profesional.",
+  "despertarse-tres-madrugada-insomnio": "Despertarse de madrugada puede tener distintas causas. Comprende los despertares nocturnos, el insomnio y cuándo consultar.",
+  "culpa-al-poner-limites": "Por qué puede aparecer culpa al poner límites y cómo comprenderla sin dejar de atender tus necesidades y relaciones.",
+  "brain-rot-tiktok-atencion": "Qué significa brain rot, cómo se relaciona con los hábitos digitales y la atención, y por qué no equivale a un diagnóstico clínico.",
 };
 
 function articleSeoTitle(article: { slug: string; title: string; seo_title: string | null }) {
@@ -126,7 +133,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   }
 
   const title = articleSeoTitle(article);
-  const description = article.seo_description || article.excerpt || article.subtitle || "Artículo de Psicología y Neuropsicología de Carolina Sánchez Girona.";
+  const description = curatedArticleDescriptions[article.slug] || article.seo_description || article.excerpt || article.subtitle || "Artículo de Psicología y Neuropsicología de Carolina Sánchez Girona.";
   const canonical = `https://carolinasanchezgirona.com/articulos/${encodeURIComponent(article.slug)}/`;
   const imageAlt = usefulImageAlt(article.image_alt, displayArticleTitle(article));
 
@@ -159,7 +166,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const canonical = `https://carolinasanchezgirona.com/articulos/${encodeURIComponent(article.slug)}/`;
   const displayTitle = displayArticleTitle(article);
-  const description = article.seo_description || article.excerpt || article.subtitle || "Artículo de Psicología y Neuropsicología de Carolina Sánchez Girona.";
+  const description = curatedArticleDescriptions[article.slug] || article.seo_description || article.excerpt || article.subtitle || "Artículo de Psicología y Neuropsicología de Carolina Sánchez Girona.";
   const minutes = readingMinutes(article.content);
   const tags = Array.isArray(article.tags) ? article.tags : [];
   const cta = safeCta(article.cta_url, article.cta_label);
