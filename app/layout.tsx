@@ -141,7 +141,7 @@ const structuredData = {
       areaServed: ["Arenys de Mar", "Maresme", "Barcelona", "España"],
       description:
         "Consulta de Psicología General Sanitaria y Neuropsicología en Arenys de Mar y online.",
-      sameAs: professionalProfiles,
+      sameAs: [...professionalProfiles, "https://arenysdemar.cat/fitxa.php?id=49962"],
       founder: {
         "@id": "https://carolinasanchezgirona.com/#carolina-sanchez-girona",
       },

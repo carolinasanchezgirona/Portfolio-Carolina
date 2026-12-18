@@ -102,10 +102,11 @@ export default function PsychologistMaresmePage() {
             </article>
             <article className="maresme-service-card">
               <p className="editorial-section-eyebrow">Neuropsicología clínica</p>
-              <h3>Evaluación del funcionamiento cognitivo</h3>
-              <p>Valoración de memoria, atención y funciones ejecutivas, incluyendo el estudio de cambios cognitivos, deterioro cognitivo y, según la indicación, evaluaciones específicas de TDAH y TEA en adultos.</p>
+              <h3>Neuropsicología: memoria y deterioro cognitivo</h3>
+              <p>Evaluación de memoria, atención y funciones ejecutivas, seguimiento en deterioro cognitivo y demencias, y orientación a familias. También realizo evaluaciones específicas de TDAH y TEA en adultos según la indicación clínica.</p>
               <a className="editorial-card-link" href="/neuropsicologia/">Conocer la atención neuropsicológica →</a>
-              <p><a href="/problemas-de-memoria/">Problemas de memoria</a> · <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a> · <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Apoyo a familiares</a></p>
+              <p><a href="/problemas-de-memoria/">Problemas de memoria</a> · <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a> · <a href="/demencias/">Demencias y Alzheimer</a> · <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Apoyo a familiares</a></p>
+              <a className="editorial-card-link" href="/cita/#neuropsicologia">Consultar horarios de neuropsicología →</a>
             </article>
           </div>
         </div>

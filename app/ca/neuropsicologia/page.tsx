@@ -3,8 +3,8 @@ const data:CatalanPageData={
   "slug": "neuropsicologia",
   "es": "neuropsicologia",
   "title": "Neuropsicologia clínica a Arenys de Mar i el Maresme",
-  "desc": "Avaluació cognitiva, memòria, atenció, funcions executives, deteriorament cognitiu i orientació a famílies.",
-  "lead": "Avaluació i intervenció neuropsicològica quan apareixen canvis en la memòria, l’atenció, el llenguatge, la conducta o l’autonomia.",
+  "desc": "Neuropsicologia a Arenys de Mar i el Maresme: avaluació de memòria, deteriorament cognitiu, demències i orientació a famílies.",
+  "lead": "Soc Carolina Sánchez Girona, neuropsicòloga amb experiència especialitzada en deteriorament cognitiu i demències. Ofereixo avaluació, seguiment i orientació a persones adultes i famílies a Arenys de Mar.",
   "price": "75 € · Primera visita de 60 minuts",
   "booking": "/cita/#neuropsicologia",
   "sections": [
@@ -23,6 +23,10 @@ const data:CatalanPageData={
     [
       "Avaluació i seguiment",
       "Integro entrevista, història clínica, observació, proves estandarditzades i funcionament diari. Les avaluacions completes tenen un pressupost específic; el seguiment i la intervenció es decideixen segons les necessitats."
+    ],
+    [
+      "Consulta a Arenys de Mar",
+      "La consulta presencial és al carrer Barcelona 8, local, a Arenys de Mar. També hi poden acudir persones d’Arenys de Munt, Canet de Mar, Caldes d’Estrac i altres municipis del Maresme."
     ]
   ],
   "links": [
@@ -65,6 +69,10 @@ const data:CatalanPageData={
     [
       "Tarifes",
       "/ca/tarifes-avaluacions/"
+    ],
+    [
+      "Com arribar a la consulta (castellà)",
+      "/psicologa-arenys-de-mar/"
     ]
   ]
 };

@@ -3,13 +3,13 @@ import "../seo-pages.css";
 import "./neuropsychology-visual.css";
 
 export const metadata: Metadata = {
-  title: "Neuropsicóloga en Arenys de Mar y Maresme",
+  title: "Neuropsicóloga en Arenys de Mar y el Maresme",
   description:
     "Neuropsicóloga en Arenys de Mar (Maresme). Evaluación de memoria, atención y deterioro cognitivo, seguimiento de demencias y orientación a familiares.",
   alternates: { canonical: "/neuropsicologia/", languages: { es: "/neuropsicologia/", ca: "/ca/neuropsicologia/" } },
-  twitter: { card: "summary", title: "Neuropsicóloga en Arenys de Mar y Maresme | Carolina Sánchez", description: "Neuropsicóloga en Arenys de Mar (Maresme). Evaluación de memoria, atención y deterioro cognitivo, seguimiento de demencias y orientación a familiares." },
+  twitter: { card: "summary", title: "Neuropsicóloga en Arenys de Mar y el Maresme | Carolina Sánchez", description: "Neuropsicóloga en Arenys de Mar (Maresme). Evaluación de memoria, atención y deterioro cognitivo, seguimiento de demencias y orientación a familiares." },
   openGraph: {
-    title: "Neuropsicóloga en Arenys de Mar y Maresme | Carolina Sánchez",
+    title: "Neuropsicóloga en Arenys de Mar y el Maresme | Carolina Sánchez",
     description:
       "Neuropsicóloga en Arenys de Mar (Maresme). Evaluación de memoria, atención y deterioro cognitivo, seguimiento de demencias y orientación a familiares.",
     url: "https://carolinasanchezgirona.com/neuropsicologia/",
@@ -19,12 +19,14 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Neuropsicología",
+  "@id": "https://carolinasanchezgirona.com/neuropsicologia/#servicio",
+  name: "Neuropsicología clínica en Arenys de Mar y el Maresme",
   provider: {
     "@id": "https://carolinasanchezgirona.com/#carolina-sanchez-girona",
   },
   areaServed: ["Arenys de Mar", "Maresme", "Barcelona"],
   serviceType: "Evaluación e intervención neuropsicológica",
+  availableChannel: { "@type": "ServiceChannel", serviceLocation: { "@id": "https://carolinasanchezgirona.com/#consulta" } },
   url: "https://carolinasanchezgirona.com/neuropsicologia/",
 };
 
@@ -47,9 +49,9 @@ export default function NeuropsychologyPage() {
         <div className="editorial-wrap seo-hero-inner service-hero-grid"><div className="service-hero-copy">
           <p className="seo-breadcrumbs"><a href="/">Inicio</a><span>·</span><span>Neuropsicología</span></p>
           <p className="editorial-eyebrow">Evaluación e intervención neuropsicológica</p>
-          <h1>Neuropsicología en Arenys de Mar</h1>
+          <h1>Neuropsicología clínica en Arenys de Mar y el Maresme</h1>
           <p className="seo-lead">
-            Evaluación del funcionamiento cognitivo y acompañamiento neuropsicológico cuando existen cambios o dificultades en memoria, atención, lenguaje, funciones ejecutivas o autonomía cotidiana.
+            Soy Carolina Sánchez Girona, neuropsicóloga con experiencia especializada en deterioro cognitivo y demencias. Realizo evaluación cognitiva, seguimiento y orientación a personas adultas y familias desde mi consulta en Arenys de Mar.
           </p>
           <div className="seo-actions">
             <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir cita</a>
@@ -60,6 +62,10 @@ export default function NeuropsychologyPage() {
 
       <div className="editorial-wrap seo-layout">
         <article className="seo-copy">
+          <section>
+            <h2>Por dónde empezar si te preocupa la memoria</h2>
+            <p>Si te preocupan los olvidos, puedes empezar por la <a href="/problemas-de-memoria/">valoración de problemas de memoria</a>. Cuando existe sospecha de deterioro cognitivo o un diagnóstico previo, ofrezco <a href="/demencias/">evaluación y seguimiento neuropsicológico en demencias</a> y <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a familiares y cuidadores</a>. También puedes consultar cómo se realiza una <a href="/evaluacion-neuropsicologica/">evaluación neuropsicológica completa</a>.</p>
+          </section>
           <section className="neuro-illustrated neuro-illustrated-right">
             <h2>¿Qué evalúa la neuropsicología?</h2>
             <figure className="neuro-section-photo"><img src="/images/neuro-evaluacion.webp" alt="Ejemplo ilustrativo de una evaluación cognitiva con ejercicios de lápiz y papel" width="706" height="718" loading="lazy" decoding="async" /></figure>
@@ -171,6 +177,7 @@ export default function NeuropsychologyPage() {
               <li><span>Área</span><strong>Maresme</strong></li>
             </ul>
             <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
+            <p className="seo-local-note">Consulta presencial en Carrer Barcelona 8, local, Arenys de Mar. <a href="/psicologa-arenys-de-mar/">Ver el espacio y cómo llegar</a>. También atiendo a personas de otras localidades del <a href="/psicologa-maresme/">Maresme</a>.</p>
             <p className="seo-local-note">La sesión de neuropsicología dura 60 minutos y cuesta 75 €. Las evaluaciones completas que requieran varias sesiones, pruebas específicas o informe se presupuestan aparte. <a href="/tarifas-evaluaciones/">Consultar modalidades y tarifas</a>.</p>
           </div>
           <div className="seo-card">
@@ -180,7 +187,6 @@ export default function NeuropsychologyPage() {
               <a href="/evaluacion-tdah-adultos/">Evaluación del TDAH en adultos</a>
               <a href="/evaluacion-tea-adultos/">Evaluación del TEA en adultos</a>
               <a href="/evaluacion-dislexia/">Evaluación de dislexia en adultos</a>
-              <a href="/evaluacion-neuropsicologica/">Evaluación de memoria y funcionamiento cognitivo</a>
               <a href="/evaluacion-altas-capacidades-adultos/">Altas capacidades en adultos</a>
               <a href="/problemas-de-memoria/">Problemas de memoria y olvidos</a>
               
