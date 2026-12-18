@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../seo-pages.css";
 
 export const metadata: Metadata = {
-  title: "Familiares y cuidadores en demencias",
+  title: "Orientación a cuidadores de personas con demencia en el Maresme",
   description: "Orientación para familiares y cuidadores sobre comunicación, cambios de conducta, sobrecarga y rutinas. Consulta en Arenys de Mar y online.",
   alternates: { canonical: "/familiares-y-cuidadores-de-personas-con-demencia/", languages: { es: "/familiares-y-cuidadores-de-personas-con-demencia/", ca: "/ca/familiars-i-cuidadors/" } },
   openGraph: {
@@ -28,14 +28,14 @@ export default function CaregiversDementiaPage() {
       <header className="site-header">
         <a className="brand" href="/" aria-label="Carolina Sánchez, inicio"><span className="brand-name">Carolina Sánchez</span><span className="brand-sub">Psicóloga · Neuropsicóloga</span></a>
         <nav className="nav" aria-label="Navegación principal"><a href="/neuropsicologia/">Neuropsicología</a><a href="/demencias/">Demencias</a>
-              <a href="/alzheimer-primeros-sintomas-y-evaluacion/">Alzheimer: primeros síntomas y evaluación</a><a className="nav-cta" href="/cita/">Pedir cita</a></nav>
+              <a href="/alzheimer-primeros-sintomas-y-evaluacion/">Alzheimer: primeros síntomas y evaluación</a><a className="nav-cta" href="/cita/#neuropsicologia">Pedir cita</a></nav>
       </header>
       <section className="seo-hero"><div className="editorial-wrap seo-hero-inner">
         <p className="seo-breadcrumbs"><a href="/">Inicio</a><span>·</span><a href="/neuropsicologia/">Neuropsicología</a><span>·</span><span>Familiares y cuidadores</span></p>
         <p className="editorial-eyebrow">Neuropsicología · Demencias</p>
         <h1>Familiares y cuidadores de personas con demencia</h1>
         <p className="seo-lead">Cuidar a una persona con demencia exige adaptarse a cambios de memoria, lenguaje, autonomía, conducta y personalidad. La orientación a familiares ayuda a comprender qué está ocurriendo y a tomar decisiones más prácticas para el día a día sin convertir el cuidado en una sucesión constante de conflictos.</p>
-        <div className="seo-actions"><a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir cita</a><a className="editorial-btn editorial-btn-secondary" href="#orientacion">Qué podemos trabajar</a></div>
+        <div className="seo-actions"><a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir cita</a><a className="editorial-btn editorial-btn-secondary" href="#orientacion">Qué podemos trabajar</a></div>
       </div></section>
       <div className="editorial-wrap seo-layout">
         <article className="seo-copy">
@@ -48,7 +48,7 @@ export default function CaregiversDementiaPage() {
           <section><h2>El objetivo es hacer el día a día más manejable</h2><p>No existe una única forma correcta de cuidar. Las estrategias deben adaptarse a la fase de la enfermedad, al perfil de la persona, a su historia previa y a los recursos reales de la familia.</p><div className="seo-callout"><strong>Cuidar también implica adaptar expectativas.</strong><span>Cuando cambia la capacidad de la persona, muchas veces también debe cambiar la forma en que el entorno le pide, explica y acompaña.</span></div></section>
         </article>
         <aside className="seo-sidebar" aria-label="Información práctica">
-          <div className="seo-card"><h2>Consulta de orientación</h2><ul className="seo-facts"><li><span>Duración</span><strong>60 minutos</strong></li><li><span>Tarifa</span><strong>75 €</strong></li><li><span>Modalidad</span><strong>Presencial y online</strong></li><li><span>Dirigido a</span><strong>Familiares y cuidadores</strong></li></ul><a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a></div>
+          <div className="seo-card"><h2>Consulta de orientación</h2><ul className="seo-facts"><li><span>Duración</span><strong>60 minutos</strong></li><li><span>Tarifa</span><strong>75 €</strong></li><li><span>Modalidad</span><strong>Presencial y online</strong></li><li><span>Dirigido a</span><strong>Familiares y cuidadores</strong></li></ul><a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a></div>
           <div className="seo-card"><h3>Áreas relacionadas</h3><div className="seo-related"><a href="/demencias/">Demencias</a><a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a><a href="/problemas-de-memoria/">Problemas de memoria</a><a href="/estimulacion-cognitiva/">Estimulación cognitiva</a></div></div>
         </aside>
       </div>

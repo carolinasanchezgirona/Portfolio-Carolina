@@ -3,6 +3,7 @@ import Image from "next/image";
 import SocialLinks from "./components/social-links";
 import HomeBooking from "./components/home-booking";
 import HomeBlog from "./components/home-blog";
+import { ChristmasPromotion } from "./components/site-shell";
 
 export const metadata: Metadata = {
   title: { absolute: "Psicóloga y neuropsicóloga en Arenys de Mar | Carolina Sánchez Girona" },
@@ -35,10 +36,11 @@ export default function HomePage() {
             <h1 className="home-professional-heading">Psicóloga sanitaria y neuropsicóloga en Arenys de Mar</h1>
             <p className="editorial-hero-statement home-emotional-heading">Entender lo que te ocurre.<br /><em>Encontrar cómo avanzar.</em></p>
             <p className="editorial-lead">
-              Atención especializada para adultos y familias. Presencial y online.
+              Psicoterapia para adultos y neuropsicología clínica, con especial experiencia en evaluación cognitiva, memoria y demencias. Atención presencial en el Maresme y online cuando está indicada.
             </p>
             <div className="editorial-actions">
               <a className="editorial-card-link" href="#orientador">¿No sabes qué consulta necesitas? →</a>
+              <a className="editorial-card-link" href="/sobre-mi/">Conoce mi trayectoria clínica y publicaciones →</a>
             </div>
           </div>
 
@@ -60,6 +62,8 @@ export default function HomePage() {
           </figure>
         </div>
       </section>
+
+      <ChristmasPromotion />
 
       <section className="editorial-trust" aria-label="Información profesional y práctica">
         <div className="editorial-wrap editorial-trust-grid">
@@ -100,8 +104,8 @@ export default function HomePage() {
               <h3>Neuropsicología</h3>
               <p className="editorial-card-hook">Cuando aparecen cambios en la memoria, la atención o la conducta.</p>
               <p className="editorial-card-copy">
-                Evaluación de <a href="/problemas-de-memoria/">memoria</a>, atención y funciones ejecutivas,
-                así como de cambios cognitivos y <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a familias de personas con demencia</a>. También realizo
+                <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a> de <a href="/problemas-de-memoria/">memoria</a>, atención y funciones ejecutivas,
+                así como seguimiento de <a href="/demencias/">demencias</a> y <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a familias y cuidadores</a>. También realizo
                 <a href="/evaluacion-tdah-adultos/"> evaluaciones de TDAH en adultos</a> y
                 <a href="/evaluacion-tea-adultos/"> evaluaciones de TEA en adultos</a>, según la indicación clínica.
               </p>
@@ -146,6 +150,43 @@ export default function HomePage() {
             <article className="captacion-card"><h3>No sé qué tipo de consulta necesito</h3><p>Si tienes dudas, puedes consultar cómo funciona la primera visita. Las dificultades de atención y organización pueden tener diferentes causas.</p><a href="#primera-visita">Preparar la primera visita →</a><p><a href="/orientacion-tdah-tea-adultos/">Dudas sobre TDAH, TEA u otras explicaciones →</a></p></article>
           </div>
           <p className="captacion-disclaimer">Esta guía facilita la navegación; no realiza diagnósticos ni recoge respuestas.</p>
+        </div>
+      </section>
+
+      <section className="editorial-section editorial-about" id="sobre-mi" aria-labelledby="about-title">
+        <div className="editorial-wrap editorial-about-grid editorial-about-refined">
+          <div className="editorial-about-content">
+            <p className="editorial-section-eyebrow">Sobre mí</p>
+            <h2 id="about-title">Carolina Sánchez Girona</h2>
+            <p className="editorial-role">Psicóloga General Sanitaria · Neuropsicóloga</p>
+            <div className="editorial-about-copy">
+              <p>
+                Trabajo en psicología sanitaria y neuropsicología clínica con personas adultas.
+                Atiendo dificultades emocionales y del comportamiento, y realizo evaluaciones
+                del funcionamiento cognitivo, incluyendo memoria, atención y funciones ejecutivas.
+                Integro la entrevista clínica, la evaluación estructurada y el contexto personal
+                para orientar cada intervención.
+              </p>
+              <p>
+                Participo también en divulgación profesional y he publicado en PsiAra,
+                la revista del Col·legi Oficial de Psicologia de Catalunya.
+              </p>
+            </div>
+            <div className="captacion-trust-strip" aria-label="Referencias profesionales"><span>Psicóloga General Sanitaria · COPC 24892</span><span>Experiencia en clínica de adultos y demencias</span><span>Publicaciones en PsiAra e ICAB</span></div>
+            <a className="editorial-about-more" href="/sobre-mi/">Conocer mi trayectoria profesional →</a>
+            <p><a className="editorial-card-link" href="https://psiara.cat/2026/08/05/la-capacitat-per-testar-en-el-dret-civil-catala-des-duna-perspectiva-neuropsicologica/" target="_blank" rel="noopener noreferrer">Leer una publicación profesional en PsiAra →</a></p>
+            <SocialLinks className="editorial-about-social" />
+          </div>
+          <figure className="editorial-about-photo">
+            <Image
+              src="/carolina-sanchez-sobre-mi.webp"
+              alt="Carolina Sánchez sentada en una terraza luminosa rodeada de plantas"
+              width={540}
+              height={810}
+              sizes="(max-width: 680px) min(100vw - 36px, 300px), (max-width: 900px) 320px, 345px"
+              loading="lazy"
+            />
+          </figure>
         </div>
       </section>
 
@@ -303,43 +344,6 @@ export default function HomePage() {
               <a className="editorial-card-link" href="/psicologa-maresme/">Atención psicológica en el Maresme <Arrow /></a>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="editorial-section editorial-about" id="sobre-mi" aria-labelledby="about-title">
-        <div className="editorial-wrap editorial-about-grid editorial-about-refined">
-          <div className="editorial-about-content">
-            <p className="editorial-section-eyebrow">Sobre mí</p>
-            <h2 id="about-title">Carolina Sánchez Girona</h2>
-            <p className="editorial-role">Psicóloga General Sanitaria · Neuropsicóloga</p>
-            <div className="editorial-about-copy">
-              <p>
-                Trabajo en psicología sanitaria y neuropsicología clínica con personas adultas.
-                Atiendo dificultades emocionales y del comportamiento, y realizo evaluaciones
-                del funcionamiento cognitivo, incluyendo memoria, atención y funciones ejecutivas.
-                Integro la entrevista clínica, la evaluación estructurada y el contexto personal
-                para orientar cada intervención.
-              </p>
-              <p>
-                Participo también en divulgación profesional y he publicado en PsiAra,
-                la revista del Col·legi Oficial de Psicologia de Catalunya.
-              </p>
-            </div>
-            <div className="captacion-trust-strip" aria-label="Referencias profesionales"><span>Psicóloga General Sanitaria · COPC 24892</span><span>Experiencia en clínica de adultos y demencias</span><span>Publicaciones en PsiAra e ICAB</span></div>
-            <a className="editorial-about-more" href="/sobre-mi/">Conocer mi trayectoria profesional →</a>
-            <p><a className="editorial-card-link" href="https://psiara.cat/2026/08/05/la-capacitat-per-testar-en-el-dret-civil-catala-des-duna-perspectiva-neuropsicologica/" target="_blank" rel="noopener noreferrer">Leer una publicación profesional en PsiAra →</a></p>
-            <SocialLinks className="editorial-about-social" />
-          </div>
-          <figure className="editorial-about-photo">
-            <Image
-              src="/carolina-sanchez-sobre-mi.webp"
-              alt="Carolina Sánchez sentada en una terraza luminosa rodeada de plantas"
-              width={540}
-              height={810}
-              sizes="(max-width: 680px) min(100vw - 36px, 300px), (max-width: 900px) 320px, 345px"
-              loading="lazy"
-            />
-          </figure>
         </div>
       </section>
 

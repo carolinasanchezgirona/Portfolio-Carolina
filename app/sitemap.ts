@@ -5,14 +5,15 @@ const base = "https://carolinasanchezgirona.com";
 const staticLastModified = new Date("2026-10-02T09:45:00+02:00");
 const refreshedLastModified = new Date("2026-10-08T00:00:00+02:00");
 const homepageLastModified = new Date("2026-12-11T13:00:00+01:00");
+const seoUpdateLastModified = new Date("2026-12-18T16:30:00+01:00");
 const dyslexiaServiceLastModified = new Date("2026-11-09");
 
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: homepageLastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/ca/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/`, lastModified: seoUpdateLastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/ca/`, lastModified: seoUpdateLastModified, changeFrequency: "monthly", priority: 0.8 },
     ...["psicologia","neuropsicologia","avaluacio-neuropsicologica","familiars-i-cuidadors","primera-visita","avaluacio-tdah-adults","avaluacio-tea-adults","avaluacio-altes-capacitats-adults","avaluacio-dislexia","problemes-de-memoria","rehabilitacio-neuropsicologica","tarifes-avaluacions","ansietat","rumiacio","atacs-de-panic","depressio","dol","ruptures-de-parella","limits-i-relacions","autoestima","perfeccionisme","estres","insomni","canvis-vitals","ansietat-social","toc","trauma-psicologic","cita"].map(slug=>({url:`${base}/ca/${slug}/`,lastModified:homepageLastModified,changeFrequency:"monthly" as const,priority:0.75})),
     { url: `${base}/primera-visita/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/profesionales-y-centros/`, lastModified: homepageLastModified, changeFrequency: "monthly", priority: 0.75 },
@@ -43,16 +44,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/ansiedad-social-y-miedo-al-ridiculo/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.82 },
     { url: `${base}/toc-obsesiones-y-compulsiones/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.82 },
     { url: `${base}/trauma-psicologico-y-estres-postraumatico/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.82 },
-    { url: `${base}/evaluacion-neuropsicologica/`, lastModified: dyslexiaServiceLastModified, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${base}/evaluacion-neuropsicologica/`, lastModified: seoUpdateLastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/consultoria-neuropsicologica-juridica/`, lastModified: new Date("2026-11-06T12:00:00+01:00"), changeFrequency: "monthly", priority: 0.88 },
-    { url: `${base}/problemas-de-memoria/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.86 },
+    { url: `${base}/problemas-de-memoria/`, lastModified: seoUpdateLastModified, changeFrequency: "monthly", priority: 0.86 },
     { url: `${base}/ictus-y-dano-cerebral-adquirido/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.84 },
     { url: `${base}/parkinson-y-cambios-cognitivos/`, lastModified: new Date("2026-11-06T08:00:00+01:00"), changeFrequency: "monthly", priority: 0.83 },
     { url: `${base}/rehabilitacion-neuropsicologica/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/alzheimer-primeros-sintomas-y-evaluacion/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.86 },
     { url: `${base}/demencias/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.86 },
     { url: `${base}/estimulacion-cognitiva/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.84 },
-    { url: `${base}/familiares-y-cuidadores-de-personas-con-demencia/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.84 },
+    { url: `${base}/familiares-y-cuidadores-de-personas-con-demencia/`, lastModified: seoUpdateLastModified, changeFrequency: "monthly", priority: 0.84 },
     { url: `${base}/articulos/`, lastModified: new Date("2026-10-27T00:00:00+01:00"), changeFrequency: "weekly", priority: 0.88 },
     { url: `${base}/recursos/`, lastModified: staticLastModified, changeFrequency: "weekly", priority: 0.78 },
     { url: `${base}/recursos/cuadernos-estimulacion-cognitiva/`, lastModified: new Date("2026-10-11T12:00:00+02:00"), changeFrequency: "monthly", priority: 0.8 },

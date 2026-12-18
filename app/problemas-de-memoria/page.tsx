@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../seo-pages.css";
 
 export const metadata: Metadata = {
-  title: "Problemas de memoria y olvidos",
+  title: "Evaluación de problemas de memoria en Arenys de Mar",
   description:
     "Valoración neuropsicológica de problemas de memoria y olvidos en adultos para estudiar posibles cambios cognitivos. Consulta en Arenys de Mar.",
   alternates: { canonical: "/problemas-de-memoria/", languages: { es: "/problemas-de-memoria/", ca: "/ca/problemes-de-memoria/" } },
@@ -40,7 +40,7 @@ export default function MemoryProblemsPage() {
         <nav className="nav" aria-label="Navegación principal">
           <a href="/neuropsicologia/">Neuropsicología</a>
           <a href="/evaluacion-neuropsicologica/">Evaluación</a>
-          <a className="nav-cta" href="/cita/">Pedir cita</a>
+          <a className="nav-cta" href="/cita/#neuropsicologia">Pedir cita</a>
         </nav>
       </header>
 
@@ -57,7 +57,7 @@ export default function MemoryProblemsPage() {
             Cuando los olvidos empiezan a preocupar, una valoración neuropsicológica puede ayudar a describir qué está ocurriendo, qué factores pueden estar influyendo y si conviene realizar un seguimiento más específico.
           </p>
           <div className="seo-actions">
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir primera visita</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir primera visita</a>
             <a className="editorial-btn editorial-btn-secondary" href="#cuando-consultar">Cuándo consultar</a>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function MemoryProblemsPage() {
               <li><span>Ubicación</span><strong>Arenys de Mar</strong></li>
               <li><span>Área</span><strong>Neuropsicología</strong></li>
             </ul>
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
           </div>
           <div className="seo-card">
             <h3>Áreas relacionadas</h3>

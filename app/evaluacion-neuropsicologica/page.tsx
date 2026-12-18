@@ -37,7 +37,7 @@ export default function NeuropsychAssessmentPage() {
         <nav className="nav" aria-label="Navegación principal">
           <a href="/neuropsicologia/">Neuropsicología</a>
           <a href="/psicologa-arenys-de-mar/">Arenys de Mar</a>
-          <a className="nav-cta" href="/cita/">Pedir cita</a>
+          <a className="nav-cta" href="/cita/#neuropsicologia">Pedir cita</a>
         </nav>
       </header>
 
@@ -50,7 +50,7 @@ export default function NeuropsychAssessmentPage() {
             Una evaluación neuropsicológica permite estudiar de forma estructurada el funcionamiento de memoria, atención, lenguaje, funciones ejecutivas y otras capacidades cognitivas, integrando los resultados con la historia y la vida cotidiana de la persona.
           </p>
           <div className="seo-actions">
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir primera visita</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir primera visita</a>
             <a className="editorial-btn editorial-btn-secondary" href="#proceso">Cómo es la evaluación</a>
           </div>
         </div><figure className="service-hero-visual"><img src="https://images.pexels.com/photos/8430297/pexels-photo-8430297.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Profesional tomando notas durante una entrevista de evaluación clínica" width="720" height="850" loading="eager" decoding="async" /></figure></div>
@@ -171,7 +171,7 @@ export default function NeuropsychAssessmentPage() {
               <li><span>Ubicación</span><strong>Arenys de Mar</strong></li>
               <li><span>Área</span><strong>Neuropsicología</strong></li>
             </ul>
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
             <p className="seo-local-note">La sesión de neuropsicología dura 60 minutos y cuesta 75 €. Las evaluaciones completas se ofrecen en modalidades según el motivo de consulta.</p>
             <p className="seo-local-note"><a className="editorial-card-link" href="/tarifas-evaluaciones-adultos.pdf" download="Tarifas_evaluaciones_Carolina_Sanchez.pdf" type="application/pdf">Descargar modalidades y tarifas (PDF) →</a></p>
           </div>
