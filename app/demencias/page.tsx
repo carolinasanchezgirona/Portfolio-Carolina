@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "../seo-pages.css";
 
 export const metadata: Metadata = {
-  title: "Neuropsicología en demencias y Alzheimer",
+  title: "Neuropsicología en demencias y Alzheimer en el Maresme",
   description:
-    "Evaluación y seguimiento neuropsicológico en demencias y Alzheimer. Orientación familiar e intervención cognitiva en Arenys de Mar.",
+    "Evaluación y seguimiento del deterioro cognitivo, Alzheimer y otras demencias. Orientación a familias en Arenys de Mar, Maresme.",
   alternates: { canonical: "/demencias/" },
   openGraph: {
-    title: "Demencias y Alzheimer | Carolina Sánchez Girona",
+    title: "Demencias y Alzheimer en el Maresme | Carolina Sánchez Girona",
     description:
       "Neuropsicología clínica para evaluación, seguimiento y orientación en demencias y enfermedad de Alzheimer.",
     url: "https://carolinasanchezgirona.com/demencias/",
@@ -17,15 +17,14 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://carolinasanchezgirona.com/demencias/#servicio",
   name: "Neuropsicología en demencias y Alzheimer",
   provider: {
-    "@type": "Person",
-    name: "Carolina Sánchez Girona",
-    jobTitle: "Neuropsicóloga",
-    url: "https://carolinasanchezgirona.com",
+    "@id": "https://carolinasanchezgirona.com/#carolina-sanchez-girona",
   },
   areaServed: ["Arenys de Mar", "Maresme", "Barcelona"],
   serviceType: "Evaluación, seguimiento e intervención neuropsicológica en demencias",
+  availableChannel: { "@type": "ServiceChannel", serviceLocation: { "@id": "https://carolinasanchezgirona.com/#consulta" } },
   url: "https://carolinasanchezgirona.com/demencias/",
 };
 
@@ -43,7 +42,7 @@ export default function DementiaPage() {
               <a href="/alzheimer-primeros-sintomas-y-evaluacion/">Alzheimer: primeros síntomas y evaluación</a>
               <a href="/estimulacion-cognitiva/">Estimulación cognitiva</a>
               <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Familiares y cuidadores</a>
-          <a className="nav-cta" href="/cita/">Pedir cita</a>
+          <a className="nav-cta" href="/cita/#neuropsicologia">Pedir cita</a>
         </nav>
       </header>
 
@@ -54,13 +53,13 @@ export default function DementiaPage() {
             <a href="/neuropsicologia/">Neuropsicología</a><span>·</span>
             <span>Demencias</span>
           </p>
-          <p className="editorial-eyebrow">Neuropsicología · Demencias</p>
+          <p className="editorial-eyebrow">Neuropsicología · Demencias · Maresme</p>
           <h1>Neuropsicología en demencias y Alzheimer</h1>
           <p className="seo-lead">
-            La evaluación neuropsicológica puede ayudar a describir el perfil cognitivo, seguir la evolución y traducir los cambios clínicos en recomendaciones útiles para la persona y su familia.
+            En mi consulta de Arenys de Mar realizo evaluación y seguimiento neuropsicológico de personas con deterioro cognitivo, Alzheimer u otras demencias, y orientación a sus familias. El objetivo es comprender el perfil cognitivo y su repercusión en el funcionamiento cotidiano.
           </p>
           <div className="seo-actions">
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir primera visita</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir primera visita</a>
             <a className="editorial-btn editorial-btn-secondary" href="#como-ayuda">Cómo puede ayudar</a>
           </div>
         </div>
@@ -160,7 +159,8 @@ export default function DementiaPage() {
               <li><span>Ubicación</span><strong>Arenys de Mar</strong></li>
               <li><span>Área</span><strong>Neuropsicología</strong></li>
             </ul>
-            <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
+            <p className="seo-local-note">Consulta en Carrer Barcelona 8, local, Arenys de Mar. <a href="/psicologa-arenys-de-mar/">Cómo llegar</a> · <a href="/neuropsicologia/">Neuropsicología en el Maresme</a>.</p>
           </div>
           <div className="seo-card">
             <h3>Áreas relacionadas</h3>
