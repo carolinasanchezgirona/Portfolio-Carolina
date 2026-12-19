@@ -1,7 +1,7 @@
 // Isolated scheduled Worker. Only expiring signed JPEG delivery; publishing disabled by default.
 const checks = ['clinical','sources','visual','orthography','originality','rights','ai_disclosure','media_transfer'];
 const fail = code => { throw new Error(code); };
-const request = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'error' });
+const outboundRequest = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'error' });
 const phases = new Set(['VALIDATE','META_PROFILE','R2_SIGN','MEDIA_CREATE','MEDIA_READY','CAROUSEL_CREATE','CAROUSEL_READY','QUEUE_CONTAINER','META_PUBLISH','QUEUE_MEDIA','META_VERIFY','QUEUE_COMPLETE','SCHEDULED']);
 export function safeDiagnostic(phase, error) {
   const stage = phases.has(phase) ? phase : 'SCHEDULED';
@@ -34,7 +34,7 @@ async function graph(env, path, method = 'GET', params = {}) {
   const init = {method,headers:{Authorization:'Bearer '+String(env.IG_ACCESS_TOKEN).trim()}};
   if (method === 'POST') { init.body = new URLSearchParams(params); }
   else for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
-  const response = await request(url,{...init,redirect:'manual'});
+  const response = await outboundRequest(url,{...init,redirect:'manual'});
   const result = await response.json().catch(()=>({}));
   if (!response.ok || result.error) {
     const code = Number.isInteger(result.error?.code) ? '_'+result.error.code : '';
@@ -216,7 +216,7 @@ async function editorialIntake(request,env) {
         if(!object) fail('INVALID_STORED_JPEG');
         const raw=new URL(object.key.slice('editorial/'.length),env.MEDIA_PREFIX).href;
         const signed=await signedMediaUrl(raw,env);
-        const response=await request(signed,{method:'HEAD'});
+        const response=await outboundRequest(signed,{method:'HEAD'});
         if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg'||Number(response.headers.get('Content-Length'))!==object.size) fail('INVALID_STORED_JPEG');
       });
       return responseJson({mode:'read_only',results},Object.values(results).every(x=>x.ok)?200:503);
