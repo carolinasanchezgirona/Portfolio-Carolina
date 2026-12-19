@@ -30,3 +30,25 @@ test('authorized intake fails closed without config',async()=>{
   assert.equal(res.status,400);
   assert.equal((await res.json()).error,'CONFIGURATION_INCOMPLETE');
 });
+
+import {safeDiagnostic,signedMediaUrl,serveMedia} from './worker.mjs';
+test('diagnostic redacts arbitrary messages and preserves stage',()=>{
+  assert.deepEqual(safeDiagnostic('META_PROFILE',new TypeError('secret token https://private.example')), {phase:'META_PROFILE',error_type:'TypeError',error_code:'UNEXPECTED_META_PROFILE'});
+  assert.equal(safeDiagnostic('MEDIA_CREATE',new Error('META_HTTP_400_190')).error_code,'META_HTTP_400_190');
+});
+test('signed R2 JPEG is served and tampering is denied',async()=>{
+  const bytes=new Uint8Array([255,216,255,217]);
+  const object={size:bytes.length,httpMetadata:{contentType:'image/jpeg'},body:bytes};
+  const mediaEnv={MEDIA_PREFIX:'https://assets.example.com/media/',MEDIA_SIGNING_KEY:'a'.repeat(64),MEDIA_BUCKET:{head:async()=>object,get:async()=>object}};
+  const url=await signedMediaUrl(mediaEnv.MEDIA_PREFIX+'a'.repeat(64)+'.jpg',mediaEnv,now);
+  const response=await serveMedia(new Request(url),mediaEnv,now);
+  assert.equal(response.status,200);
+  assert.deepEqual(new Uint8Array(await response.arrayBuffer()),bytes);
+  const tampered=new URL(url);tampered.searchParams.set('sig','0'.repeat(64));
+  assert.equal((await serveMedia(new Request(tampered),mediaEnv,now)).status,404);
+  assert.equal((await serveMedia(new Request(url),mediaEnv,now+3601000)).status,404);
+});
+test('missing R2 image fails before publication',async()=>{
+  const mediaEnv={MEDIA_PREFIX:'https://assets.example.com/media/',MEDIA_SIGNING_KEY:'a'.repeat(64),MEDIA_BUCKET:{head:async()=>null}};
+  await assert.rejects(()=>signedMediaUrl(mediaEnv.MEDIA_PREFIX+'a'.repeat(64)+'.jpg',mediaEnv,now),/INVALID_STORED_JPEG/);
+});
