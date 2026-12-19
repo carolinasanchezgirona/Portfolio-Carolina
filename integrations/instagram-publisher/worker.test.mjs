@@ -52,3 +52,30 @@ test('missing R2 image fails before publication',async()=>{
   const mediaEnv={MEDIA_PREFIX:'https://assets.example.com/media/',MEDIA_SIGNING_KEY:'a'.repeat(64),MEDIA_BUCKET:{head:async()=>null}};
   await assert.rejects(()=>signedMediaUrl(mediaEnv.MEDIA_PREFIX+'a'.repeat(64)+'.jpg',mediaEnv,now),/INVALID_STORED_JPEG/);
 });
+
+test('authenticated diagnostics use only GET and HEAD and never publish',async()=>{
+  const original=globalThis.fetch;
+  const key='a'.repeat(64), name='b'.repeat(64)+'.jpg';
+  const object={key:'editorial/'+name,size:4,httpMetadata:{contentType:'image/jpeg'}};
+  const e={IG_API_VERSION:'v27.0',IG_USER_ID:'123',IG_ACCESS_TOKEN:'test-only',IG_EXPECTED_USERNAME:'carolina_tupsicologa',EDITORIAL_INGEST_KEY:key,MEDIA_SIGNING_KEY:key,MEDIA_PREFIX:'https://assets.example.com/media/',EDITORIAL_DB:{},MEDIA_BUCKET:{list:async()=>({objects:[object]}),head:async()=>object}};
+  const calls=[];
+  globalThis.fetch=async(url,init)=>{
+    calls.push(init.method);
+    if(new URL(url).hostname==='graph.facebook.com') return Response.json({id:'123',username:'carolina_tupsicologa'});
+    return new Response(null,{headers:{'Content-Type':'image/jpeg','Content-Length':'4'}});
+  };
+  try{
+    const req=()=>new Request('https://assets.example.com/editorial/diagnostics',{headers:{Authorization:'Bearer '+key}});
+    const res=await worker.fetch(req(),e);
+    assert.equal(res.status,200);
+    assert.deepEqual(calls,['GET','HEAD']);
+    assert.deepEqual((await res.json()).results,{meta_profile:{ok:true},r2_sign_and_delivery:{ok:true}});
+    globalThis.fetch=async()=>{throw new TypeError('secret test-only');};
+    const failed=await worker.fetch(req(),e);
+    assert.equal(failed.status,503);
+    assert.ok(!(await failed.text()).includes('secret'));
+  }finally{globalThis.fetch=original;}
+});
+test('anonymous diagnostics denied',async()=>{
+  assert.equal((await worker.fetch(new Request('https://assets.example.com/editorial/diagnostics'),{})).status,401);
+});
