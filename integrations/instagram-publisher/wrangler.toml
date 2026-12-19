@@ -1,0 +1,26 @@
+name = "carolina-instagram-editorial"
+main = "worker.mjs"
+compatibility_date = "2026-09-21"
+workers_dev = true
+keep_vars = true
+
+[vars]
+PUBLISH_ENABLED = "false"
+IG_EXPECTED_USERNAME = "carolina_tupsicologa"
+IG_API_VERSION = "v27.0"
+IG_USER_ID = "17841431024254284"
+# Set MEDIA_PREFIX only after setting up editorial image storage.
+# Private R2 media is served only by expiring signed Worker URLs.
+# Store IG_ACCESS_TOKEN and MEDIA_SIGNING_KEY as Worker secrets.
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[d1_databases]]
+binding = "EDITORIAL_DB"
+database_name = "carolina-instagram-editorial"
+database_id = "41ef41f9-18d0-4e88-beea-cfb3082f3885"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "carolina-instagram-media"

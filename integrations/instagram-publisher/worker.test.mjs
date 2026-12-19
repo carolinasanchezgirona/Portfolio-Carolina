@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateJob,publishNext} from './worker.mjs';
+const now=Date.parse('2026-12-15T09:00:00Z');
+const env={MEDIA_PREFIX:'https://assets.example.com/editorial/'};
+const job={scheduled_at:'2026-12-15T08:00:00Z',caption:'Una prueba.',image_urls:['https://assets.example.com/editorial/a.jpg'],quality_checks:Object.fromEntries(['clinical','sources','visual','orthography','originality','rights','ai_disclosure','media_transfer'].map(k=>[k,true]))};
+test('disabled by default without network or credentials',async()=>assert.deepEqual(await publishNext({}),{status:'disabled'}));
+test('valid photo',()=>assert.doesNotThrow(()=>validateJob(job,env,now)));
+test('quality incomplete blocks',()=>assert.throws(()=>validateJob({...job,quality_checks:{}},env,now),/QUALITY_CHECKS_INCOMPLETE/));
+test('other host blocks',()=>assert.throws(()=>validateJob({...job,image_urls:['https://wrong.example.com/editorial/a.jpg']},env,now),/UNTRUSTED_MEDIA_URL/));
+test('outside editorial folder blocks',()=>assert.throws(()=>validateJob({...job,image_urls:['https://assets.example.com/clinical/a.jpg']},env,now),/UNTRUSTED_MEDIA_URL/));
+test('duplicate slides block',()=>assert.throws(()=>validateJob({...job,image_urls:[job.image_urls[0],job.image_urls[0]]},env,now),/DUPLICATE_IMAGE/));
+test('future and stale jobs block',()=>{assert.throws(()=>validateJob(job,env,now-7200000),/OUTSIDE_PUBLICATION_WINDOW/);assert.throws(()=>validateJob(job,env,now+86400000),/OUTSIDE_PUBLICATION_WINDOW/);});
+test('enabled without credentials fails closed',async()=>assert.rejects(()=>publishNext({PUBLISH_ENABLED:'true'}),/CONFIGURATION_INCOMPLETE/));
+
+import worker from './worker.mjs';
+test('anonymous intake denied before touching bindings',async()=>{
+  for(const path of ['/editorial/health','/editorial/image','/editorial/jobs']){
+    const res=await worker.fetch(new Request('https://example.com'+path),{});
+    assert.equal(res.status,401);
+  }
+});
+test('wrong editorial credential denied',async()=>{
+  const res=await worker.fetch(new Request('https://example.com/editorial/health',{headers:{Authorization:'Bearer '+'b'.repeat(64)}}),{EDITORIAL_INGEST_KEY:'a'.repeat(64)});
+  assert.equal(res.status,401);
+});
+test('authorized intake fails closed without config',async()=>{
+  const key='a'.repeat(64);
+  const res=await worker.fetch(new Request('https://example.com/editorial/health',{headers:{Authorization:'Bearer '+key}}),{EDITORIAL_INGEST_KEY:key});
+  assert.equal(res.status,400);
+  assert.equal((await res.json()).error,'CONFIGURATION_INCOMPLETE');
+});
