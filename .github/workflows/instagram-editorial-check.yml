@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/instagram-editorial-publisher
+      - fix/instagram-publisher-diagnostics
     paths:
       - 'integrations/instagram-publisher/**'
       - '.github/workflows/instagram-editorial-check.yml'
