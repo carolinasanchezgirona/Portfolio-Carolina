@@ -1,7 +1,15 @@
 // Isolated scheduled Worker. Only expiring signed JPEG delivery; publishing disabled by default.
 const checks = ['clinical','sources','visual','orthography','originality','rights','ai_disclosure','media_transfer'];
 const fail = code => { throw new Error(code); };
-const request = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'error' });
+const outboundRequest = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'error' });
+const phases = new Set(['VALIDATE','META_PROFILE','R2_SIGN','MEDIA_CREATE','MEDIA_READY','CAROUSEL_CREATE','CAROUSEL_READY','QUEUE_CONTAINER','META_PUBLISH','QUEUE_MEDIA','META_VERIFY','QUEUE_COMPLETE','SCHEDULED']);
+export function safeDiagnostic(phase, error) {
+  const stage = phases.has(phase) ? phase : 'SCHEDULED';
+  const name = ['TypeError','RangeError','AbortError','TimeoutError','OperationError','DataError','SyntaxError'].includes(error?.name) ? error.name : 'Error';
+  const message = typeof error?.message === 'string' ? error.message : '';
+  const known = /^(?:META_HTTP_[0-9]{3}(?:_[0-9]+)?|META_MISSING_ID|META_CONTAINER_NOT_READY|META_CONTAINER_TIMEOUT|META_VERIFICATION_FAILED|ACCOUNT_MISMATCH|QUEUE_CLAIM_LOST|INVALID_STORED_JPEG|INVALID_MEDIA_NAME|UNTRUSTED_MEDIA_URL|MEDIA_SIGNING_UNCONFIGURED|INVALID_MEDIA_COUNT|INVALID_CAPTION|QUALITY_CHECKS_INCOMPLETE|OUTSIDE_PUBLICATION_WINDOW|DUPLICATE_IMAGE|INVALID_MEDIA_PREFIX|CONFIGURATION_INCOMPLETE)$/.test(message);
+  return {phase:stage, error_type:name, error_code:known ? message : 'UNEXPECTED_'+stage};
+}
 export function validateJob(job, env, now = Date.now()) {
   if (!job || !Array.isArray(job.image_urls) || job.image_urls.length < 1 || job.image_urls.length > 10) fail('INVALID_MEDIA_COUNT');
   if (typeof job.caption !== 'string' || !job.caption.trim() || Array.from(job.caption).length > 2200) fail('INVALID_CAPTION');
@@ -26,7 +34,7 @@ async function graph(env, path, method = 'GET', params = {}) {
   const init = {method,headers:{Authorization:'Bearer '+String(env.IG_ACCESS_TOKEN).trim()}};
   if (method === 'POST') { init.body = new URLSearchParams(params); }
   else for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
-  const response = await request(url,{...init,redirect:'manual'});
+  const response = await outboundRequest(url,{...init,redirect:'manual'});
   const result = await response.json().catch(()=>({}));
   if (!response.ok || result.error) {
     const code = Number.isInteger(result.error?.code) ? '_'+result.error.code : '';
@@ -108,33 +116,47 @@ export async function publishNext(env) {
   if(!await patch(env,job.id,'queued',{status:'publishing',error_code:null})) return {status:'not_claimed'};
   let publishAttempted=false;
   let mediaId=null;
+  let phase='VALIDATE';
   try {
     validateJob(job,env);
     // Guard against accidental authorization to a different account.
+    phase='META_PROFILE';
     const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
     if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
+    phase='R2_SIGN';
     const deliveryUrls=await Promise.all(job.image_urls.map(url=>signedMediaUrl(url,env)));
     const carousel=job.image_urls.length>1;
     const children=[];
     for(const image_url of deliveryUrls) {
       const params=carousel?{image_url,is_carousel_item:'true'}:{image_url,caption:job.caption};
+      phase='MEDIA_CREATE';
       const id=numericId((await graph(env,env.IG_USER_ID+'/media','POST',params)).id);
+      phase='MEDIA_READY';
       await ready(env,id);
       children.push(id);
     }
+    phase='CAROUSEL_CREATE';
     const container=carousel?numericId((await graph(env,env.IG_USER_ID+'/media','POST',{media_type:'CAROUSEL',children:children.join(','),caption:job.caption})).id):children[0];
+    phase='CAROUSEL_READY';
     if(carousel) await ready(env,container);
+    phase='QUEUE_CONTAINER';
     if(!await patch(env,job.id,'publishing',{container_id:container})) fail('QUEUE_CLAIM_LOST');
     // No automatic retries of media_publish: a network timeout may hide a successful post.
+    phase='META_PUBLISH';
     publishAttempted=true;
     mediaId=numericId((await graph(env,env.IG_USER_ID+'/media_publish','POST',{creation_id:container})).id);
+    phase='QUEUE_MEDIA';
     if(!await patch(env,job.id,'publishing',{media_id:mediaId})) fail('QUEUE_CLAIM_LOST');
+    phase='META_VERIFY';
     const media=await graph(env,mediaId,'GET',{fields:'id,permalink,media_type'});
     if(String(media.id)!==mediaId || !media.permalink || !/^https:\/\/(www\.)?instagram\.com\//.test(media.permalink)) fail('META_VERIFICATION_FAILED');
+    phase='QUEUE_COMPLETE';
     if(!await patch(env,job.id,'publishing',{status:'published',permalink:media.permalink})) fail('QUEUE_CLAIM_LOST');
     return {status:'published',id:job.id};
   } catch(e) {
-    const error_code=/^[A-Z_0-9]+$/.test(e?.message||'')?e.message:'UNEXPECTED_ERROR';
+    const diagnostic=safeDiagnostic(phase,e);
+    const {error_code}=diagnostic;
+    console.warn(JSON.stringify(diagnostic));
     const status=mediaId?'published_unverified':publishAttempted?'needs_review':'blocked';
     await patch(env,job.id,'publishing',{status,error_code,...(mediaId?{media_id:mediaId}:{})});
     return {status,id:job.id,error_code};
@@ -178,6 +200,27 @@ async function editorialIntake(request,env) {
     const url=new URL(request.url);
     const prefix=new URL(env.MEDIA_PREFIX);
     if(url.origin!==prefix.origin) return responseJson({error:'WRONG_ORIGIN'},403);
+    if(url.pathname==='/editorial/diagnostics'&&request.method==='GET'){
+      const results={};
+      const probe=async(name,phase,fn)=>{
+        try { await fn(); results[name]={ok:true}; }
+        catch(error){ results[name]={ok:false,...safeDiagnostic(phase,error)}; }
+      };
+      await probe('meta_profile','META_PROFILE',async()=>{
+        const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
+        if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
+      });
+      await probe('r2_sign_and_delivery','R2_SIGN',async()=>{
+        const listing=await env.MEDIA_BUCKET.list({limit:10,prefix:'editorial/'});
+        const object=listing.objects.find(item=>mediaNamePattern.test(item.key.slice('editorial/'.length)));
+        if(!object) fail('INVALID_STORED_JPEG');
+        const raw=new URL(object.key.slice('editorial/'.length),env.MEDIA_PREFIX).href;
+        const signed=await signedMediaUrl(raw,env);
+        const response=await outboundRequest(signed,{method:'HEAD'});
+        if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg'||Number(response.headers.get('Content-Length'))!==object.size) fail('INVALID_STORED_JPEG');
+      });
+      return responseJson({mode:'read_only',results},Object.values(results).every(x=>x.ok)?200:503);
+    }
     if(url.pathname==='/editorial/health'&&request.method==='GET'){
       const db=await env.EDITORIAL_DB.prepare("SELECT COUNT(*) AS n FROM instagram_editorial_queue").first();
       await env.MEDIA_BUCKET.list({limit:1,prefix:'editorial/'});
@@ -234,5 +277,5 @@ export default {
     }
     return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
   },
-  async scheduled(_event,env,ctx) {ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))));}
+  async scheduled(_event,env,ctx) {ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))).catch(error=>{console.error(JSON.stringify(safeDiagnostic('SCHEDULED',error))); throw new Error('SCHEDULED_EXECUTION_FAILED');}));}
 };
