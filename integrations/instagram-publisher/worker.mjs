@@ -200,6 +200,27 @@ async function editorialIntake(request,env) {
     const url=new URL(request.url);
     const prefix=new URL(env.MEDIA_PREFIX);
     if(url.origin!==prefix.origin) return responseJson({error:'WRONG_ORIGIN'},403);
+    if(url.pathname==='/editorial/diagnostics'&&request.method==='GET'){
+      const results={};
+      const probe=async(name,phase,fn)=>{
+        try { await fn(); results[name]={ok:true}; }
+        catch(error){ results[name]={ok:false,...safeDiagnostic(phase,error)}; }
+      };
+      await probe('meta_profile','META_PROFILE',async()=>{
+        const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
+        if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
+      });
+      await probe('r2_sign_and_delivery','R2_SIGN',async()=>{
+        const listing=await env.MEDIA_BUCKET.list({limit:10,prefix:'editorial/'});
+        const object=listing.objects.find(item=>mediaNamePattern.test(item.key.slice('editorial/'.length)));
+        if(!object) fail('INVALID_STORED_JPEG');
+        const raw=new URL(object.key.slice('editorial/'.length),env.MEDIA_PREFIX).href;
+        const signed=await signedMediaUrl(raw,env);
+        const response=await request(signed,{method:'HEAD'});
+        if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg'||Number(response.headers.get('Content-Length'))!==object.size) fail('INVALID_STORED_JPEG');
+      });
+      return responseJson({mode:'read_only',results},Object.values(results).every(x=>x.ok)?200:503);
+    }
     if(url.pathname==='/editorial/health'&&request.method==='GET'){
       const db=await env.EDITORIAL_DB.prepare("SELECT COUNT(*) AS n FROM instagram_editorial_queue").first();
       await env.MEDIA_BUCKET.list({limit:1,prefix:'editorial/'});
