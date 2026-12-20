@@ -31,11 +31,7 @@ test('authorized intake fails closed without config',async()=>{
   assert.equal((await res.json()).error,'CONFIGURATION_INCOMPLETE');
 });
 
-import {safeDiagnostic,signedMediaUrl,serveMedia} from './worker.mjs';
-test('diagnostic redacts arbitrary messages and preserves stage',()=>{
-  assert.deepEqual(safeDiagnostic('META_PROFILE',new TypeError('secret token https://private.example')), {phase:'META_PROFILE',error_type:'TypeError',error_code:'UNEXPECTED_META_PROFILE'});
-  assert.equal(safeDiagnostic('MEDIA_CREATE',new Error('META_HTTP_400_190')).error_code,'META_HTTP_400_190');
-});
+import {signedMediaUrl,serveMedia,infrastructureDiagnostics,madridDay,queueExisting,recoverBlocked} from './worker.mjs';
 test('signed R2 JPEG is served and tampering is denied',async()=>{
   const bytes=new Uint8Array([255,216,255,217]);
   const object={size:bytes.length,httpMetadata:{contentType:'image/jpeg'},body:bytes};
@@ -61,21 +57,54 @@ test('authenticated diagnostics use only GET and HEAD and never publish',async()
   const calls=[];
   globalThis.fetch=async(url,init)=>{
     calls.push(init.method);
-    if(new URL(url).hostname==='graph.facebook.com') return Response.json({id:'123',username:'carolina_tupsicologa'});
+    assert.equal(init.redirect,'manual');
+    if(new URL(url).hostname==='graph.facebook.com') {
+      assert.equal(init.headers.Authorization,'Bearer test-only');
+      return Response.json(new URL(url).pathname.endsWith('/media')?{data:[]}:{id:'123',username:'carolina_tupsicologa'});
+    }
     return new Response(null,{headers:{'Content-Type':'image/jpeg','Content-Length':'4'}});
   };
   try{
     const req=()=>new Request('https://assets.example.com/editorial/diagnostics',{headers:{Authorization:'Bearer '+key}});
     const res=await worker.fetch(req(),e);
     assert.equal(res.status,200);
-    assert.deepEqual(calls,['GET','HEAD']);
-    assert.deepEqual((await res.json()).results,{meta_profile:{ok:true},r2_sign_and_delivery:{ok:true}});
+    assert.deepEqual(calls,['GET','GET','HEAD']);
+    assert.deepEqual((await res.json()).results,{configuration:{ok:true},meta_profile:{ok:true},meta_feed_read:{ok:true},r2_lookup_and_sign:{ok:true},r2_signed_read:{ok:true},r2_external_delivery:{ok:true}});
     globalThis.fetch=async()=>{throw new TypeError('secret test-only');};
     const failed=await worker.fetch(req(),e);
     assert.equal(failed.status,503);
-    assert.ok(!(await failed.text()).includes('secret'));
+    const failure=await failed.json();
+    assert.equal(failure.results.meta_profile.stage,'META_PROFILE');
+    assert.equal(failure.results.meta_profile.error_code,'UNEXPECTED_ERROR');
+    assert.ok(!JSON.stringify(failure).includes('secret'));
+    assert.ok(!JSON.stringify(failure).includes('test-only'));
   }finally{globalThis.fetch=original;}
 });
 test('anonymous diagnostics denied',async()=>{
   assert.equal((await worker.fetch(new Request('https://assets.example.com/editorial/diagnostics'),{})).status,401);
+});
+
+test('Madrid daily key handles timezone boundary',()=>assert.equal(madridDay('2026-12-19T23:30:00Z'),'2026-12-20'));
+test('disabled publication cannot queue or recover',async()=>{
+  await assert.rejects(()=>queueExisting({PUBLISH_ENABLED:'false'},{}),/AUTOMATIC_PUBLISHING_NOT_ENABLED/);
+  await assert.rejects(()=>recoverBlocked({PUBLISH_ENABLED:'false'},{}),/AUTOMATIC_PUBLISHING_NOT_ENABLED/);
+});
+test('diagnostic cron requires explicit disable and never publishes',async()=>{
+  const orig=console.log;const logs=[];console.log=(s)=>logs.push(JSON.parse(s));
+  try{
+    await worker.scheduled({}, {DIAGNOSTICS_ENABLED:'true',PUBLISH_ENABLED:'true'}, {waitUntil(){assert.fail('must not proceed')}});
+    assert.equal(logs[0].error_code,'DIAGNOSTICS_REQUIRES_PUBLICATION_DISABLED');
+    let promise;
+    await worker.scheduled({}, {DIAGNOSTICS_ENABLED:'true',PUBLISH_ENABLED:'false'}, {waitUntil(p){promise=p}});
+    await promise;
+    assert.equal(logs[1].results.configuration.ok,false);
+  }finally{console.log=orig}
+});
+test('missing sample fails independently of Meta and never writes',async()=>{
+  const orig=globalThis.fetch; const calls=[];
+  globalThis.fetch=async (url,init)=>{calls.push(init.method);return Response.json(new URL(url).pathname.endsWith('/media')?{data:[]}:{id:'123',username:'carolina_tupsicologa'})};
+  try{
+    const r=await infrastructureDiagnostics({IG_API_VERSION:'v27.0',IG_USER_ID:'123',IG_ACCESS_TOKEN:'test-only',IG_EXPECTED_USERNAME:'carolina_tupsicologa',MEDIA_SIGNING_KEY:'a'.repeat(64),MEDIA_PREFIX:'https://assets.example.com/media/',EDITORIAL_DB:{},MEDIA_BUCKET:{list:async()=>({objects:[]})}});
+    assert.deepEqual(calls,['GET','GET']);assert.equal(r.results.r2_lookup_and_sign.error_code,'NO_EDITORIAL_JPEG_SAMPLE');assert.equal(r.results.meta_profile.ok,true);
+  }finally{globalThis.fetch=orig}
 });
