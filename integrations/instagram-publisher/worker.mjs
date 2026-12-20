@@ -275,9 +275,9 @@ export async function diagnoseJob(env,key) {
       if((await serveMedia(new Request(signed,{method:'HEAD'}),env)).status!==200) fail('SIGNED_MEDIA_NOT_VERIFIED');
     }
     passed.push(stage);
-    return {estado:'PREFLIGHT_VERIFICADO',diagnostics_revision:'diag-1',editorial_key:key,read_only:true,passed,legacy_redirect_error_supported};
+    return {estado:'PREFLIGHT_VERIFICADO',diagnostics_revision:'diag-2',editorial_key:key,read_only:true,passed,legacy_redirect_error_supported};
   } catch(error) {
-    return {estado:'PREFLIGHT_BLOQUEADO',diagnostics_revision:'diag-1',editorial_key:key,read_only:true,passed,legacy_redirect_error_supported,...safeFailure(error,stage)};
+    return {estado:'PREFLIGHT_BLOQUEADO',diagnostics_revision:'diag-2',editorial_key:key,read_only:true,passed,legacy_redirect_error_supported,...safeFailure(error,stage)};
   }
 }
 export async function recoverBlocked(env,body) {
@@ -292,6 +292,44 @@ export async function recoverBlocked(env,body) {
   if(changed.meta.changes!==1) fail('QUEUE_CLAIM_LOST');
   return {status:'queued',editorial_key:body.editorial_key,fingerprint:body.fingerprint};
 }
+// Independent, read-only infrastructure checks. No editorial job is selected,
+// modified or retried; Meta is only contacted with GET and media with HEAD.
+export async function infrastructureDiagnostics(env) {
+  const results={};
+  const probe=async(name,stage,fn)=>{
+    try { await fn(); results[name]={ok:true}; }
+    catch(error) { results[name]={ok:false,...safeFailure(error,stage)}; }
+  };
+  await probe('configuration','CONFIGURATION',async()=>config(env));
+  if(!results.configuration.ok) return {mode:'read_only',results};
+  await probe('meta_profile','META_PROFILE',async()=>{
+    const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
+    if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
+  });
+  await probe('meta_feed_read','META_RECENT_FEED',async()=>{
+    const feed=await graph(env,env.IG_USER_ID+'/media','GET',{fields:'id,timestamp',limit:'1'});
+    if(!Array.isArray(feed.data)||feed.data.some(item=>!Number.isFinite(Date.parse(item.timestamp)))) fail('ACCOUNT_CONTENT_NOT_VERIFIED');
+  });
+  let signed, object;
+  await probe('r2_lookup_and_sign','R2_SIGN',async()=>{
+    const listing=await env.MEDIA_BUCKET.list({limit:10,prefix:'editorial/'});
+    object=listing.objects.find(item=>item.key.startsWith('editorial/')&&mediaNamePattern.test(item.key.slice('editorial/'.length)));
+    if(!object) fail('NO_EDITORIAL_JPEG_SAMPLE');
+    signed=await signedMediaUrl(new URL(object.key.slice('editorial/'.length),env.MEDIA_PREFIX).href,env);
+  });
+  if(results.r2_lookup_and_sign.ok) {
+    await probe('r2_signed_read','R2_INTERNAL_HEAD',async()=>{
+      const response=await serveMedia(new Request(signed,{method:'HEAD'}),env);
+      if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg'||response.headers.get('Content-Length')!==String(object.size)) fail('SIGNED_MEDIA_NOT_VERIFIED');
+    });
+    await probe('r2_external_delivery','R2_EXTERNAL_HEAD',async()=>{
+      const response=await request(signed,{method:'HEAD'});
+      if(!response.ok) fail('MEDIA_HTTP_'+response.status);
+      if(response.headers.get('Content-Type')!=='image/jpeg'||response.headers.get('Content-Length')!==String(object.size)) fail('SIGNED_MEDIA_NOT_VERIFIED');
+    });
+  }
+  return {mode:'read_only',results};
+}
 async function editorialIntake(request,env) {
   if(!await intakeAuthorized(request,env)) return responseJson({error:'NOT_AUTHORIZED'},401);
   try {
@@ -299,6 +337,10 @@ async function editorialIntake(request,env) {
     const url=new URL(request.url);
     const prefix=new URL(env.MEDIA_PREFIX);
     if(url.origin!==prefix.origin) return responseJson({error:'WRONG_ORIGIN'},403);
+    if(url.pathname==='/editorial/diagnostics'&&request.method==='GET'){
+      const report=await infrastructureDiagnostics(env);
+      return responseJson(report,Object.values(report.results).every(x=>x.ok)?200:503);
+    }
     if(url.pathname==='/editorial/diagnose'&&request.method==='GET') return responseJson(await diagnoseJob(env,url.searchParams.get('editorial_key')));
     if(url.pathname==='/editorial/recover'&&request.method==='POST') return responseJson(await recoverBlocked(env,await jsonBody(request)));
     if(url.pathname==='/editorial/jobs'&&request.method==='GET') {
@@ -312,7 +354,7 @@ async function editorialIntake(request,env) {
       const db=await env.EDITORIAL_DB.prepare("SELECT COUNT(*) AS n FROM instagram_editorial_queue").first();
       await env.MEDIA_BUCKET.list({limit:1,prefix:'editorial/'});
       await signingKey(env);
-      return responseJson({estado:'INFRAESTRUCTURA_VERIFICADA',version:'daily-1',diagnostics_revision:'diag-1',base_de_datos:true,almacen:true,firma_configurada:true,publicaciones_registradas:db.n,publicacion_automatica:env.PUBLISH_ENABLED==='true'});
+      return responseJson({estado:'INFRAESTRUCTURA_VERIFICADA',version:'daily-1',diagnostics_revision:'diag-2',base_de_datos:true,almacen:true,firma_configurada:true,publicaciones_registradas:db.n,publicacion_automatica:env.PUBLISH_ENABLED==='true'});
     }
     if(url.pathname==='/editorial/image'&&request.method==='POST') {
       if(request.headers.get('Content-Type')!=='image/jpeg') return responseJson({error:'JPEG_REQUIRED'},415);
@@ -362,9 +404,19 @@ export default {
     if(path.startsWith('/editorial/')) return editorialIntake(request,env);
     if(path.startsWith('/media/')) return serveMedia(request,env);
     if(path==='/' && request.method==='GET') {
-      return Response.json({estado:env.PUBLISH_ENABLED==='true'?'PUBLICADOR AUTOMATICO ACTIVADO':'PUBLICADOR INSTALADO',version:'daily-1',base_de_datos_vinculada:!!env.EDITORIAL_DB,almacen_vinculado:!!env.MEDIA_BUCKET,publicacion_automatica:env.PUBLISH_ENABLED==='true'},{headers:{'Cache-Control':'no-store'}});
+      return Response.json({estado:env.PUBLISH_ENABLED==='true'?'PUBLICADOR AUTOMATICO ACTIVADO':'PUBLICADOR INSTALADO',version:'daily-1',diagnostics_revision:'diag-2',base_de_datos_vinculada:!!env.EDITORIAL_DB,almacen_vinculado:!!env.MEDIA_BUCKET,publicacion_automatica:env.PUBLISH_ENABLED==='true'},{headers:{'Cache-Control':'no-store'}});
     }
     return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
   },
-  async scheduled(_event,env,ctx) {ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))));}
+  async scheduled(_event,env,ctx) {
+    if(env.DIAGNOSTICS_ENABLED==='true'){
+      if(env.PUBLISH_ENABLED!=='false') {
+        console.log(JSON.stringify({mode:'read_only',error_code:'DIAGNOSTICS_REQUIRES_PUBLICATION_DISABLED'}));
+        return;
+      }
+      ctx.waitUntil(infrastructureDiagnostics(env).then(result=>console.log(JSON.stringify(result))).catch(error=>console.error(JSON.stringify(safeFailure(error,'DIAGNOSTICS')))));
+      return;
+    }
+    ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))).catch(error=>console.error(JSON.stringify(safeFailure(error,'SCHEDULED')))));
+  }
 };
