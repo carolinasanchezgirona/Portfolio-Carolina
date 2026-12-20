@@ -1,14 +1,14 @@
 // Isolated scheduled Worker. Only expiring signed JPEG delivery; publishing disabled by default.
 const checks = ['clinical','sources','visual','orthography','originality','rights','ai_disclosure','media_transfer'];
-const fail = code => { throw new Error(code); };
-const outboundRequest = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'error' });
-const phases = new Set(['VALIDATE','META_PROFILE','R2_SIGN','MEDIA_CREATE','MEDIA_READY','CAROUSEL_CREATE','CAROUSEL_READY','QUEUE_CONTAINER','META_PUBLISH','QUEUE_MEDIA','META_VERIFY','QUEUE_COMPLETE','SCHEDULED']);
-export function safeDiagnostic(phase, error) {
-  const stage = phases.has(phase) ? phase : 'SCHEDULED';
-  const name = ['TypeError','RangeError','AbortError','TimeoutError','OperationError','DataError','SyntaxError'].includes(error?.name) ? error.name : 'Error';
-  const message = typeof error?.message === 'string' ? error.message : '';
-  const known = /^(?:META_HTTP_[0-9]{3}(?:_[0-9]+)?|META_MISSING_ID|META_CONTAINER_NOT_READY|META_CONTAINER_TIMEOUT|META_VERIFICATION_FAILED|ACCOUNT_MISMATCH|QUEUE_CLAIM_LOST|INVALID_STORED_JPEG|INVALID_MEDIA_NAME|UNTRUSTED_MEDIA_URL|MEDIA_SIGNING_UNCONFIGURED|INVALID_MEDIA_COUNT|INVALID_CAPTION|QUALITY_CHECKS_INCOMPLETE|OUTSIDE_PUBLICATION_WINDOW|DUPLICATE_IMAGE|INVALID_MEDIA_PREFIX|CONFIGURATION_INCOMPLETE)$/.test(message);
-  return {phase:stage, error_type:name, error_code:known ? message : 'UNEXPECTED_'+stage};
+const fail = code => { const error=new Error(code); error.editorialCode=true; throw error; };
+// Cloudflare dates before 2026-12-22 may reject redirect:error before any I/O.
+// manual is supported and never follows a redirect or forwards credentials.
+const request = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(20000), redirect: 'manual' });
+function safeFailure(error,stage) {
+  const message=String(error?.message||'');
+  const known=error?.editorialCode===true && /^[A-Z_0-9]{1,100}$/.test(message);
+  const reason=/redirect/i.test(message)?'REDIRECT_RUNTIME_ERROR':/AbortSignal|timeout.*function/i.test(message)?'TIMEOUT_API_ERROR':/header/i.test(message)?'HEADER_RUNTIME_ERROR':'UNEXPECTED_ERROR';
+  return {stage,error_code:known?message:reason,error_name:['TypeError','RangeError','TimeoutError','AbortError','SyntaxError','Error'].includes(error?.name)?error.name:'Error'};
 }
 export function validateJob(job, env, now = Date.now()) {
   if (!job || !Array.isArray(job.image_urls) || job.image_urls.length < 1 || job.image_urls.length > 10) fail('INVALID_MEDIA_COUNT');
@@ -34,7 +34,7 @@ async function graph(env, path, method = 'GET', params = {}) {
   const init = {method,headers:{Authorization:'Bearer '+String(env.IG_ACCESS_TOKEN).trim()}};
   if (method === 'POST') { init.body = new URLSearchParams(params); }
   else for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
-  const response = await outboundRequest(url,{...init,redirect:'manual'});
+  const response = await request(url,{...init,redirect:'manual'});
   const result = await response.json().catch(()=>({}));
   if (!response.ok || result.error) {
     const code = Number.isInteger(result.error?.code) ? '_'+result.error.code : '';
@@ -104,6 +104,14 @@ export async function serveMedia(request,env,now=Date.now()) {
     return new Response(request.method==='HEAD'?null:object.body,{headers:{'Content-Type':'image/jpeg','Content-Length':String(object.size),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
   } catch {return reject();}
 }
+export const madridDay = raw => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(raw));
+export async function jobFingerprint(job) {
+  const canonical=JSON.stringify([job.editorial_key,job.scheduled_at,job.caption,job.image_urls,checks.map(key=>job.quality_checks?.[key]===true)]);
+  return toHex(await crypto.subtle.digest('SHA-256',encoder.encode(canonical)));
+}
+function parsedJob(row) {
+  return {...row,image_urls:JSON.parse(row.image_urls),quality_checks:JSON.parse(row.quality_checks)};
+}
 export async function publishNext(env) {
   if(env.PUBLISH_ENABLED!=='true') return {status:'disabled'};
   config(env);
@@ -112,54 +120,60 @@ export async function publishNext(env) {
   if(unresolved) return {status:'blocked_unresolved'};
   const row=await env.EDITORIAL_DB.prepare("SELECT * FROM instagram_editorial_queue WHERE status = 'queued' AND scheduled_at <= ? ORDER BY scheduled_at ASC LIMIT 1").bind(new Date().toISOString()).first();
   if(!row) return {status:'empty'};
-  const job={...row,image_urls:JSON.parse(row.image_urls),quality_checks:JSON.parse(row.quality_checks)};
+  let job;
+  try {job=parsedJob(row);} catch {
+    await patch(env,row.id,'queued',{status:'blocked',error_code:'INVALID_STORED_JOB'});
+    return {status:'blocked',id:row.id,error_code:'INVALID_STORED_JOB'};
+  }
   if(!await patch(env,job.id,'queued',{status:'publishing',error_code:null})) return {status:'not_claimed'};
   let publishAttempted=false;
   let mediaId=null;
-  let phase='VALIDATE';
+  let stage='VALIDATE';
   try {
     validateJob(job,env);
+    if(job.editorial_key!=='ig-'+madridDay(Date.now()) || madridDay(job.scheduled_at)!==madridDay(Date.now())) fail('WRONG_PUBLICATION_DAY');
     // Guard against accidental authorization to a different account.
-    phase='META_PROFILE';
+    stage='META_PROFILE';
     const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
     if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
-    phase='R2_SIGN';
+    {
+      stage='META_RECENT_FEED';
+      const recent=await graph(env,env.IG_USER_ID+'/media','GET',{fields:'id,timestamp,permalink',limit:'25'});
+      if(!Array.isArray(recent.data)) fail('ACCOUNT_CONTENT_NOT_VERIFIED');
+      const today=madridDay(Date.now());
+      if(recent.data.some(item=>!Number.isFinite(Date.parse(item.timestamp)))) fail('ACCOUNT_CONTENT_NOT_VERIFIED');
+      if(recent.data.some(item=>madridDay(item.timestamp)===today)) fail('ACCOUNT_ALREADY_PUBLISHED_TODAY');
+    }
+    stage='SIGNED_MEDIA';
     const deliveryUrls=await Promise.all(job.image_urls.map(url=>signedMediaUrl(url,env)));
     const carousel=job.image_urls.length>1;
     const children=[];
     for(const image_url of deliveryUrls) {
       const params=carousel?{image_url,is_carousel_item:'true'}:{image_url,caption:job.caption};
-      phase='MEDIA_CREATE';
+      stage='META_MEDIA_CONTAINER';
       const id=numericId((await graph(env,env.IG_USER_ID+'/media','POST',params)).id);
-      phase='MEDIA_READY';
       await ready(env,id);
       children.push(id);
     }
-    phase='CAROUSEL_CREATE';
+    stage='META_PARENT_CONTAINER';
     const container=carousel?numericId((await graph(env,env.IG_USER_ID+'/media','POST',{media_type:'CAROUSEL',children:children.join(','),caption:job.caption})).id):children[0];
-    phase='CAROUSEL_READY';
     if(carousel) await ready(env,container);
-    phase='QUEUE_CONTAINER';
     if(!await patch(env,job.id,'publishing',{container_id:container})) fail('QUEUE_CLAIM_LOST');
     // No automatic retries of media_publish: a network timeout may hide a successful post.
-    phase='META_PUBLISH';
+    stage='META_PUBLISH';
     publishAttempted=true;
     mediaId=numericId((await graph(env,env.IG_USER_ID+'/media_publish','POST',{creation_id:container})).id);
-    phase='QUEUE_MEDIA';
     if(!await patch(env,job.id,'publishing',{media_id:mediaId})) fail('QUEUE_CLAIM_LOST');
-    phase='META_VERIFY';
+    stage='META_VERIFY_PUBLICATION';
     const media=await graph(env,mediaId,'GET',{fields:'id,permalink,media_type'});
     if(String(media.id)!==mediaId || !media.permalink || !/^https:\/\/(www\.)?instagram\.com\//.test(media.permalink)) fail('META_VERIFICATION_FAILED');
-    phase='QUEUE_COMPLETE';
     if(!await patch(env,job.id,'publishing',{status:'published',permalink:media.permalink})) fail('QUEUE_CLAIM_LOST');
-    return {status:'published',id:job.id};
+    return {status:'published',id:job.id,media_id:mediaId,permalink:media.permalink};
   } catch(e) {
-    const diagnostic=safeDiagnostic(phase,e);
-    const {error_code}=diagnostic;
-    console.warn(JSON.stringify(diagnostic));
+    const diagnostic=safeFailure(e,stage),error_code=diagnostic.error_code;
     const status=mediaId?'published_unverified':publishAttempted?'needs_review':'blocked';
     await patch(env,job.id,'publishing',{status,error_code,...(mediaId?{media_id:mediaId}:{})});
-    return {status,id:job.id,error_code};
+    return {status,id:job.id,...diagnostic};
   }
 }
 
@@ -193,6 +207,91 @@ async function boundedBody(request,max) {
   let offset=0; for(const chunk of chunks){out.set(chunk,offset);offset+=chunk.byteLength;}
   return out;
 }
+async function jsonBody(request) {
+  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type')||'')) fail('JSON_REQUIRED');
+  try {return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedBody(request,32768)));}
+  catch(e) {if(e?.message==='BODY_TOO_LARGE') throw e;fail('INVALID_JOB_JSON');}
+}
+async function findEditorialJob(env,key) {
+  if(!/^[a-zA-Z0-9_-]{1,200}$/.test(key||'')) fail('INVALID_EDITORIAL_KEY');
+  const row=await env.EDITORIAL_DB.prepare('SELECT * FROM instagram_editorial_queue WHERE editorial_key = ? LIMIT 1').bind(key).first();
+  if(!row) fail('EDITORIAL_JOB_NOT_FOUND');
+  return row;
+}
+export async function replaceDraft(env,body) {
+  const required=['editorial_key','expected_fingerprint','caption','image_urls','quality_checks'];
+  if(!body || typeof body!=='object' || Array.isArray(body) || Object.keys(body).length!==required.length || required.some(k=>!Object.hasOwn(body,k)) || !/^[a-f0-9]{64}$/.test(body.expected_fingerprint||'')) fail('INVALID_CORRECTION');
+  const row=await findEditorialJob(env,body.editorial_key),old=parsedJob(row);
+  if(row.status!=='draft' || row.container_id || row.media_id || row.permalink) fail('ONLY_UNATTEMPTED_DRAFT_CAN_CHANGE');
+  if(await jobFingerprint(old)!==body.expected_fingerprint) fail('DRAFT_VERSION_CONFLICT');
+  const quality=body.quality_checks;
+  if(!quality || Object.keys(quality).length!==checks.length || checks.some(k=>typeof quality[k]!=='boolean')) fail('QUALITY_CHECKS_INVALID');
+  const updated={...old,caption:body.caption,image_urls:body.image_urls,quality_checks:quality};
+  validateJob(updated,env,Date.parse(row.scheduled_at));
+  for(const image of updated.image_urls) await signedMediaUrl(image,env);
+  const values=[updated.caption,JSON.stringify(updated.image_urls),JSON.stringify(quality),new Date().toISOString(),row.id,row.caption,row.image_urls,row.quality_checks,row.scheduled_at];
+  const result=await env.EDITORIAL_DB.prepare("UPDATE instagram_editorial_queue SET caption = ?, image_urls = ?, quality_checks = ?, updated_at = ? WHERE id = ? AND status = 'draft' AND container_id IS NULL AND media_id IS NULL AND permalink IS NULL AND caption = ? AND image_urls = ? AND quality_checks = ? AND scheduled_at = ?").bind(...values).run();
+  if(result.meta.changes!==1) fail('DRAFT_VERSION_CONFLICT');
+  return {estado:'BORRADOR_CORREGIDO',editorial_key:updated.editorial_key,status:'draft',fingerprint:await jobFingerprint(updated),publicacion_automatica:env.PUBLISH_ENABLED==='true'};
+}
+export async function queueExisting(env,body) {
+  if(env.PUBLISH_ENABLED!=='true') fail('AUTOMATIC_PUBLISHING_NOT_ENABLED');
+  if(!body || typeof body!=='object' || Object.keys(body).length!==2 || !/^[a-f0-9]{64}$/.test(body.fingerprint||'')) fail('INVALID_QUEUE_REQUEST');
+  const row=await findEditorialJob(env,body.editorial_key),job=parsedJob(row);
+  if(await jobFingerprint(job)!==body.fingerprint) fail('CONTENT_VERSION_CONFLICT');
+  if(row.status==='published' && row.media_id && row.permalink) return {status:'published',media_id:row.media_id,permalink:row.permalink};
+  if(!['draft','queued'].includes(row.status) || row.container_id || row.media_id || row.permalink) fail('QUEUE_REQUIRES_UNATTEMPTED_CONTENT');
+  if(job.editorial_key!=='ig-'+madridDay(job.scheduled_at) || madridDay(job.scheduled_at)<madridDay(Date.now())) fail('WRONG_PUBLICATION_DAY');
+  validateJob(job,env,Date.parse(job.scheduled_at));
+  for(const image of job.image_urls) await signedMediaUrl(image,env);
+  if(row.status==='draft' && !await patch(env,row.id,'draft',{status:'queued',error_code:null})) fail('QUEUE_CLAIM_LOST');
+  return {estado:'EN_COLA_VERIFICADO',editorial_key:job.editorial_key,status:'queued',fingerprint:body.fingerprint,publicacion_automatica:true};
+}
+// Private read-only preflight: no D1/R2 writes and no Meta POST or containers.
+export async function diagnoseJob(env,key) {
+  let stage='CONFIGURATION',legacy_redirect_error_supported=false;
+  const passed=[];
+  try {
+    config(env);
+    try {new Request('https://graph.facebook.com/',{redirect:'error'});legacy_redirect_error_supported=true;} catch {}
+    stage='LOAD_JOB';
+    const row=await findEditorialJob(env,key),job=parsedJob(row);
+    stage='VALIDATE';
+    validateJob(job,env);
+    if(key!=='ig-'+madridDay(Date.now()) || madridDay(job.scheduled_at)!==madridDay(Date.now())) fail('WRONG_PUBLICATION_DAY');
+    passed.push(stage);
+    stage='META_PROFILE';
+    const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
+    if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
+    passed.push(stage);
+    stage='META_RECENT_FEED';
+    const recent=await graph(env,env.IG_USER_ID+'/media','GET',{fields:'id,timestamp,permalink',limit:'25'});
+    if(!Array.isArray(recent.data)||recent.data.some(item=>!Number.isFinite(Date.parse(item.timestamp)))) fail('ACCOUNT_CONTENT_NOT_VERIFIED');
+    if(recent.data.some(item=>madridDay(item.timestamp)===madridDay(Date.now()))) fail('ACCOUNT_ALREADY_PUBLISHED_TODAY');
+    passed.push(stage);
+    stage='SIGNED_MEDIA';
+    for(const raw of job.image_urls) {
+      const signed=await signedMediaUrl(raw,env);
+      if((await serveMedia(new Request(signed,{method:'HEAD'}),env)).status!==200) fail('SIGNED_MEDIA_NOT_VERIFIED');
+    }
+    passed.push(stage);
+    return {estado:'PREFLIGHT_VERIFICADO',diagnostics_revision:'diag-1',editorial_key:key,read_only:true,passed,legacy_redirect_error_supported};
+  } catch(error) {
+    return {estado:'PREFLIGHT_BLOQUEADO',diagnostics_revision:'diag-1',editorial_key:key,read_only:true,passed,legacy_redirect_error_supported,...safeFailure(error,stage)};
+  }
+}
+export async function recoverBlocked(env,body) {
+  if(env.PUBLISH_ENABLED!=='true') fail('AUTOMATIC_PUBLISHING_NOT_ENABLED');
+  if(!body || Object.keys(body).length!==2 || !/^[a-f0-9]{64}$/.test(body.fingerprint||'')) fail('INVALID_RECOVERY_REQUEST');
+  const row=await findEditorialJob(env,body.editorial_key),job=parsedJob(row);
+  if(await jobFingerprint(job)!==body.fingerprint) fail('CONTENT_VERSION_CONFLICT');
+  if(row.status!=='blocked' || row.error_code!=='UNEXPECTED_ERROR' || row.container_id || row.media_id || row.permalink) fail('RECOVERY_REQUIRES_PREPUBLICATION_RUNTIME_FAILURE');
+  const preflight=await diagnoseJob(env,body.editorial_key);
+  if(preflight.estado!=='PREFLIGHT_VERIFICADO') fail('RECOVERY_PREFLIGHT_FAILED');
+  const changed=await env.EDITORIAL_DB.prepare("UPDATE instagram_editorial_queue SET status = 'queued', error_code = NULL, updated_at = ? WHERE id = ? AND status = 'blocked' AND error_code = 'UNEXPECTED_ERROR' AND container_id IS NULL AND media_id IS NULL AND permalink IS NULL AND caption = ? AND image_urls = ? AND quality_checks = ? AND scheduled_at = ?").bind(new Date().toISOString(),row.id,row.caption,row.image_urls,row.quality_checks,row.scheduled_at).run();
+  if(changed.meta.changes!==1) fail('QUEUE_CLAIM_LOST');
+  return {status:'queued',editorial_key:body.editorial_key,fingerprint:body.fingerprint};
+}
 async function editorialIntake(request,env) {
   if(!await intakeAuthorized(request,env)) return responseJson({error:'NOT_AUTHORIZED'},401);
   try {
@@ -200,32 +299,20 @@ async function editorialIntake(request,env) {
     const url=new URL(request.url);
     const prefix=new URL(env.MEDIA_PREFIX);
     if(url.origin!==prefix.origin) return responseJson({error:'WRONG_ORIGIN'},403);
-    if(url.pathname==='/editorial/diagnostics'&&request.method==='GET'){
-      const results={};
-      const probe=async(name,phase,fn)=>{
-        try { await fn(); results[name]={ok:true}; }
-        catch(error){ results[name]={ok:false,...safeDiagnostic(phase,error)}; }
-      };
-      await probe('meta_profile','META_PROFILE',async()=>{
-        const profile=await graph(env,env.IG_USER_ID,'GET',{fields:'id,username'});
-        if(String(profile.id)!==env.IG_USER_ID || profile.username?.toLowerCase()!==env.IG_EXPECTED_USERNAME) fail('ACCOUNT_MISMATCH');
-      });
-      await probe('r2_sign_and_delivery','R2_SIGN',async()=>{
-        const listing=await env.MEDIA_BUCKET.list({limit:10,prefix:'editorial/'});
-        const object=listing.objects.find(item=>mediaNamePattern.test(item.key.slice('editorial/'.length)));
-        if(!object) fail('INVALID_STORED_JPEG');
-        const raw=new URL(object.key.slice('editorial/'.length),env.MEDIA_PREFIX).href;
-        const signed=await signedMediaUrl(raw,env);
-        const response=await outboundRequest(signed,{method:'HEAD'});
-        if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg'||Number(response.headers.get('Content-Length'))!==object.size) fail('INVALID_STORED_JPEG');
-      });
-      return responseJson({mode:'read_only',results},Object.values(results).every(x=>x.ok)?200:503);
+    if(url.pathname==='/editorial/diagnose'&&request.method==='GET') return responseJson(await diagnoseJob(env,url.searchParams.get('editorial_key')));
+    if(url.pathname==='/editorial/recover'&&request.method==='POST') return responseJson(await recoverBlocked(env,await jsonBody(request)));
+    if(url.pathname==='/editorial/jobs'&&request.method==='GET') {
+      const row=await findEditorialJob(env,url.searchParams.get('editorial_key')),job=parsedJob(row);
+      return responseJson({editorial_key:job.editorial_key,scheduled_at:job.scheduled_at,caption:job.caption,image_urls:job.image_urls,quality_checks:job.quality_checks,status:job.status,container_id:job.container_id,media_id:job.media_id,permalink:job.permalink,error_code:job.error_code,fingerprint:await jobFingerprint(job)});
     }
+    if(url.pathname==='/editorial/jobs'&&request.method==='PATCH') return responseJson(await replaceDraft(env,await jsonBody(request)));
+    if(url.pathname==='/editorial/queue'&&request.method==='POST') return responseJson(await queueExisting(env,await jsonBody(request)));
+    if(url.pathname==='/editorial/publish-once') return responseJson({error:'REPLACED_BY_DAILY_QUEUE'},410);
     if(url.pathname==='/editorial/health'&&request.method==='GET'){
       const db=await env.EDITORIAL_DB.prepare("SELECT COUNT(*) AS n FROM instagram_editorial_queue").first();
       await env.MEDIA_BUCKET.list({limit:1,prefix:'editorial/'});
       await signingKey(env);
-      return responseJson({estado:'INFRAESTRUCTURA_VERIFICADA',base_de_datos:true,almacen:true,firma_configurada:true,publicaciones_registradas:db.n,publicacion_automatica:env.PUBLISH_ENABLED==='true'});
+      return responseJson({estado:'INFRAESTRUCTURA_VERIFICADA',version:'daily-1',diagnostics_revision:'diag-1',base_de_datos:true,almacen:true,firma_configurada:true,publicaciones_registradas:db.n,publicacion_automatica:env.PUBLISH_ENABLED==='true'});
     }
     if(url.pathname==='/editorial/image'&&request.method==='POST') {
       if(request.headers.get('Content-Type')!=='image/jpeg') return responseJson({error:'JPEG_REQUIRED'},415);
@@ -245,9 +332,11 @@ async function editorialIntake(request,env) {
       if(!job||typeof job!=='object'||Array.isArray(job)) fail('INVALID_JOB');
       if(!/^[a-zA-Z0-9_-]{1,200}$/.test(job.editorial_key||'')) fail('INVALID_EDITORIAL_KEY');
       if(!['draft','queued'].includes(job.status)) fail('INVALID_STATUS');
+      if(job.status==='queued' && env.PUBLISH_ENABLED!=='true') fail('AUTOMATIC_PUBLISHING_NOT_ENABLED');
       if(typeof job.scheduled_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(job.scheduled_at)) fail('UTC_TIMESTAMP_REQUIRED');
       const timestamp=Date.parse(job.scheduled_at),now=Date.now();
       if(!Number.isFinite(timestamp)||new Date(timestamp).toISOString()!==job.scheduled_at||timestamp<now||timestamp>now+30*86400000) fail('INVALID_SCHEDULE');
+      if(job.status==='queued' && (job.editorial_key!=='ig-'+madridDay(timestamp) || madridDay(timestamp)<madridDay(now))) fail('WRONG_PUBLICATION_DAY');
       // Reuse publication validation at the intended publication time, but allow
       // incomplete checks only for drafts. Producer must actually verify each check.
       if(job.status==='queued'&&!checks.every(key=>job.quality_checks?.[key]===true)) fail('QUALITY_CHECKS_INCOMPLETE');
@@ -272,10 +361,10 @@ export default {
     const path=new URL(request.url).pathname;
     if(path.startsWith('/editorial/')) return editorialIntake(request,env);
     if(path.startsWith('/media/')) return serveMedia(request,env);
-    if(path==='/' && request.method==='GET' && env.PUBLISH_ENABLED==='false') {
-      return Response.json({estado:'PUBLICADOR INSTALADO',base_de_datos_vinculada:!!env.EDITORIAL_DB,almacen_vinculado:!!env.MEDIA_BUCKET,publicacion_automatica:false},{headers:{'Cache-Control':'no-store'}});
+    if(path==='/' && request.method==='GET') {
+      return Response.json({estado:env.PUBLISH_ENABLED==='true'?'PUBLICADOR AUTOMATICO ACTIVADO':'PUBLICADOR INSTALADO',version:'daily-1',base_de_datos_vinculada:!!env.EDITORIAL_DB,almacen_vinculado:!!env.MEDIA_BUCKET,publicacion_automatica:env.PUBLISH_ENABLED==='true'},{headers:{'Cache-Control':'no-store'}});
     }
     return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store'}});
   },
-  async scheduled(_event,env,ctx) {ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))).catch(error=>{console.error(JSON.stringify(safeDiagnostic('SCHEDULED',error))); throw new Error('SCHEDULED_EXECUTION_FAILED');}));}
+  async scheduled(_event,env,ctx) {ctx.waitUntil(publishNext(env).then(result=>console.log(JSON.stringify(result))));}
 };
