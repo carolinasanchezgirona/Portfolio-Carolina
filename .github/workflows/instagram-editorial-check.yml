@@ -4,6 +4,7 @@ on:
     branches:
       - feature/instagram-editorial-publisher
       - fix/instagram-publisher-diagnostics
+      - fix/instagram-reconcile-production
     paths:
       - 'integrations/instagram-publisher/**'
       - '.github/workflows/instagram-editorial-check.yml'
