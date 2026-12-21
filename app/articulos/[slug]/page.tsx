@@ -59,7 +59,7 @@ const curatedArticleTitles: Record<string, string> = {
 
 const curatedArticleDescriptions: Record<string, string> = {
   "maladaptive-daydreaming-ensonacion-desadaptativa": "Qué es la ensoñación desadaptativa o maladaptive daydreaming, en qué se diferencia de fantasear y cuándo puede ser útil consultar a un profesional.",
-  "despertarse-tres-madrugada-insomnio": "Despertarse de madrugada puede tener distintas causas. Comprende los despertares nocturnos, el insomnio y cuándo consultar.",
+  "despertarse-tres-madrugada-insomnio": "¿Por qué te despiertas a las 3 de la madrugada? Causas posibles, qué hacer al desvelarte y cuándo consultar por insomnio de mantenimiento.",
   "culpa-al-poner-limites": "Por qué puede aparecer culpa al poner límites y cómo comprenderla sin dejar de atender tus necesidades y relaciones.",
   "brain-rot-tiktok-atencion": "Qué significa brain rot, cómo se relaciona con los hábitos digitales y la atención, y por qué no equivale a un diagnóstico clínico.",
 };
