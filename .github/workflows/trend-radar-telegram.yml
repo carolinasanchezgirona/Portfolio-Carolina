@@ -7,10 +7,15 @@ on:
       - .github/workflows/trend-radar-telegram.yml
       - scripts/trend-radar-telegram.py
       - tests/test_trend_radar.py
+  pull_request:
+    paths:
+      - .github/workflows/trend-radar-telegram.yml
+      - scripts/trend-radar-telegram.py
+      - tests/test_trend_radar.py
   schedule:
     # 08:35 Madrid (invierno/verano); seleccionar solo el cron correcto.
-    - cron: "35 6 * * 2,5"
-    - cron: "35 7 * * 2,5"
+    - cron: "35 6 * * *"
+    - cron: "35 7 * * *"
   workflow_dispatch:
     inputs:
       send:
@@ -20,14 +25,32 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: trend-radar-telegram
   cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m py_compile scripts/trend-radar-telegram.py
+          python -m unittest discover -s tests -p 'test_trend_radar.py' -v
+
   trends:
+    permissions:
+      contents: read
+      issues: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -42,7 +65,7 @@ jobs:
           if [[ "$EVENT_NAME" == "schedule" ]]; then
             OFFSET="$(TZ=Europe/Madrid date +%z)"
             case "$OFFSET:$SCHEDULE" in
-              "+0200:35 6 * * 2,5"|"+0100:35 7 * * 2,5") ;;
+              "+0200:35 6 * * *"|"+0100:35 7 * * *") ;;
               *) echo "run=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
             esac
           fi
@@ -72,6 +95,13 @@ jobs:
           key: trend-radar-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: trend-radar-v1-
 
+      - name: Leer ficha editorial anterior para migrar el historial
+        if: steps.clock.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue view 244 --repo "$GITHUB_REPOSITORY" --json body --jq .body > "${{ runner.temp }}/trend-radar-previous.md"
+
       - name: Investigar tendencias y preparar el informe
         if: steps.clock.outputs.run == 'true'
         id: radar
@@ -80,6 +110,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.CLINICAL_BACKUP_TELEGRAM_CHAT_ID }}
           TREND_RADAR_STATE_PATH: ${{ runner.temp }}/trend-radar-telegram.json
           TREND_RADAR_REPORT_PATH: ${{ runner.temp }}/trend-radar-brief.md
+          TREND_RADAR_PREVIOUS_REPORT_PATH: ${{ runner.temp }}/trend-radar-previous.md
           SEND_RADAR: ${{ github.event_name == 'schedule' || inputs.send || (github.event_name == 'push' && contains(github.event.head_commit.message, '[enviar-radar]')) }}
         shell: bash
         run: |
@@ -89,20 +120,20 @@ jobs:
             python scripts/trend-radar-telegram.py
           fi
 
-      - name: Sincronizar las oportunidades editoriales con el blog
-        if: steps.clock.outputs.run == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TREND_RADAR_REPORT_PATH: ${{ runner.temp }}/trend-radar-brief.md
-        shell: bash
-        run: |
-          test -s "$TREND_RADAR_REPORT_PATH"
-          gh issue edit 244 --repo "$GITHUB_REPOSITORY" --body-file "$TREND_RADAR_REPORT_PATH"
-          echo "Fuente editorial compartida actualizada en GitHub Issue #244."
-
       - name: Guardar historial tras el envío confirmado
         if: steps.radar.outputs.sent == 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/trend-radar-telegram.json
           key: trend-radar-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Sincronizar las oportunidades editoriales con el blog
+        if: steps.clock.outputs.run == 'true' && (github.event_name == 'schedule' || inputs.send || (github.event_name == 'push' && contains(github.event.head_commit.message, '[enviar-radar]')))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TREND_RADAR_REPORT_PATH: ${{ runner.temp }}/trend-radar-brief.md
+        shell: bash
+        run: |
+          if [[ ! -s "$TREND_RADAR_REPORT_PATH" ]]; then echo "Informe ya enviado; se conserva ficha existente."; exit 0; fi
+          gh issue edit 244 --repo "$GITHUB_REPOSITORY" --body-file "$TREND_RADAR_REPORT_PATH"
+          echo "Fuente editorial compartida actualizada en GitHub Issue #244."
