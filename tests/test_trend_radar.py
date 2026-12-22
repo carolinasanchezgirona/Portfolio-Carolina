@@ -1,4 +1,7 @@
 import importlib.util
+import json
+import tempfile
+from unittest.mock import patch
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -98,6 +101,94 @@ class TrendRadarTests(unittest.TestCase):
         self.assertIsNone(radar.safe_url('http://example.com'))
         self.assertIsNone(radar.safe_url('https://name:pass@example.com/'))
         self.assertEqual(radar.safe_url('https://news.google.com/a'), 'https://news.google.com/a')
+
+
+    def test_science_metadata_recent_only_and_direct_pubmed(self):
+        now = datetime.now(timezone.utc)
+        record = {"source": "MED", "pmid": "123456", "title": "Cognitive rehabilitation after stroke",
+                  "journalTitle": "Journal", "pubType": "journal article",
+                  "firstPublicationDate": now.date().isoformat()}
+        records = [record, dict(record, pmid="2", source="PPR"),
+                   dict(record, pmid="3", firstPublicationDate=(now.date()-timedelta(days=9)).isoformat()),
+                   dict(record, pmid="4", pubType="retracted publication"),
+                   dict(record, pmid="5", firstPublicationDate="2020")]
+        rows = radar.parse_science(json.dumps({"resultList": {"result": records}}), now)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["url"], "https://pubmed.ncbi.nlm.nih.gov/123456/")
+        self.assertTrue(rows[0]["science"])
+
+    def test_cross_language_topic_and_different_topic(self):
+        self.assertTrue(radar.similar_topic("Demencia y sueño", "Sleep and dementia"))
+        self.assertTrue(radar.similar_topic("TDAH y autodiagnóstico en redes sociales",
+                                            "Autodiagnóstico de ADHD en TikTok"))
+        self.assertFalse(radar.similar_topic("Sueño y memoria", "Sueño y dolor crónico"))
+        self.assertFalse(radar.similar_topic("TDAH y autodiagnóstico", "TDAH y tratamiento farmacológico"))
+
+    def test_historical_semantic_duplicate_rejected(self):
+        now = datetime.now(timezone.utc)
+        theme = radar.THEMES[0]
+        rows = [
+            dict(id="different-id", title="Sleep and dementia", source="Media 1", date=now, url="https://example.com/a"),
+            dict(id="2", title="Alzheimer y rehabilitación", source="Media 2", date=now, url="https://example.com/b"),
+        ]
+        history = [dict(id="old-id", title="Demencia y sueño", day=now.date().isoformat())]
+        self.assertEqual(radar.score_themes({theme["name"]: rows}, [], set(), history), [])
+
+    def test_science_is_not_reported_as_media_trend(self):
+        now = datetime.now(timezone.utc)
+        theme = radar.THEMES[0]
+        paper = dict(id="pmid:1", title="New cognitive screening technique", source="Journal", date=now,
+                     url="https://pubmed.ncbi.nlm.nih.gov/1/", science=True, kind="journal article")
+        picks = radar.score_themes({}, [], set(), papers_by_theme={theme["name"]: [paper]})
+        self.assertEqual(len(picks), 1)
+        self.assertTrue(picks[0]["science_only"])
+        report = radar.render_editorial_report(now, picks, 1, False)
+        self.assertIn("solidez no evaluada", report)
+        self.assertIn("https://pubmed.ncbi.nlm.nih.gov/1/", report)
+        self.assertNotIn("0 medios", report)
+
+    def test_selects_five_distinct_areas_and_science(self):
+        now = datetime.now(timezone.utc)
+        themes = []
+        for theme in radar.THEMES:
+            if theme["area"] not in {t["area"] for t in themes}:
+                themes.append(theme)
+        candidates = []
+        for i, theme in enumerate(themes):
+            story = dict(id=str(i), title="Noticia sobre " + theme["name"], source="Media", date=now)
+            candidates.append(dict(theme=theme, stories=[story], score=20-i, science_only=i==0))
+        result = radar.choose_diverse(candidates, [])
+        self.assertEqual(len(result), 5)
+        self.assertEqual(len({p["theme"]["area"] for p in result}), 5)
+        self.assertTrue(any(p["science_only"] for p in result))
+        self.assertTrue(any(not p["science_only"] for p in result))
+        self.assertEqual(len(radar.choose_diverse(candidates[:1], [])), 1)
+
+    def test_migration_from_existing_issue_keeps_recent_titles(self):
+        today = datetime.now(timezone.utc).date()
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "previous.md"
+            report.write_text("**Actualizado:** " + today.isoformat() + " 08:35\n"
+                              "  - [Demencia y sueño](https://example.com/a) · Revista\n")
+            rows = radar.seed_report_history(report, today)
+            self.assertEqual(len(rows), 1)
+            self.assertTrue(radar.seen_topic({"id": "different", "title": "Sleep and dementia"}, rows))
+            self.assertEqual(radar.seed_report_history(report, today + timedelta(days=31)), [])
+
+    def test_preview_does_not_send_or_persist_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            report = Path(tmp) / "report.md"
+            with patch.dict(radar.os.environ, {"TREND_RADAR_STATE_PATH": str(path),
+                                              "TREND_RADAR_REPORT_PATH": str(report)}, clear=True), \
+                 patch.object(radar.sys, "argv", ["radar"]), \
+                 patch.object(radar, "fetch_theme", side_effect=lambda theme, now: (theme["name"], [], [], 1)), \
+                 patch.object(radar, "http_get", return_value=b"<rss><channel/></rss>"), \
+                 patch.object(radar, "telegram_send") as send:
+                radar.main()
+            send.assert_not_called()
+            self.assertFalse(path.exists())
+            self.assertTrue(report.exists())
 
 
 if __name__ == "__main__":
