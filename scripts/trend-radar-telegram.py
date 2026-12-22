@@ -237,7 +237,7 @@ def parse_news(xml_bytes, now):
             date = parsedate_to_datetime(raw_date).astimezone(timezone.utc)
         except (ValueError, TypeError, IndexError):
             continue
-        if not link or not title or date < cutoff or date > now.astimezone(timezone.utc) + timedelta(hours=3):
+        if source == "Medio no identificado" or not link or not title or date < cutoff or date > now.astimezone(timezone.utc) + timedelta(hours=3):
             continue
         # RSS de Google Noticias añade a menudo el medio al final del título.
         if title.endswith(" - " + source):
@@ -337,8 +337,8 @@ def fetch_theme(theme, now):
             pass
     if theme.get("science"):
         date_filter = "FIRST_PDATE:[" + (now.date() - timedelta(days=7)).isoformat() + " TO " + now.date().isoformat() + "]"
-        query = urllib.parse.urlencode(dict(query="(" + theme["science"] + ") AND SRC:MED AND " + date_filter,
-                                           format="json", pageSize=25, sort="FIRST_PDATE_D desc"))
+        query = urllib.parse.urlencode(dict(query="(" + theme["science"] + ") AND SRC:MED AND " + date_filter + " sort_date:y",
+                                           format="json", pageSize=25))
         try:
             papers = parse_science(http_get(SCIENCE_BASE + "?" + query), now)
             successful += 1
@@ -390,7 +390,7 @@ def score_themes(news_by_theme, trends, already_sent, history=(), papers_by_them
             headline = normalize(item["title"])
             if not any(normalize(term) in headline for term in theme["terms"]):
                 continue
-            if item["id"] in already_sent or item["id"] in unique or seen_topic(item, history):
+            if not item.get("source") or item["source"] == "Medio no identificado" or item["id"] in already_sent or item["id"] in unique or seen_topic(item, history):
                 continue
             unique.add(item["id"])
             stories.append(item)
