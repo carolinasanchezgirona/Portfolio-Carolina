@@ -146,13 +146,13 @@ EXISTING_AREAS = [
 ]
 for theme, (area, science) in zip(THEMES, EXISTING_AREAS):
     theme.update(area=area, science=science, priority=0)
-THEMES[0]["terms"] += ("dementia", "cognitive impairment")
+THEMES[0]["terms"] += ("dementia", "cognitive impairment", "cognitive screening", "alzheimer")
 THEMES[2]["terms"] = ("sueno", "dormir", "insomnio", "sleep", "insomnia")
 THEMES[3]["terms"] = ("ansiedad", "estres", "burnout", "anxiety", "stress")
 THEMES[4]["terms"] = ("tiktok", "instagram", "redes sociales", "social media", "autodiagnostico", "self-diagnosis")
 THEMES[5]["terms"] = ("depresion", "psychotherapy", "depression", "psicoterapia")
 THEMES[6]["terms"] = ("envejecimiento", "cognitive aging", "cognitive reserve", "reserva cognitiva")
-THEMES[7]["terms"] += ("autism",)
+THEMES[7]["terms"] += ("autism", "autistic")
 THEMES[8]["terms"] = ("pelicula", "cine", "serie", "film", "movie")
 
 # Nombre, área, búsqueda mediática, términos específicos ES/EN, búsqueda científica.
@@ -257,7 +257,7 @@ def parse_trends(xml_bytes):
 CONCEPTS = {
     "alzheimer": ("alzheimer", "demencia", "dementia", "deterioro cognitivo", "cognitive impairment"),
     "adhd": ("tdah", "adhd", "deficit de atencion", "attention deficit hyperactivity disorder"),
-    "autism": ("autismo", "autism", "autista", "espectro autista"),
+    "autism": ("autismo", "autism", "autistic", "autista", "espectro autista"),
     "sleep": ("sueno", "sleep", "insomnio", "insomnia", "dormir"),
     "memory": ("memoria", "memory", "mnemonic"),
     "socialmedia": ("redes sociales", "social media", "tiktok", "instagram"),
@@ -325,6 +325,30 @@ def parse_science(payload, now):
                            date=date, id="pmid:" + pmid, science=True, kind=kind or "tipo no indicado"))
     return result
 
+# Criterios adicionales para consultas propensas a ruido (no confundir un
+# producto, un pleito o un informe bursátil con un avance neuropsicológico).
+FOCUS = {
+    "Cerebro, sueño y atención": ("memoria", "memory", "cognit", "atencion", "attention", "cerebro", "brain", "envejecimiento", "aging", "older"),
+    "Cognición, hormonas y salud femenina": ("cognit", "memoria", "memory", "mental", "psicolog", "psycholog", "depres", "anxiety", "ansiedad", "brain", "cerebro", "sleep", "sueno"),
+    "Depresión y psicoterapia": ("depres", "psychotherapy", "psicoterapia"),
+    "Autismo en adultos": ("adult", "adulthood", "late diagnosis", "diagnostico tardio", "camouflaging", "masking", "enmascaramiento"),
+    "Envejecimiento y cognición": ("cognit", "memoria", "memory", "reserva", "reserve", "brain", "cerebro"),
+    "IA, tecnología y salud digital": ("mental", "psicolog", "psycholog", "terapia", "therapy", "cognit", "neuro"),
+}
+NOISE = ("stock market", "share price", "shares rise", "price target", "earnings report",
+         "stock price", "acciones de", "cotizacion", "stock forecast", "simply wall st", "nasdaq",
+         "buy now", "best deals", "black friday", "golden globes", "sleep tech leader")
+def relevant_story(theme, story):
+    headline = normalize(story["title"])
+    source = normalize(story.get("source", ""))
+    if any(term in headline or term in source for term in NOISE):
+        return False
+    if not any(normalize(term) in headline for term in theme["terms"]):
+        return False
+    required = FOCUS.get(theme["name"], ())
+    return not required or any(term in headline for term in required)
+
+
 def fetch_theme(theme, now):
     news, papers, successful = [], [], 0
     # Publicaciones de España y noticias en inglés, sin asumir que una señal sea viral.
@@ -358,14 +382,14 @@ def choose_diverse(candidates, history, limit=5):
         # Cubrir ciencia y actualidad, y ambas ramas cuando existan candidatos válidos.
         has_neuro = bool(used_areas & neuro_areas)
         has_other = bool(used_areas - neuro_areas)
-        has_science = any(p.get("science_only", False) for p in picks)
-        has_media = any(not p.get("science_only", False) for p in picks)
+        science_count = sum(bool(p.get("science_only", False)) for p in picks)
+        media_count = len(picks) - science_count
         remaining.sort(key=lambda c: (c["theme"].get("area") in used_areas,
-                                   (has_science and not has_media and c.get("science_only", False)) or
-                                   (not has_science and not c.get("science_only", False)),
+                                   (science_count > media_count and c.get("science_only", False)) or
+                                   (science_count <= media_count and not c.get("science_only", False)),
                                    (has_neuro and not has_other and c["theme"].get("area") in neuro_areas) or
                                    (has_other and not has_neuro and c["theme"].get("area") not in neuro_areas),
-                                   c["recent_area"], -c["score"], c["theme"]["name"]))
+                                   c["recent_area"], c["theme"]["name"] in {t["name"] for t in THEMES[:9]}, -c["score"], c["theme"]["name"]))
         pick = remaining.pop(0)
         area = pick["theme"].get("area")
         if area in used_areas:
@@ -388,7 +412,7 @@ def score_themes(news_by_theme, trends, already_sent, history=(), papers_by_them
         publishers = set()
         for item in news_by_theme.get(theme["name"], []):
             headline = normalize(item["title"])
-            if not any(normalize(term) in headline for term in theme["terms"]):
+            if not relevant_story(theme, item):
                 continue
             if not item.get("source") or item["source"] == "Medio no identificado" or item["id"] in already_sent or item["id"] in unique or seen_topic(item, history):
                 continue
@@ -399,7 +423,7 @@ def score_themes(news_by_theme, trends, already_sent, history=(), papers_by_them
         if len(stories) < 2 or len(publishers) < 2:
             stories = []
         papers = [p for p in papers_by_theme.get(theme["name"], [])
-                  if p["id"] not in already_sent and not seen_topic(p, history)]
+                  if p["id"] not in already_sent and not seen_topic(p, history) and relevant_story(theme, p)]
         if not stories and not papers:
             continue
         matched = any(

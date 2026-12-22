@@ -191,5 +191,16 @@ class TrendRadarTests(unittest.TestCase):
             self.assertTrue(report.exists())
 
 
+    def test_strict_relevance_excludes_misclassified_study_and_finance_news(self):
+        anxiety = next(t for t in radar.THEMES if t["name"] == "Ansiedad y estrés")
+        sleep = next(t for t in radar.THEMES if t["name"] == "Cerebro, sueño y atención")
+        menopause = next(t for t in radar.THEMES if t["name"] == "Cognición, hormonas y salud femenina")
+        self.assertFalse(radar.relevant_story(anxiety, {"title": "Autistic adults' experiences of pain during venipuncture."}))
+        self.assertFalse(radar.relevant_story(sleep, {"title": "ResMed (RMD), What Is Drawing Fresh Attention To The Sleep Tech Leader?", "source": "Simply Wall St"}))
+        self.assertFalse(radar.relevant_story(menopause, {"title": "New menopause clinics in medical colleges"}))
+        self.assertTrue(radar.relevant_story(menopause, {"title": "Sleep and menopause: cognition and mental health"}))
+        self.assertTrue(radar.relevant_story(sleep, {"title": "Sleep, memory and aging"}))
+
+
 if __name__ == "__main__":
     unittest.main()
