@@ -1,0 +1,20 @@
+name: Instagram editorial checks
+on:
+  push:
+    branches:
+      - feature/instagram-editorial-publisher
+    paths:
+      - 'integrations/instagram-publisher/**'
+      - '.github/workflows/instagram-editorial-check.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check integrations/instagram-publisher/worker.mjs
+      - run: node --test integrations/instagram-publisher/worker.test.mjs
