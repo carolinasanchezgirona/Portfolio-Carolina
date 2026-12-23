@@ -67,7 +67,7 @@ export default function BookingPage() {
             <legend>¿Es tu primera visita?</legend>
             <div className="patient-type-options">
               <label className="patient-type-option"><input type="radio" name="patient_type" value="new" form="booking-form" defaultChecked /><span><strong>Primera visita</strong><small>Elige un horario y deja tus datos. El encuadre y los documentos clínicos se revisan en consulta.</small></span></label>
-              <label className="patient-type-option"><input type="radio" name="patient_type" value="existing" form="booking-form" /><span><strong>Paciente existente</strong><small>Selecciona esta opción si ya has acudido a consulta. Se aplicará la política de cancelación.</small></span></label>
+              <label className="patient-type-option"><input type="radio" name="patient_type" value="existing" form="booking-form" /><span><strong>Paciente existente</strong><small>Selecciona esta opción si ya has acudido a consulta.</small></span></label>
             </div>
           </fieldset>
         </section>
@@ -118,9 +118,9 @@ export default function BookingPage() {
           </div>
           <p className="booking-terms">Al confirmar la reserva aceptas las{" "}
             <a href="#cancellation-information">condiciones de cancelación</a>.
-            Si necesitas cambiar o cancelar, avisa con al menos 24 horas; los imprevistos se valorarán individualmente.
+            Si necesitas cambiar o cancelar, avisa con al menos 24 horas. Si no acudes a la cita sin avisar, deberás abonar el importe de la sesión reservada. Los imprevistos se valorarán individualmente.
           </p>
-          <details id="cancellation-information" className="privacy-details"><summary>Ver condiciones de cancelación</summary><p>Si necesitas cancelar o cambiar la cita, avisa con al menos 24 horas de antelación. Las situaciones imprevistas se valorarán individualmente.</p></details>
+          <details id="cancellation-information" className="privacy-details"><summary>Ver condiciones de cancelación</summary><p>Si necesitas cancelar o cambiar la cita, avisa con al menos 24 horas de antelación. Si no acudes a la cita sin avisar, deberás abonar el importe de la sesión reservada. Esta condición se aplica tanto a primeras visitas como a pacientes existentes. Las situaciones imprevistas se valorarán individualmente.</p></details>
           <details className="privacy-details booking-first-visit-help"><summary>¿Es tu primera visita?</summary><p>Podrás revisar el encuadre y el consentimiento clínico con la profesional al comenzar la atención. Si tienes informes relevantes, puedes traerlos, pero no es necesario adjuntarlos para pedir cita.</p></details>
           <div id="form-message" className="form-message" role="status" aria-live="polite" />
           <button id="booking-submit" className="booking-submit" type="submit" disabled>Confirmar reserva <span aria-hidden="true">→</span></button>
@@ -130,7 +130,7 @@ export default function BookingPage() {
       <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicóloga</p><p>Consulta de Psicología Sanitaria y Neuropsicología</p><LegalLinks /></div><div><p>Arenys de Mar · Atención online</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
       <Script src="/booking.js?v=20261211-a11y" strategy="afterInteractive" />
-      <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
+      <Script src="/booking-calendar.js?v=20261223-noshow" strategy="afterInteractive" />
       <Script src="/pwa.js" strategy="afterInteractive" />
     </main>
   );

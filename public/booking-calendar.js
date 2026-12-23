@@ -33,7 +33,7 @@
       action: "TEMPLATE",
       text: ca ? "Cita amb Carolina Sánchez" : "Cita con Carolina Sánchez",
       dates: `${googleDate(data.start)}/${googleDate(data.end)}`,
-      details: ca ? `Cita professional amb Carolina Sánchez · ${data.service} · 60 minuts. Si has de canviar o anul·lar la cita, avisa amb un mínim de 24 hores d’antelació.` : `Cita profesional con Carolina Sánchez · ${data.service} · 60 minutos. Si necesitas cambiar o cancelar la cita, avisa con al menos 24 horas de antelación.`,
+      details: ca ? `Cita professional amb Carolina Sánchez · ${data.service} · 60 minuts. Si has de canviar o anul·lar la cita, avisa amb un mínim de 24 hores d’antelació. Si no assisteixes a la cita sense avisar, hauràs d’abonar l’import de la sessió reservada.` : `Cita profesional con Carolina Sánchez · ${data.service} · 60 minutos. Si necesitas cambiar o cancelar la cita, avisa con al menos 24 horas de antelación. Si no acudes a la cita sin avisar, deberás abonar el importe de la sesión reservada.`,
       ctz: "Europe/Madrid",
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;

@@ -18,7 +18,7 @@ const data:CatalanPageData={
     ],
     [
       "Informació pràctica",
-      "No es cobra en reservar. Les avaluacions completes tenen un pressupost específic. Si has de canviar o anul·lar la visita, avisa amb un mínim de 24 hores. Els imprevistos es valoren individualment."
+      "No cal pagar per avançat en reservar. Les avaluacions completes tenen un pressupost específic. Si has de canviar o anul·lar la visita, avisa amb un mínim de 24 hores. Si no assisteixes a la cita sense avisar, hauràs d’abonar l’import de la sessió reservada. Els imprevistos es valoren individualment."
     ],
     [
       "On som?",

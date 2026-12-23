@@ -66,7 +66,7 @@ export default function BookingPage() {
             <legend>És la teva primera visita?</legend>
             <div className="patient-type-options">
               <label className="patient-type-option"><input type="radio" name="patient_type" value="new" form="booking-form" defaultChecked /><span><strong>Primera visita</strong><small>Tria un horari i deixa les teves dades. L’enquadrament i els documents clínics es revisen a la consulta.</small></span></label>
-              <label className="patient-type-option"><input type="radio" name="patient_type" value="existing" form="booking-form" /><span><strong>Pacient actual</strong><small>Selecciona aquesta opció si ja has vingut a consulta. S’aplicarà la política de cancel·lació.</small></span></label>
+              <label className="patient-type-option"><input type="radio" name="patient_type" value="existing" form="booking-form" /><span><strong>Pacient actual</strong><small>Selecciona aquesta opció si ja has vingut a consulta.</small></span></label>
             </div>
           </fieldset>
         </section>
@@ -117,9 +117,9 @@ export default function BookingPage() {
           </div>
           <p className="booking-terms">En confirmar la reserva acceptes les{" "}
             <a href="#cancellation-information">condicions de cancel·lació</a>.
-            Si has de canviar o anul·lar la cita, avisa amb un mínim de 24 hores; els imprevistos es valoraran individualment.
+            Si has de canviar o anul·lar la cita, avisa amb un mínim de 24 hores. Si no assisteixes a la cita sense avisar, hauràs d’abonar l’import de la sessió reservada. Els imprevistos es valoraran individualment.
           </p>
-          <details id="cancellation-information" className="privacy-details"><summary>Veure les condicions de cancel·lació</summary><p>Si has d’anul·lar o canviar la cita, avisa amb un mínim de 24 hores d’antelació. Les situacions imprevistes es valoraran individualment.</p></details>
+          <details id="cancellation-information" className="privacy-details"><summary>Veure les condicions de cancel·lació</summary><p>Si has d’anul·lar o canviar la cita, avisa amb un mínim de 24 hores d’antelació. Si no assisteixes a la cita sense avisar, hauràs d’abonar l’import de la sessió reservada. Aquesta condició s’aplica tant a les primeres visites com als pacients actuals. Les situacions imprevistes es valoraran individualment.</p></details>
           <details className="privacy-details booking-first-visit-help"><summary>És la teva primera visita?</summary><p>Podràs revisar l’enquadrament i el consentiment clínic amb la professional en començar l’atenció. Si tens informes rellevants, els pots portar, però no cal adjuntar-los per demanar cita.</p></details>
           <div id="form-message" className="form-message" role="status" aria-live="polite" />
           <button id="booking-submit" className="booking-submit" type="submit" disabled>Confirmar reserva <span aria-hidden="true">→</span></button>
@@ -129,7 +129,7 @@ export default function BookingPage() {
       <footer className="editorial-footer booking-footer"><div className="editorial-wrap editorial-footer-inner"><div><p className="editorial-footer-brand">Carolina Sánchez | Psicòloga</p><p>Consulta de Psicologia Sanitària i Neuropsicologia</p><nav className="site-legal-links" aria-label="Informació legal"><a href="/ca/avis-legal/">Avís legal</a><a href="/ca/privacitat/">Privacitat</a><a href="/ca/galetes/">Galetes</a></nav></div><div><p>Arenys de Mar · Atenció en línia</p><p>© 2026 Carolina Sánchez Girona</p></div></div></footer>
 
       <Script src="/booking.js?v=20261211-a11y" strategy="afterInteractive" />
-      <Script src="/booking-calendar.js?v=20261211-ca" strategy="afterInteractive" />
+      <Script src="/booking-calendar.js?v=20261223-noshow" strategy="afterInteractive" />
       <Script src="/pwa.js?v=20261211-ca" strategy="afterInteractive" />
     </main>
   );

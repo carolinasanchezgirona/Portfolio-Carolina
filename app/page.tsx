@@ -366,8 +366,8 @@ export default function HomePage() {
           <div className="editorial-first-visit-copy">
             <p>La primera sesión dura 60 minutos. Hablaremos de lo que te preocupa, revisaremos los antecedentes relevantes y valoraremos los siguientes pasos. Puedes traer informes previos si dispones de ellos.</p>
             <details><summary>¿Necesito un diagnóstico o informes previos?</summary><p>No. Si tienes informes relevantes puedes traerlos; no es necesario tener un diagnóstico para solicitar una primera visita.</p></details>
-            <details><summary>¿Cuánto cuesta y cuándo se paga?</summary><p>Psicología: 60 €. Neuropsicología: 75 €. Ambas sesiones duran 60 minutos. No se cobra al reservar; las evaluaciones completas tienen presupuesto específico.</p></details>
-            <details><summary>¿Puedo cambiar mi cita?</summary><p>Si necesitas cambiarla o cancelarla, avisa con al menos 24 horas. Los imprevistos se valoran individualmente.</p></details>
+            <details><summary>¿Cuánto cuesta y cuándo se paga?</summary><p>Psicología: 60 €. Neuropsicología: 75 €. Ambas sesiones duran 60 minutos. No se requiere pago por adelantado; las evaluaciones completas tienen presupuesto específico.</p></details>
+            <details><summary>¿Puedo cambiar mi cita?</summary><p>Si necesitas cambiarla o cancelarla, avisa con al menos 24 horas. Si no acudes a la cita sin avisar, deberás abonar el importe de la sesión reservada. Los imprevistos se valoran individualmente.</p></details>
             <a className="editorial-card-link" href="/psicologa-arenys-de-mar/">Cómo llegar <Arrow /></a><p><a className="editorial-card-link" href="/primera-visita/">Guía de la primera visita, para imprimir o guardar en PDF <Arrow /></a></p>
           </div>
         </div>
