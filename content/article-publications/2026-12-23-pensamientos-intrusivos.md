@@ -34,3 +34,6 @@ La revisión SEO semanal ya fue realizada y registrada el 21/12; no se repite ni
 ## Control de publicación
 Este registro acompaña la preparación. La publicación efectiva depende del job existente de comprobación web y del flujo Cloudflare, y se comunicará solo tras verificar URL, contenido completo, imagen, metadatos, listado y destacado único.
 Revisión visual posterior en escritorio y móvil: pendiente al crear este registro. Si el navegador disponible no permite una vista móvil, se declarará expresamente pendiente en el informe final; no se afirmará verificada.
+
+## Sustitución de imagen aprobada el 23/12/2026
+Se sustituye la metáfora de la hoja de papel flotante por la fotografía editorial aprobada de una mujer que interrumpe un momento cotidiano junto a una taza de café, con expresión de desconcierto contenido. Nueva imagen: public/articulos/imagenes/pensamientos-intrusivos-pausa-cafe.webp (1600×900, 120680 bytes). Se actualiza el texto alternativo descriptivo y se conserva la declaración de origen generado con IA. Se mantiene la imagen anterior en el repositorio para recuperación; no se alteran contenido, URL del artículo, fecha original, SEO textual, servicios ni diseño. Pendiente de comprobación de despliegue y web pública.
