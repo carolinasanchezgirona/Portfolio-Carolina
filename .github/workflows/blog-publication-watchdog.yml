@@ -1,0 +1,72 @@
+name: Vigilancia editorial del blog a Telegram
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/blog-publication-watchdog.yml'
+      - 'scripts/blog-publication-watchdog.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blog-publication-watchdog.yml'
+      - 'scripts/blog-publication-watchdog.py'
+  schedule:
+    # Comprobar cada hora durante la ventana editorial; el script respeta Europe/Madrid.
+    - cron: '17 8-20 * * *'
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: Enviar una prueba identificada a Telegram
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-publication-watchdog
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/blog-publication-watchdog.py --self-test
+
+  watchdog:
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      (github.event_name != 'issue_comment' ||
+      (github.event.issue.number == 292 && github.event.comment.author_association == 'OWNER' &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.comment.body, 'WATCHDOG_BLOG_')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar el monitor antes de cualquier envío
+        run: python3 scripts/blog-publication-watchdog.py --self-test
+      - name: Verificar publicación y transmitir avisos pendientes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.CLINICAL_BACKUP_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.CLINICAL_BACKUP_TELEGRAM_CHAT_ID }}
+          SEND_TEST: ${{ inputs.test_telegram || (github.event_name == 'push' && contains(github.event.head_commit.message, '[probar-vigilancia-blog]')) }}
+        shell: bash
+        run: |
+          if [[ "$SEND_TEST" == "true" ]]; then
+            python3 scripts/blog-publication-watchdog.py --test-telegram
+          else
+            python3 scripts/blog-publication-watchdog.py
+          fi
