@@ -1,0 +1,10 @@
+# Publicación editorial de recuperación manual · 28/12/2026
+
+- Título: Cuando el dolor crónico cambia quién eres: identidad, pérdidas y bienestar psicológico.
+- Slug: `dolor-cronico-identidad-bienestar-psicologico`. Área estratégica: psicología de la salud; consulta informativa: dolor crónico e identidad. Secundarias: impacto psicológico del dolor crónico, pérdida de identidad, bienestar emocional. No se altera calendario estacional ni programación.
+- Origen: recuperación manual solicitada expresamente por Carolina del artículo diario no ejecutado. Se conserva el artículo excepcional sobre inteligencia animal del mismo día. No se simula una ejecución automática ni se crea su constancia de origen.
+- Radar #244 actualizado el 27/12/2026 a las 15:45 Europe/Madrid: señal de prensa del 22/12 sobre identidad y dolor en jóvenes, contrastada con anuncio de University of Bath (10/12, actualizado 15/12), resumen institucional de Rugg et al. (2026, DOI 10.1097/j.pain.0000000000004160; aceptación 26/10; fecha de publicación consignada 31/12), Toye et al. (2013, DOI 10.3310/hsdr01120), Williams et al. (2020, DOI 10.1002/14651858.CD007407.pub4) y NICE NG193. El artículo distingue evidencia preliminar, asociaciones, grupos de edad, límites de eficacia y alcance de recomendaciones.
+- CMS: 44 artículos previos; no hay duplicado temático. Enlace contextual y CTA a /psicologia/; enlace relacionado a /articulos/terapia-psicologica-online-eficacia/; ambos verificados en sitio público.
+- Imagen editorial propia generada con IA, escena ficticia; WebP 1440 × 810, 119246 bytes, alt y pie descriptivo, en /articulos/imagenes/dolor-cronico-identidad-bienestar.webp.
+- SEO: Dolor crónico e identidad: impacto psicológico y cómo afrontarlo. Metadescripción: ¿Sientes que el dolor crónico ha cambiado quién eres? Descubre su impacto en la identidad, las relaciones y los proyectos, y cuándo pedir apoyo psicológico.
+- Publicación prevista mediante el CMS público y el despliegue existente de Cloudflare. Confirmación pública posterior al despliegue necesaria. No se modifican otros artículos, workflows, automatizaciones, servicios ni datos clínicos.
