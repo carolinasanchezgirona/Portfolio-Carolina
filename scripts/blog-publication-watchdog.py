@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only public blog probe and private Telegram alerts; no CMS/clinical access."""
 import argparse
+import base64
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 import json
@@ -8,6 +9,7 @@ import os
 import re
 import sys
 import time
+from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -22,6 +24,8 @@ MONTHS = "enero febrero marzo abril mayo junio julio agosto septiembre octubre n
 SIGNAL = re.compile(r"WATCHDOG_BLOG_(PAUSADO|BLOQUEADO) (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)")
 ACK = "WATCHDOG_BLOG_ACK "
 ARTICLE_PATH = re.compile(r"/articulos/[a-z0-9][a-z0-9-]*/")
+SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,159}")
+RECEIPT_DIR = "content/article-publications/automation"
 
 def norm(value):
     return " ".join(value.split())
@@ -115,19 +119,56 @@ def public_get(url):
             raise ValueError("respuesta_publica_no_valida")
         return response.read(8_000_000).decode("utf-8", errors="replace")
 
-def probe_once(day, get=public_get):
-    urls = candidates(get(BLOG), day)
-    if not urls:
-        return "missing"
-    if len(urls) != 1:
-        return "duplicate"
-    return "published" if detail_ok(get(urls[0]), urls[0], day) else "unverified"
+def validate_receipt(raw, day):
+    if not isinstance(raw, dict):
+        raise ValueError("constancia_editorial_no_valida")
+    slug = raw.get("slug")
+    if (raw.get("schema") != 1 or raw.get("origin") != "daily-automation" or
+            raw.get("date") != str(day) or not isinstance(slug, str) or not SLUG.fullmatch(slug)):
+        raise ValueError("constancia_editorial_no_valida")
+    return slug
 
-def probe(day, get=public_get, sleep=time.sleep):
+def receipt_for_day(day):
+    """Read the exact receipt on main, not a possibly older workflow checkout."""
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        raise RuntimeError("credencial_github_no_disponible")
+    path = f"{RECEIPT_DIR}/{day}.json"
+    req = Request(f"https://api.github.com/repos/{REPO}/contents/{path}?ref=main",
+                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                           "User-Agent": "BlogPublicationMonitor/2.0"})
+    try:
+        with urlopen(req, timeout=20) as response:
+            payload = json.load(response)
+    except HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise RuntimeError("constancia_editorial_inaccesible") from None
+    except Exception:
+        raise RuntimeError("constancia_editorial_inaccesible") from None
+    if payload.get("type") != "file" or payload.get("encoding") != "base64" or payload.get("size", 99999) > 4096:
+        raise ValueError("constancia_editorial_no_valida")
+    raw = json.loads(base64.b64decode(payload["content"]).decode("utf-8"))
+    return validate_receipt(raw, day)
+
+def probe_once(day, get=public_get, receipt_get=receipt_for_day):
+    try:
+        slug = receipt_get(day)
+    except ValueError:
+        return "invalid_receipt"
+    urls = candidates(get(BLOG), day)
+    if not slug:
+        return "unattributed" if urls else "missing_receipt"
+    expected = ROOT + f"/articulos/{slug}/"
+    if expected not in urls:
+        return "not_visible"
+    return "published" if detail_ok(get(expected), expected, day) else "unverified"
+
+def probe(day, get=public_get, receipt_get=receipt_for_day, sleep=time.sleep):
     result = "unverified"
     for attempt in range(3):
         try:
-            result = probe_once(day, get)
+            result = probe_once(day, get, receipt_get)
         except Exception:
             result = "unverified"
         if result == "published":
@@ -222,16 +263,19 @@ def monitor(now, test_telegram=False):
     today = local.date()
     state = probe(today)
     print(f"Comprobación pública {today}: {state}")
-    daykey = f"publicacion:{today}"
+    daykey = f"automatizado:{today}"
     if state != "published":
         reasons = {
-            "missing": "no aparece un artículo con la fecha de hoy en el listado público",
-            "unverified": "no ha sido posible confirmar el listado o la página real del artículo",
-            "duplicate": "aparece más de un artículo nuevo con fecha de hoy",
+            "missing_receipt": "no se encuentra la constancia de la publicación automática ni un artículo de hoy en el listado",
+            "unattributed": "hay artículo público de hoy, pero falta la constancia del editor automático; una publicación excepcional no acredita el trabajo de la tarea diaria",
+            "invalid_receipt": "la constancia editorial automática no es válida",
+            "not_visible": "existe la constancia automática, pero su artículo concreto no aparece en el listado público",
+            "unverified": "no ha sido posible confirmar la constancia y la página pública del artículo automático",
         }
-        notify(daykey, f"ALERTA BLOG ({today}): {reasons[state]}. Se ha comprobado 3 veces. Revisa la automatización y el despliegue. No se publicará nada por duplicado.\n{BLOG}", done)
-    elif daykey in done:
-        notify(f"recuperado:{today}", f"BLOG RECUPERADO ({today}): el artículo de hoy ya está visible en la web.\n{BLOG}", done)
+        notify(daykey, f"ALERTA BLOG AUTOMÁTICO ({today}): {reasons[state]}. Tres comprobaciones. Revisa la tarea diaria, las aprobaciones pendientes y el despliegue. No se generará una publicación duplicada.\n{BLOG}", done)
+    elif daykey in done or f"publicacion:{today}" in done:
+        notify(f"recuperado-automatico:{today}", f"BLOG AUTOMÁTICO RECUPERADO ({today}): se ha verificado el artículo concreto del editor diario, además de su constancia editorial.\n{BLOG}", done)
+
 
 def self_test():
     from datetime import date
@@ -245,15 +289,33 @@ def self_test():
     assert detail_ok(detail, url, day)
     assert not detail_ok(detail.replace("2026-12-24T23:10:00Z", "2026-12-24T20:00:00Z"), url, day)
     assert not detail_ok(detail.replace("article-prose", "error"), url, day)
-    assert probe_once(day, lambda u: page if u == BLOG else detail) == "published"
-    assert probe_once(day, lambda u: page.replace("25 de diciembre", "24 de diciembre")) == "missing"
-    assert probe_once(day, lambda u: page if u == BLOG else "404") == "unverified"
-    assert probe_once(day, lambda u: page.replace("</section>", page.split('<article')[1].replace(' class=', '<article class=', 1).replace('/prueba/', '/otra/') + "</section>")) == "duplicate"
+    receipt = {"schema": 1, "origin": "daily-automation", "date": str(day), "slug": "prueba"}
+    assert validate_receipt(receipt, day) == "prueba"
+    for wrong in [dict(receipt, origin="exceptional"), dict(receipt, date="2026-12-24"), dict(receipt, slug="../privado")]:
+        try:
+            validate_receipt(wrong, day)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("constancia errónea aceptada")
+    get = lambda u: page if u == BLOG else detail
+    valid = lambda _: "prueba"
+    absent = lambda _: None
+    assert probe_once(day, get, valid) == "published"
+    assert probe_once(day, get, absent) == "unattributed"
+    assert probe_once(day, lambda u: page.replace("25 de diciembre", "24 de diciembre"), absent) == "missing_receipt"
+    assert probe_once(day, lambda u: page.replace("/prueba/", "/excepcional/"), valid) == "not_visible"
+    assert probe_once(day, lambda u: page if u == BLOG else "404", valid) == "unverified"
+    two = page.replace("</section>", page.split('<article')[1].replace(' class=', '<article class=', 1).replace('/prueba/', '/excepcional/') + "</section>")
+    assert probe_once(day, lambda u: two if u == BLOG else detail, valid) == "published"
+    def invalid(_):
+        raise ValueError()
+    assert probe_once(day, get, invalid) == "invalid_receipt"
     calls = []
     def unreliable(_):
         calls.append(1)
         raise TimeoutError()
-    assert probe(day, unreliable, lambda _: None) == "unverified" and len(calls) == 3
+    assert probe(day, unreliable, valid, lambda _: None) == "unverified" and len(calls) == 3
     marker = "WATCHDOG_BLOG_PAUSADO 2026-12-25T10:40:00Z"
     key = "pausado:2026-12-25T10:40:00Z"
     sig, done = signal_keys([{"user": {"login": OWNER}, "author_association": "OWNER", "body": marker},
@@ -269,7 +331,7 @@ def self_test():
     except RuntimeError: pass
     else: raise AssertionError("debe fallar")
     assert "new" not in done and acked == [key]
-    print("Pruebas del monitor superadas: publicación, fecha local, duplicados, reintentos, autorización y deduplicación.")
+    print("Pruebas del monitor superadas: constancia de origen, publicación excepcional, fecha local, artículo concreto, reintentos, autorización y deduplicación.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
