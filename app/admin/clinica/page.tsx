@@ -447,17 +447,17 @@ export default function AdminClinicaPage() {
 
       <dialog id="clinic-document-dialog" className="clinic-dialog clinic-small-dialog">
         <form id="clinic-document-form" className="clinic-dialog-content">
-          <div className="clinic-dialog-heading"><div><p className="clinic-eyebrow">Archivo privado</p><h2>Subir documento</h2></div><button id="clinic-document-close" className="clinic-close" type="button">×</button></div>
-          <label>Título<input id="clinic-document-title" required /></label>
+          <div className="clinic-dialog-heading"><div><p className="clinic-eyebrow">Archivo privado</p><h2>Subir documentos</h2></div><button id="clinic-document-close" className="clinic-close" type="button">×</button></div>
           <label>Categoría<select id="clinic-document-category"><option value="intervention_plan">Plan de intervención</option><option value="information_notice">Circular informativa</option><option value="relaxation_audio">Audio de relajación</option><option value="external_report">Informe externo</option><option value="referral">Derivación</option><option value="consent">Consentimiento</option><option value="test_result">Resultado de prueba</option><option value="attendance">Justificante</option><option value="other">Otro</option></select></label>
           <label>Fecha del documento<input id="clinic-document-date" type="date" /></label>
-          <label>Archivo<input id="clinic-document-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.mp3,.m4a,.wav,.ogg,.webm" required /></label>
+          <label>Archivos<input id="clinic-document-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.mp3,.m4a,.wav,.ogg,.webm" multiple required aria-describedby="clinic-document-file-help" /></label>
+          <p id="clinic-document-file-help" className="clinic-note">Cada archivo se guardará por separado con su nombre original. La categoría, fecha, notas y opción de publicación se aplicarán a todos.</p>
           <label>Notas internas (no visibles para el paciente)<textarea id="clinic-document-notes" rows={3} /></label>
           <label>Mensaje para el paciente (opcional)<textarea id="clinic-document-patient-note" rows={2} maxLength={500} placeholder="Por ejemplo: escucha el audio cuando necesites practicar la relajación." /></label>
           <label className="clinic-document-share-option"><input id="clinic-document-share" type="checkbox" /> Publicar también en «Mi espacio» de este paciente</label>
-          <p className="clinic-note">El archivo será privado salvo que actives «Publicar». Al compartirlo se enviará automáticamente un aviso neutro por correo, sin nombre del documento ni adjuntos. Si el aviso falla, podrás reintentarlo desde la ficha. PDF, Word, imágenes y audio, hasta 25 MB.</p>
-          <p id="clinic-document-message" className="clinic-message" />
-          <div className="clinic-dialog-actions"><button className="clinic-primary" type="submit">Subir documento</button></div>
+          <p className="clinic-note">Los archivos serán privados salvo que actives «Publicar». Al compartirlo se enviará automáticamente un aviso neutro por correo por cada documento, sin nombre del documento ni adjuntos. Si el aviso falla, podrás reintentarlo desde la ficha. PDF, Word, imágenes y audio, hasta 25 MB por archivo.</p>
+          <p id="clinic-document-message" className="clinic-message" role="status" aria-live="polite" />
+          <div className="clinic-dialog-actions"><button className="clinic-primary" type="submit">Subir documentos</button></div>
         </form>
       </dialog>
 
@@ -898,7 +898,7 @@ export default function AdminClinicaPage() {
       <Script src="/clinic-neuro-weekly-composer.js?v=20261010-logic-4" strategy="afterInteractive" />
       <Script src="/clinic-neuro-catalog-browser.js?v=20261010-catalog-2" strategy="afterInteractive" />
       <Script src="/clinic-import-activity.js?v=20261018-1" strategy="afterInteractive" />
-      <Script src="/admin-clinica.js?v=20261211-directory" strategy="afterInteractive" />
+      <Script src="/admin-clinica.js?v=20261220-multiple-documents" strategy="afterInteractive" />
       <Script src="/clinic-portal-email-delivery.js?v=20261203-1" strategy="afterInteractive" />
       <Script src="/admin-clinica-audit-fixes.js?v=20260915-1" strategy="afterInteractive" />
       <Script src="/clinic-readable-history.js?v=20261116-direct-edit-1" strategy="afterInteractive" />

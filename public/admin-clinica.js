@@ -83,7 +83,7 @@
     patientTimeline: $("#clinic-patient-timeline"), refreshTimeline: $("#clinic-refresh-timeline"),
     addDocument: $("#clinic-add-document"), patientDocuments: $("#clinic-patient-documents"),
     documentDialog: $("#clinic-document-dialog"), documentForm: $("#clinic-document-form"), documentClose: $("#clinic-document-close"),
-    documentTitle: $("#clinic-document-title"), documentCategory: $("#clinic-document-category"), documentDate: $("#clinic-document-date"),
+    documentCategory: $("#clinic-document-category"), documentDate: $("#clinic-document-date"),
     documentFile: $("#clinic-document-file"), documentNotes: $("#clinic-document-notes"), documentPatientNote: $("#clinic-document-patient-note"), documentShare: $("#clinic-document-share"), documentMessage: $("#clinic-document-message"),
     addScale: $("#clinic-add-scale"), patientScales: $("#clinic-patient-scales"), scaleDialog: $("#clinic-scale-dialog"),
     scaleForm: $("#clinic-scale-form"), scaleClose: $("#clinic-scale-close"), scaleInstrument: $("#clinic-scale-instrument"),
@@ -2315,55 +2315,111 @@
     ogg: "audio/ogg", webm: "audio/webm"
   };
 
+  let documentUploadActive = false;
+
   async function uploadDocument(event) {
     event.preventDefault();
-    if (!currentPatient) return;
-    const file = els.documentFile.files?.[0];
-    if (!file) throw new Error("Selecciona un archivo.");
-    if (file.size <= 0 || file.size > PATIENT_FILE_MAX_BYTES) throw new Error("El archivo debe ocupar entre 1 byte y 25 MB.");
-    const extension = file.name.split(".").pop()?.toLowerCase() || "";
-    const mime = PATIENT_FILE_MIME[extension];
-    if (!mime) throw new Error("Formato no admitido. Usa PDF, DOCX, imagen o audio MP3/M4A/WAV/OGG/WEBM.");
-    const share = Boolean(els.documentShare?.checked);
-    if (share && !window.confirm(`¿Compartir «${els.documentTitle.value.trim()}» con este paciente en Mi espacio? Revisa que el archivo no contiene información destinada a otra persona.`)) return;
-    els.documentMessage.textContent = "Subiendo archivo privado…";
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-140);
-    const path = `${currentPatient.id}/${crypto.randomUUID()}-${safeName}`;
-    const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/clinical-documents/${path}`, {
-      method: "POST",
-      headers: { apikey: KEY, Authorization: `Bearer ${session.access_token}`, "Content-Type": mime, "x-upsert": "false" },
-      body: file
+    if (documentUploadActive || !currentPatient) return;
+    const patientId = currentPatient.id;
+    const files = Array.from(els.documentFile.files || []);
+    if (!files.length) throw new Error("Selecciona al menos un archivo.");
+    const entries = files.map(file => {
+      if (file.size <= 0 || file.size > PATIENT_FILE_MAX_BYTES) throw new Error(`«${file.name}»: debe ocupar entre 1 byte y 25 MB.`);
+      const extension = file.name.split(".").pop()?.toLowerCase() || "";
+      const mime = PATIENT_FILE_MIME[extension];
+      if (!mime) throw new Error(`«${file.name}»: formato no admitido. Usa PDF, DOCX, imagen o audio MP3/M4A/WAV/OGG/WEBM.`);
+      return { file, mime };
     });
-    if (!upload.ok) throw new Error((await upload.json().catch(() => ({}))).message || "No se ha podido subir el archivo.");
+    const share = Boolean(els.documentShare?.checked);
+    const metadata = {
+      patient_id: patientId,
+      category: els.documentCategory.value,
+      document_date: els.documentDate.value || null,
+      notes: els.documentNotes.value.trim() || null,
+      patient_note: els.documentPatientNote.value.trim() || null
+    };
+    if (share && !window.confirm(`¿Compartir ${files.length === 1 ? "este documento" : "estos " + files.length + " documentos"} con este paciente en Mi espacio? Se enviará un aviso por archivo. Revisa que todos pertenecen a este paciente.\n\n${files.map(file => file.name).join("\n")}`)) return;
+
+    documentUploadActive = true;
+    const controls = Array.from(els.documentForm.querySelectorAll("input, select, textarea, button")).filter(control => !control.disabled);
+    controls.forEach(control => { control.disabled = true; });
+    const saved = [];
+    const failed = [];
     try {
-      const rows = await rest("clinical_documents?select=*", {
-        method: "POST",
-        headers: { Prefer: "return=representation" },
-        body: JSON.stringify({
-          patient_id: currentPatient.id,
-          category: els.documentCategory.value,
-          title: els.documentTitle.value.trim(),
-          file_path: path,
-          file_name: file.name,
-          mime_type: mime,
-          file_size: file.size,
-          document_date: els.documentDate.value || null,
-          notes: els.documentNotes.value.trim() || null,
-          patient_note: els.documentPatientNote.value.trim() || null,
-          shared_at: share ? new Date().toISOString() : null
-        })
-      });
-      if (!rows?.[0]) throw new Error("No se pudo registrar el archivo.");
-      clinicalDocuments.unshift(rows[0]);
-    } catch (error) {
-      await fetch(`${SUPABASE_URL}/storage/v1/object/clinical-documents/${path}`, { method: "DELETE", headers: authHeaders() });
-      throw error;
+      for (const [index, { file, mime }] of entries.entries()) {
+        els.documentMessage.textContent = `Subiendo documento ${index + 1} de ${files.length}: ${file.name}…`;
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-140);
+        const path = `${patientId}/${crypto.randomUUID()}-${safeName}`;
+        try {
+          const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/clinical-documents/${path}`, {
+            method: "POST",
+            headers: { apikey: KEY, Authorization: `Bearer ${session.access_token}`, "Content-Type": mime, "x-upsert": "false" },
+            body: file
+          });
+          if (!upload.ok) throw new Error((await upload.json().catch(() => ({}))).message || "No se ha podido subir el archivo.");
+          let rows;
+          try {
+            rows = await rest("clinical_documents?select=*", {
+              method: "POST",
+              headers: { Prefer: "return=representation" },
+              body: JSON.stringify({
+                ...metadata,
+                title: file.name,
+                file_path: path,
+                file_name: file.name,
+                mime_type: mime,
+                file_size: file.size,
+                shared_at: share ? new Date().toISOString() : null
+              })
+            });
+            if (!rows?.[0]?.id) throw new Error("No se pudo confirmar el registro del archivo.");
+          } catch (error) {
+            // Reconcile an ambiguous POST before deleting its private object:
+            // a network failure can occur after the database has committed.
+            let existing;
+            try {
+              existing = await rest("clinical_documents?patient_id=eq." + encodeURIComponent(patientId) +
+                "&file_path=eq." + encodeURIComponent(path) + "&select=*");
+            } catch {
+              throw new Error("No se pudo confirmar el registro. Comprueba la ficha antes de volver a seleccionarlo.");
+            }
+            if (Array.isArray(existing) && existing.length === 1 && existing[0]?.id) {
+              rows = existing;
+            } else if (Array.isArray(existing) && existing.length === 0) {
+              const cleanup = await fetch(`${SUPABASE_URL}/storage/v1/object/clinical-documents/${path}`, { method: "DELETE", headers: authHeaders() }).catch(() => null);
+              if (!cleanup || (!cleanup.ok && cleanup.status !== 404)) throw new Error("No se pudo registrar ni confirmar la retirada del archivo privado. Contacta con soporte.");
+              throw new Error("No se pudo registrar el archivo; se ha retirado del almacenamiento.");
+            } else {
+              throw new Error("No se pudo confirmar el registro. Comprueba la ficha antes de volver a seleccionarlo.");
+            }
+          }
+          clinicalDocuments.unshift(rows[0]);
+          saved.push(rows[0]);
+        } catch (error) {
+          failed.push(`«${file.name}»: ${error.message || "No se pudo guardar."}`);
+        }
+      }
+
+      if (currentPatient?.id === patientId) {
+        renderDocuments(currentPatient);
+        renderTimeline(currentPatient);
+      }
+      for (const doc of saved) {
+        if (share) await sendClinicalFileNotice(doc.id);
+      }
+      const result = `${saved.length} de ${files.length} documentos guardados` +
+        (share ? " en Mi espacio y la historia clínica. Consulta el estado de cada aviso en la ficha." : " solo en la historia clínica.");
+      if (currentPatient?.id === patientId) els.patientMessage.textContent = result;
+      els.documentFile.value = "";
+      if (failed.length) {
+        els.documentMessage.textContent = `${result} No confirmados (${failed.length}): ${failed.join(" · ")}. Comprueba la ficha y selecciona únicamente los archivos pendientes para evitar duplicados.`;
+      } else {
+        els.documentDialog.close();
+      }
+    } finally {
+      controls.forEach(control => { control.disabled = false; });
+      documentUploadActive = false;
     }
-    renderDocuments(currentPatient);
-    renderTimeline(currentPatient);
-    els.documentDialog.close();
-    if (share) await sendClinicalFileNotice(clinicalDocuments[0].id);
-    else els.patientMessage.textContent = "Archivo guardado solo en la historia clínica.";
   }
   function renderScales(patient) {
     els.patientScales.replaceChildren();
@@ -3360,13 +3416,14 @@
     const patientUnsaved = !els.patientDialog.hidden && patientFormBaseline && patientFormSnapshot() !== patientFormBaseline;
     const reportUnsaved = els.reportDialog.open && (reportDirty || reportSaveActive);
     const sessionUnsaved = els.sessionDialog.open && (sessionSaveActive || sessionFormBaseline && sessionFormSnapshot() !== sessionFormBaseline);
-    if (patientUnsaved || reportUnsaved || sessionUnsaved) { event.preventDefault(); event.returnValue = ""; }
+    if (patientUnsaved || reportUnsaved || sessionUnsaved || documentUploadActive) { event.preventDefault(); event.returnValue = ""; }
   });
   els.sessionClose.addEventListener("click", () => closeSessionEditor());
   els.sessionDialog.addEventListener("cancel", event => { event.preventDefault(); closeSessionEditor(); });
   els.refreshTimeline.addEventListener("click", () => currentPatient && renderTimeline(currentPatient));
   els.addDocument.addEventListener("click", () => { if (!currentPatient) return; els.documentForm.reset(); els.documentDate.value = todayKey(); els.documentMessage.textContent = ""; els.documentDialog.showModal(); });
-  els.documentClose.addEventListener("click", () => els.documentDialog.close());
+  els.documentClose.addEventListener("click", () => { if (!documentUploadActive) els.documentDialog.close(); });
+  els.documentDialog.addEventListener("cancel", event => { if (documentUploadActive) event.preventDefault(); });
   els.documentForm.addEventListener("submit", (event) => uploadDocument(event).catch((error) => { els.documentMessage.textContent = error.message; }));
   els.addScale.addEventListener("click", () => { if (!currentPatient) return; els.scaleForm.reset(); els.scaleDate.value = todayKey(); els.scaleMessage.textContent = ""; els.scaleDialog.showModal(); });
   els.scaleClose.addEventListener("click", () => els.scaleDialog.close());
@@ -3400,7 +3457,6 @@
     if (!currentPatient) return;
     if (!closeReportEditor()) return;
     els.documentForm.reset();
-    els.documentTitle.value = reportTypeLabel(els.reportType.value) + " · Word revisado";
     els.documentCategory.value = "other";
     els.documentDate.value = todayKey();
     els.documentNotes.value = "Versión Word revisada externamente. Comprobar identificación, contenido clínico y estado de firma antes de su uso.";
@@ -3782,7 +3838,7 @@
     persistClinicalSession("approved").catch((error) => { els.sessionMessage.textContent = error.message; });
   });
   [els.newPatientDialog, els.exerciseDialog, els.documentDialog, els.scaleDialog].filter(Boolean).forEach((dialog) => dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog && !(dialog === els.documentDialog && documentUploadActive)) dialog.close();
   }));
 
   (async function init() {

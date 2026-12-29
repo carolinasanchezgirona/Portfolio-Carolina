@@ -40,7 +40,7 @@ test("only one sender can claim a given share publication", () => {
 
 test("automatic notices only follow explicit publication and failures leave the file shared", () => {
   assert.match(admin, /if \(share\) await sendClinicalFileNotice\(doc\.id\)/);
-  assert.match(admin, /if \(share\) await sendClinicalFileNotice\(clinicalDocuments\[0\]\.id\)/);
+  assert.match(admin, /for \(const doc of saved\) \{\s*if \(share\) await sendClinicalFileNotice\(doc\.id\)/);
   assert.match(admin, /notice\?\.status === "failed" \? "Reintentar aviso"/);
   assert.match(admin, /document_id: docId, retry/);
   assert.match(admin, /clinical_document_email_notices\?select=/);
