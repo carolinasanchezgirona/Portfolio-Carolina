@@ -30,7 +30,27 @@ export const provinces:Record<string,string[]> = {
  Madrid:["Madrid"],Murcia:["Murcia"],Navarra:["Navarra"],"País Vasco":["Álava","Bizkaia","Gipuzkoa"],
  "La Rioja":["La Rioja"],Ceuta:[],Melilla:[]
 };
-export const catalog = (entries as Resource[]).filter(e=>!e.suspended).map(e=>({
+// Fail the static export instead of publishing malformed or contradictory records.
+function checked(resources:Resource[]){
+ const seen=new Set<string>();
+ const validDate=(date:string)=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date;
+ for(const e of resources){
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)||seen.has(e.slug)) throw Error("Slug no válido o repetido: "+e.slug);
+  seen.add(e.slug);
+  if(e.suspended)continue;
+  const fail=(field:string)=>{throw Error("Directorio: "+e.slug+" · "+field)};
+  if(!e.org.trim()||new URL(e.url).protocol!=="https:")fail("fuente");
+  if(!validDate(e.reviewed)||(e.end&&!validDate(e.end))||(e.start&&!validDate(e.start))||(e.start&&e.end&&e.end<e.start))fail("fechas");
+  if(!e.categories.length||e.categories.some(i=>!categories[0][i])||!e.profiles||[...e.profiles].some(c=>!codes.includes(c))||![0,1,2,3].includes(e.group))fail("clasificación");
+  for(const field of [e.title,e.body,e.step,e.price,e.access,e.documents,e.outcome,e.deadline,e.appeal,e.requirements]){
+   if(field!==undefined&&(field.length!==2||field.some(v=>!v.trim())))fail("traducción");
+  }
+  if(e.region&&!provinces[e.region]||e.region&&e.province&&!provinces[e.region].includes(e.province)||e.area===3&&(e.region||e.province||e.town||e.county))fail("territorio");
+  if((e.lat==null)!==(e.lon==null)||e.lat!=null&&Math.abs(e.lat)>90||e.lon!=null&&Math.abs(e.lon)>180)fail("coordenadas");
+ }
+ return resources.filter(e=>!e.suspended);
+}
+export const catalog = checked(entries as Resource[]).map(e=>({
  ...e,region:e.region??(e.area===3?"":e.area===4?"Madrid":"Cataluña"),
  province:e.province??(e.area<=1?"Barcelona":e.area===4?"Madrid":""),
  county:e.county??(e.area===0?"Maresme":"")
@@ -60,9 +80,12 @@ export function distance(a:number,b:number,e:Item){
  const r=Math.PI/180;
  return 12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((e.lat-a)*r/2)**2+Math.cos(a*r)*Math.cos(e.lat*r)*Math.sin((e.lon-b)*r/2)**2)));
 }
-export function route(profile:string,region:string,age:string,status:string,today:string){
+export function route(profile:string,region:string,age:string,status:string,today:string,place={province:"",county:"",town:""}){
  const order=[status==="new"?(region==="Cataluña"?"dependencia-catalunya":region==="Madrid"?"dependencia-madrid":"dependencia-espana"):status==="done"?"pia":"",profile==="i"?"apoyo-escolar":profile==="s"?"salud-mental":profile==="v"?"ingreso-minimo-vital":""];
- return catalog.filter(e=>(!e.region||e.region===region)&&(!e.age||e.age===age||(e.age==="senior"&&age==="over80"))&&e.profiles.includes(profile)&&!e.town&&!e.county&&(!e.province||e.region===e.province)
+ return catalog.filter(e=>(!e.region||e.region===region)&&(!e.age||e.age===age||(e.age==="senior"&&age==="over80"))&&e.profiles.includes(profile)
+ &&(!e.town||e.town===place.town)
+ &&(!e.county||e.county===place.county||catalog.some(x=>x.town===place.town&&x.county===e.county&&x.region===region))
+ &&(!e.province||e.region===e.province||e.province===place.province||catalog.some(x=>x.region===region&&x.province===e.province&&((place.county&&x.county===place.county)||(place.town&&x.town===place.town))))
  &&(!e.end||e.end>=today)&&(!e.start||e.start<=today)
  &&(!e.slug.startsWith("dependencia-")||order.includes(e.slug))
  &&(!["pia","cuidados-familiares","pev","convenio-cuidadores"].includes(e.slug)||status==="done"))
