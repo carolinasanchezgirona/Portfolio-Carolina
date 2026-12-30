@@ -54,12 +54,13 @@ const serviceGroups = [
   ]},
   { label: "Servicios especializados", links: [
     {href:"/consultoria-neuropsicologica-juridica/",label:"Consultoría neuropsicológica"},
+    {href:"/orientacion-sociosanitaria/",label:"Orientación sociosanitaria"},
     {href:"/residencias/",label:"Residencias y centros"},
     {href:"/profesionales-y-centros/",label:"Colaboración profesional"},
   ]},
 ];
 const servicePaths = serviceGroups.flatMap(group => group.links.map(link => link.href));
-const esPaths:Record<string,string> = {"/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/","/ca/avaluacio-tdah-adults/":"/evaluacion-tdah-adultos/","/ca/avaluacio-tea-adults/":"/evaluacion-tea-adultos/","/ca/avaluacio-altes-capacitats-adults/":"/evaluacion-altas-capacidades-adultos/","/ca/avaluacio-dislexia/":"/evaluacion-dislexia/","/ca/problemes-de-memoria/":"/problemas-de-memoria/","/ca/rehabilitacio-neuropsicologica/":"/rehabilitacion-neuropsicologica/","/ca/tarifes-avaluacions/":"/tarifas-evaluaciones/","/ca/ansietat/":"/ansiedad/","/ca/rumiacio/":"/rumiacion-y-pensamientos-repetitivos/","/ca/atacs-de-panic/":"/ataques-de-panico/","/ca/depressio/":"/depresion/","/ca/dol/":"/duelo/","/ca/ruptures-de-parella/":"/rupturas-de-pareja/","/ca/limits-i-relacions/":"/limites-y-relaciones-dificiles/","/ca/autoestima/":"/autoestima-y-autocritica/","/ca/perfeccionisme/":"/perfeccionismo-y-autoexigencia/","/ca/estres/":"/estres-y-sobrecarga/","/ca/insomni/":"/insomnio-y-dificultades-para-dormir/","/ca/canvis-vitals/":"/cambios-vitales-y-adaptacion/","/ca/ansietat-social/":"/ansiedad-social-y-miedo-al-ridiculo/","/ca/toc/":"/toc-obsesiones-y-compulsiones/","/ca/trauma-psicologic/":"/trauma-psicologico-y-estres-postraumatico/","/ca/avis-legal/":"/aviso-legal/","/ca/privacitat/":"/privacidad/","/ca/galetes/":"/cookies/"};
+const esPaths:Record<string,string> = {"/ca/orientacio-sociosanitaria/":"/orientacion-sociosanitaria/","/ca/":"/","/ca/psicologia/":"/psicologia/","/ca/neuropsicologia/":"/neuropsicologia/","/ca/avaluacio-neuropsicologica/":"/evaluacion-neuropsicologica/","/ca/familiars-i-cuidadors/":"/familiares-y-cuidadores-de-personas-con-demencia/","/ca/primera-visita/":"/primera-visita/","/ca/avaluacio-tdah-adults/":"/evaluacion-tdah-adultos/","/ca/avaluacio-tea-adults/":"/evaluacion-tea-adultos/","/ca/avaluacio-altes-capacitats-adults/":"/evaluacion-altas-capacidades-adultos/","/ca/avaluacio-dislexia/":"/evaluacion-dislexia/","/ca/problemes-de-memoria/":"/problemas-de-memoria/","/ca/rehabilitacio-neuropsicologica/":"/rehabilitacion-neuropsicologica/","/ca/tarifes-avaluacions/":"/tarifas-evaluaciones/","/ca/ansietat/":"/ansiedad/","/ca/rumiacio/":"/rumiacion-y-pensamientos-repetitivos/","/ca/atacs-de-panic/":"/ataques-de-panico/","/ca/depressio/":"/depresion/","/ca/dol/":"/duelo/","/ca/ruptures-de-parella/":"/rupturas-de-pareja/","/ca/limits-i-relacions/":"/limites-y-relaciones-dificiles/","/ca/autoestima/":"/autoestima-y-autocritica/","/ca/perfeccionisme/":"/perfeccionismo-y-autoexigencia/","/ca/estres/":"/estres-y-sobrecarga/","/ca/insomni/":"/insomnio-y-dificultades-para-dormir/","/ca/canvis-vitals/":"/cambios-vitales-y-adaptacion/","/ca/ansietat-social/":"/ansiedad-social-y-miedo-al-ridiculo/","/ca/toc/":"/toc-obsesiones-y-compulsiones/","/ca/trauma-psicologic/":"/trauma-psicologico-y-estres-postraumatico/","/ca/avis-legal/":"/aviso-legal/","/ca/privacitat/":"/privacidad/","/ca/galetes/":"/cookies/"};
 const caPaths:Record<string,string> = Object.fromEntries(Object.entries(esPaths).map(([ca,es])=>[es,ca]));
 
 function ChevronIcon() {
@@ -184,6 +185,7 @@ function SiteFooter() {
           <a href="/primera-visita/">Guía de primera visita</a>
           <a href="/profesionales-y-centros/">Profesionales y centros</a>
           <a href="/ca/" lang="ca">Informació en català</a>
+          <a href="/orientacion-sociosanitaria/">Orientación sociosanitaria</a>
           <a href="/recursos/">Recursos y materiales</a>
           <a href="/articulos/">Blog</a>
           <a href="/mi-espacio/">Mi espacio</a>
@@ -276,7 +278,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   if (pathname === "/ca/cita" || pathname === "/ca/cita/") return <>{children}</>;
 
   if (catalan) {
-    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"],["Tarifes","/ca/tarifes-avaluacions/"]];
+    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Orientació","/ca/orientacio-sociosanitaria/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"],["Tarifes","/ca/tarifes-avaluacions/"]];
     const current=pathname.endsWith("/")?pathname:pathname+"/";
     return <div lang="ca" className="editorial-site global-shell catalan-shell">
       <a className="skip-link" href="#contenido-principal">Ves al contingut principal</a>

@@ -55,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/estimulacion-cognitiva/`, lastModified: staticLastModified, changeFrequency: "monthly", priority: 0.84 },
     { url: `${base}/familiares-y-cuidadores-de-personas-con-demencia/`, lastModified: seoUpdateLastModified, changeFrequency: "monthly", priority: 0.84 },
     { url: `${base}/articulos/`, lastModified: new Date("2026-10-27T00:00:00+01:00"), changeFrequency: "weekly", priority: 0.88 },
+    { url: `${base}/orientacion-sociosanitaria/`, lastModified: new Date("2026-12-30"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/ca/orientacio-sociosanitaria/`, lastModified: new Date("2026-12-30"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/recursos/`, lastModified: staticLastModified, changeFrequency: "weekly", priority: 0.78 },
     { url: `${base}/recursos/cuadernos-estimulacion-cognitiva/`, lastModified: new Date("2026-10-11T12:00:00+02:00"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/recursos/cuadernos-estimulacion-cognitiva/muestra/`, lastModified: new Date("2026-10-11T12:00:00+02:00"), changeFrequency: "monthly", priority: 0.74 },
