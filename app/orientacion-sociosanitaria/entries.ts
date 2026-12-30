@@ -14,7 +14,19 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://web.gencat.cat/es/ciutadania/societat-families-inclusio/dependencia/prestacio-cuidador",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "cuidados-familiares",
+    "categories": [
+      0,
+      1,
+      15
+    ],
+    "profiles": "mdcg",
+    "step": [
+      "Pide revisar el PIA con trabajo social y concreta quién cuidará, horarios y descansos.",
+      "Demana revisar el PIA amb treball social i concreta qui cuidarà, horaris i descansos."
+    ],
+    "owner": "public"
   },
   {
     "group": 0,
@@ -31,7 +43,17 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://imv.seg-social.es/",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "ingreso-minimo-vital",
+    "categories": [
+      0
+    ],
+    "profiles": "v",
+    "step": [
+      "Anota quién convive contigo, ingresos y cambios de domicilio. Guarda el código de seguimiento de la solicitud.",
+      "Anota qui conviu amb tu, ingressos i canvis de domicili. Desa el codi de seguiment de la sol·licitud."
+    ],
+    "owner": "public"
   },
   {
     "group": 0,
@@ -48,7 +70,21 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://web.gencat.cat/ca/ciutadania/educacio-formacio/ajuts-nese",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "nese",
+    "categories": [
+      0,
+      8,
+      11
+    ],
+    "profiles": "i",
+    "step": [
+      "Guarda la resolución anterior y pide a orientación que identifique los informes que conviene actualizar.",
+      "Desa la resolució anterior i demana a orientació que identifiqui els informes que cal actualitzar."
+    ],
+    "end": "2026-09-10",
+    "age": "child",
+    "owner": "public"
   },
   {
     "group": 1,
@@ -65,7 +101,18 @@ export const entries = [
     ],
     "phone": "93 792 22 64",
     "url": "https://arenysdemar.cat/document.php?id=21053",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "sad-arenys",
+    "categories": [
+      5
+    ],
+    "profiles": "mdgch",
+    "step": [
+      "Enumera las tareas que no puedes realizar y qué días queda el domicilio sin apoyo. Pregunta por horas y copago.",
+      "Enumera les tasques que no pots fer i quins dies queda el domicili sense suport. Pregunta per hores i copagament."
+    ],
+    "town": "Arenys de Mar",
+    "owner": "public"
   },
   {
     "group": 1,
@@ -82,7 +129,19 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://xtec.gencat.cat/ca/serveis/sez/eap/",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "eap",
+    "categories": [
+      8,
+      11
+    ],
+    "profiles": "i",
+    "step": [
+      "Lleva ejemplos de tareas y acuerda medidas, responsable y fecha de seguimiento con el centro.",
+      "Porta exemples de tasques i acorda mesures, responsable i data de seguiment amb el centre."
+    ],
+    "age": "child",
+    "owner": "public"
   },
   {
     "group": 1,
@@ -99,7 +158,19 @@ export const entries = [
     ],
     "phone": "934 022 586",
     "url": "https://www.diba.cat/es/web/respir/respir-residencial-per-a-gent-gran",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "respir",
+    "categories": [
+      3,
+      15
+    ],
+    "profiles": "mcg",
+    "step": [
+      "Prepara fechas alternativas, pautas de apoyo y necesidades de movilidad. Confirma la reserva antes de organizar el traslado.",
+      "Prepara dates alternatives, pautes de suport i necessitats de mobilitat. Confirma la reserva abans d’organitzar el trasllat."
+    ],
+    "age": "senior",
+    "owner": "public"
   },
   {
     "group": 1,
@@ -116,7 +187,18 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://web.gencat.cat/ca/entitats/serveis-tramits/serveis-socials/cercador-reses",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "reses",
+    "categories": [
+      3,
+      4
+    ],
+    "profiles": "mdgcs",
+    "step": [
+      "Comprueba el número de registro y pregunta por separado por plazas concertadas y privadas.",
+      "Comprova el número de registre i pregunta per separat per places concertades i privades."
+    ],
+    "owner": "public"
   },
   {
     "group": 2,
@@ -132,8 +214,42 @@ export const entries = [
       "Si necessites ajuda d’una altra persona en activitats quotidianes, tria la sol·licitud inicial o la revisió del grau. Prepara exemples de les tasques en què necessites ajuda i amb quina freqüència."
     ],
     "phone": "",
-    "url": "https://web.gencat.cat/ca/seu-electronica/tramitacio/8821-reconeixement-de-la-situacio-de-dependencia",
-    "reviewed": "2026-12-30"
+    "url": "https://web.gencat.cat/ca/seu-electronica/tramitacio/8821-reconeixement-de-la-situacio-de-dependencia/mod/1",
+    "reviewed": "2026-12-30",
+    "slug": "dependencia-catalunya",
+    "categories": [
+      1
+    ],
+    "profiles": "mdsgcih",
+    "step": [
+      "Elige solicitud inicial o revisión, presenta el formulario y guarda el resguardo. El SEVAD contactará para acordar la valoración. Anota qué ayuda necesitas para vestirte, comer o desplazarte.",
+      "Tria sol·licitud inicial o revisió, presenta el formulari i desa el resguard. El SEVAD contactarà per acordar la valoració. Anota quin suport necessites per vestir-te, menjar o desplaçar-te."
+    ],
+    "requirements": [
+      "Empadronamiento en Cataluña al solicitar. Revisa la residencia legal exigida y las reglas específicas para menores de cinco años.",
+      "Empadronament a Catalunya en sol·licitar-ho. Revisa la residència legal exigida i les regles específiques per a menors de cinc anys."
+    ],
+    "documents": [
+      "No necesitas pedir un informe al CAP. Adjunta los informes privados de los últimos dos años ausentes de la historia clínica. Comprueba en el formulario si necesitas acreditar representación o aportar el padrón histórico.",
+      "No cal demanar un informe al CAP. Adjunta els informes privats dels últims dos anys absents de la història clínica. Comprova al formulari si cal acreditar representació o aportar el padró històric."
+    ],
+    "price": [
+      "El trámite es gratuito. La aportación a cada servicio se determina aparte.",
+      "El tràmit és gratuït. L’aportació a cada servei es determina a part."
+    ],
+    "deadline": [
+      "La Generalitat estima unos tres meses hasta la resolución del grado y, habitualmente, otros tres para el PIA. La espera puede prolongarse.",
+      "La Generalitat estima uns tres mesos fins a la resolució del grau i, habitualment, tres més per al PIA. L’espera es pot allargar."
+    ],
+    "outcome": [
+      "Si se reconoce la dependencia, prepara con servicios sociales tus preferencias de atención.",
+      "Si es reconeix la dependència, prepara amb serveis socials les preferències d’atenció."
+    ],
+    "appeal": [
+      "La Generalitat indica 30 días desde la recepción de la resolución para presentar reclamación previa. Conserva la notificación y verifica el cómputo y el canal indicados en ella.",
+      "La Generalitat indica 30 dies des de la recepció de la resolució per presentar reclamació prèvia. Conserva la notificació i comprova el còmput i el canal indicats."
+    ],
+    "owner": "public"
   },
   {
     "group": 2,
@@ -150,7 +266,17 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://web.gencat.cat/ca/seu-electronica/tramitacio/8726-reconeixement-i-revisio-del-grau-de-discapacitat",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "discapacidad-catalunya",
+    "categories": [
+      2
+    ],
+    "profiles": "mdsigh",
+    "step": [
+      "Ordena informes por fecha, añade ejemplos de barreras y conserva la citación y la resolución.",
+      "Ordena informes per data, afegeix exemples de barreres i conserva la citació i la resolució."
+    ],
+    "owner": "public"
   },
   {
     "group": 3,
@@ -167,7 +293,19 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://www.salutmental.org/serveis-a-les-persones/acompanyament/espai-situat/",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "espai-situat",
+    "categories": [
+      7,
+      9,
+      15
+    ],
+    "profiles": "sc",
+    "step": [
+      "Anota si buscas orientación propia, familiar o un grupo y confirma el horario del punto de atención.",
+      "Anota si busques orientació pròpia, familiar o un grup i confirma l’horari del punt d’atenció."
+    ],
+    "owner": "social"
   },
   {
     "group": 3,
@@ -184,7 +322,18 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://www.autismecatalunya.com/entitats-federades/",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "autismo",
+    "categories": [
+      8,
+      9
+    ],
+    "profiles": "ic",
+    "step": [
+      "Pregunta por edades atendidas, modalidad de apoyo y condiciones para participar sin asociarse.",
+      "Pregunta per edats ateses, modalitat de suport i condicions per participar sense associar-se."
+    ],
+    "owner": "social"
   },
   {
     "group": 0,
@@ -201,7 +350,19 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://imserso.es/es/web/sede-electronica/procedimiento-servicios/detalle/-/asset_publisher/Clv43EZRrpqn/content/pnc-de-invalidez/20123?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_Clv43EZRrpqn_assetEntryId=122959&redirect=%2Fprocedimientos-servicios%2Fprestaciones",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "pnc-incapacidad",
+    "categories": [
+      0,
+      2
+    ],
+    "profiles": "dv",
+    "step": [
+      "Reúne la resolución del grado y datos de convivencia e ingresos. Localiza al gestor de tu comunidad antes de registrar la petición.",
+      "Reuneix la resolució del grau i dades de convivència i ingressos. Localitza el gestor de la comunitat abans de registrar la petició."
+    ],
+    "age": "adult",
+    "owner": "public"
   },
   {
     "group": 3,
@@ -218,7 +379,19 @@ export const entries = [
     ],
     "phone": "937 963 200",
     "url": "https://www.fafac.cat/afa-maresme/",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "afa-maresme",
+    "categories": [
+      9,
+      15
+    ],
+    "profiles": "mcg",
+    "step": [
+      "Pregunta por la acogida familiar, grupos disponibles y apoyo durante la espera.",
+      "Pregunta per l’acollida familiar, grups disponibles i suport durant l’espera."
+    ],
+    "town": "Mataró",
+    "owner": "social"
   },
   {
     "group": 1,
@@ -235,7 +408,19 @@ export const entries = [
     ],
     "phone": "93 792 22 64",
     "url": "https://arenysdemar.cat/document.php?id=21054",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "teleasistencia-arenys",
+    "categories": [
+      5
+    ],
+    "profiles": "g",
+    "step": [
+      "Prepara contactos de apoyo, consulta cómo se accede a la vivienda y pide una prueba del dispositivo.",
+      "Prepara contactes de suport, consulta com s’accedeix a l’habitatge i demana una prova del dispositiu."
+    ],
+    "town": "Arenys de Mar",
+    "age": "over80",
+    "owner": "public"
   },
   {
     "group": 1,
@@ -252,7 +437,17 @@ export const entries = [
     ],
     "phone": "93 741 16 16",
     "url": "https://www.ccmaresme.cat/contacte-servei-de-transport-adaptat/",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "transporte-maresme",
+    "categories": [
+      13
+    ],
+    "profiles": "mdgh",
+    "step": [
+      "Concreta frecuencia, horarios, acompañamiento y dimensiones de la silla antes de reservar.",
+      "Concreta freqüència, horaris, acompanyament i dimensions de la cadira abans de reservar."
+    ],
+    "owner": "public"
   },
   {
     "group": 0,
@@ -269,7 +464,21 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://web.gencat.cat/es/ciutadania/societat-families-inclusio/dependencia/reconeixement/ajuts-serveis",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "pev",
+    "categories": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "profiles": "mdgc",
+    "step": [
+      "Lleva presupuesto del servicio y resolución del PIA. Confirma la compatibilidad antes de contratar.",
+      "Porta pressupost del servei i resolució del PIA. Confirma la compatibilitat abans de contractar."
+    ],
+    "owner": "public"
   },
   {
     "group": 2,
@@ -286,7 +495,17 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://web.gencat.cat/ca/seu-electronica/tramitacio/distributive-tramit/8965-targeta-de-la-discapacitat",
-    "reviewed": "2026-12-30"
+    "reviewed": "2026-12-30",
+    "slug": "tarjeta-discapacidad",
+    "categories": [
+      2
+    ],
+    "profiles": "d",
+    "step": [
+      "Localiza la resolución y verifica los datos personales y la dirección de entrega.",
+      "Localitza la resolució i verifica les dades personals i l’adreça de lliurament."
+    ],
+    "owner": "public"
   },
   {
     "group": 2,
@@ -303,6 +522,444 @@ export const entries = [
     ],
     "phone": "",
     "url": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/Afiliacion/10547/51635?changeLanguage=es",
+    "reviewed": "2026-12-30",
+    "slug": "convenio-cuidadores",
+    "categories": [
+      15,
+      10
+    ],
+    "profiles": "c",
+    "step": [
+      "Reúne la resolución y consulta a la Tesorería cómo afecta tu situación de alta antes de firmar.",
+      "Reuneix la resolució i consulta a la Tresoreria com afecta la teva situació d’alta abans de signar."
+    ],
+    "owner": "public"
+  },
+  {
+    "slug": "dependencia-espana",
+    "group": 2,
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "area": 3,
+    "tags": "",
+    "org": "Imserso",
+    "title": [
+      "Dependencia · Dónde solicitar la valoración",
+      "Dependència · On demanar la valoració"
+    ],
+    "body": [
+      "Si precisas apoyo en las actividades diarias, localiza el órgano gestor de tu residencia habitual. En Ceuta y Melilla consulta la dirección territorial del Imserso.",
+      "Si necessites suport en les activitats diàries, localitza l’òrgan gestor de la residència habitual. A Ceuta i Melilla consulta la direcció territorial de l’Imserso."
+    ],
+    "step": [
+      "Selecciona el territorio, descarga su formulario y revisa cómo acreditar residencia, salud y representación. Registra la petición y conserva el resguardo para consultar la valoración.",
+      "Selecciona el territori, descarrega el formulari i revisa com acreditar residència, salut i representació. Registra la petició i conserva el resguard per consultar la valoració."
+    ],
+    "url": "https://imserso.es/es/autonomia-personal-dependencia/sistema-autonomia-atencion-dependencia-saad/organos-gestores-ca-direcciones-territoriales-imserso",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "owner": "public"
+  },
+  {
+    "slug": "pia",
+    "group": 2,
+    "categories": [
+      1,
+      3,
+      4,
+      5,
+      15
+    ],
+    "profiles": "mdscgih",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · Ley 39/2006, art. 29",
+    "title": [
+      "Programa individual de atención (PIA)",
+      "Programa individual d’atenció (PIA)"
+    ],
+    "body": [
+      "El PIA concreta la atención tras el reconocimiento de dependencia. El grado por sí solo no identifica una plaza ni una cuantía.",
+      "El PIA concreta l’atenció després del reconeixement de dependència. El grau per si sol no identifica una plaça ni una quantia."
+    ],
+    "step": [
+      "Con la resolución, pide a servicios sociales comparar ayuda domiciliaria, asistencia personal, centro de día y residencia. Explica preferencias y apoyos disponibles. Si cambian las necesidades, pregunta por la revisión del programa.",
+      "Amb la resolució, demana a serveis socials comparar ajuda domiciliària, assistència personal, centre de dia i residència. Explica preferències i suports disponibles. Si canvien les necessitats, pregunta per la revisió del programa."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "owner": "public"
+  },
+  {
+    "slug": "grado-discapacidad",
+    "group": 2,
+    "categories": [
+      2
+    ],
+    "profiles": "mdsigh",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · RD 888/2022",
+    "title": [
+      "Valoración de discapacidad en España",
+      "Valoració de discapacitat a Espanya"
+    ],
+    "body": [
+      "La valoración considera limitaciones en la actividad y barreras a la participación. Es independiente del procedimiento de dependencia.",
+      "La valoració considera limitacions en l’activitat i barreres a la participació. És independent del procediment de dependència."
+    ],
+    "step": [
+      "Pide el impreso al órgano de discapacidad de tu territorio. Adjunta los informes exigidos, describe barreras y revisa en la resolución el porcentaje y la fecha de revisión.",
+      "Demana l’imprès a l’òrgan de discapacitat del territori. Adjunta els informes exigits, descriu barreres i revisa a la resolució el percentatge i la data de revisió."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-17105",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "owner": "public"
+  },
+  {
+    "slug": "empleo",
+    "group": 1,
+    "categories": [
+      10
+    ],
+    "profiles": "d",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · RDL 1/2013",
+    "title": [
+      "Empleo con apoyo y centros especiales de empleo",
+      "Ocupació amb suport i centres especials de treball"
+    ],
+    "body": [
+      "Si buscas trabajo con discapacidad, compara el apoyo en empresas ordinarias con las ofertas de centros especiales de empleo.",
+      "Si busques feina amb discapacitat, compara el suport en empreses ordinàries amb les ofertes de centres especials de treball."
+    ],
+    "step": [
+      "Pide orientación al servicio autonómico de empleo. Prepara tu currículo y concreta ajustes de horario, comunicación o puesto. Pregunta cómo acreditar los requisitos de cada oferta.",
+      "Demana orientació al servei autonòmic d’ocupació. Prepara el currículum i concreta ajustos d’horari, comunicació o lloc. Pregunta com acreditar els requisits de cada oferta."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "age": "adult"
+  },
+  {
+    "slug": "vivienda",
+    "group": 2,
+    "categories": [
+      12
+    ],
+    "profiles": "dgch",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · Ley 49/1960, art. 10",
+    "title": [
+      "Accesibilidad en comunidades de propietarios",
+      "Accessibilitat en comunitats de propietaris"
+    ],
+    "body": [
+      "Si hay barreras en zonas comunes, documenta qué recorrido queda interrumpido y a quién afecta. La financiación depende de las condiciones de la obra.",
+      "Si hi ha barreres en zones comunes, documenta quin recorregut queda interromput i a qui afecta. El finançament depèn de les condicions de l’obra."
+    ],
+    "step": [
+      "Traslada la petición por escrito a la propiedad o administración de la finca. Solicita presupuesto, valoración técnica y desglose de ayudas antes de asumir gastos.",
+      "Trasllada la petició per escrit a la propietat o administració de la finca. Demana pressupost, valoració tècnica i desglossament d’ajuts abans d’assumir despeses."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+    "phone": "",
     "reviewed": "2026-12-30"
+  },
+  {
+    "slug": "justicia-gratuita",
+    "group": 2,
+    "categories": [
+      14
+    ],
+    "profiles": "vdc",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · Ley 1/1996",
+    "title": [
+      "Asistencia jurídica gratuita",
+      "Assistència jurídica gratuïta"
+    ],
+    "body": [
+      "Si necesitas defensa y tienes recursos limitados, consulta los requisitos económicos y los supuestos especiales de la ley.",
+      "Si necessites defensa i tens recursos limitats, consulta els requisits econòmics i els supòsits especials de la llei."
+    ],
+    "step": [
+      "Contacta con el servicio de orientación jurídica del colegio de la abogacía. Lleva la notificación, fecha de recepción y justificantes económicos. Comprueba los plazos del procedimiento de inmediato.",
+      "Contacta amb el servei d’orientació jurídica del col·legi de l’advocacia. Porta la notificació, data de recepció i justificants econòmics. Comprova els terminis del procediment immediatament."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-750",
+    "phone": "",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "slug": "apoyo-escolar",
+    "group": 1,
+    "categories": [
+      8,
+      11
+    ],
+    "profiles": "i",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · LO 2/2006, art. 71",
+    "title": [
+      "Apoyos educativos y detección temprana",
+      "Suports educatius i detecció primerenca"
+    ],
+    "body": [
+      "Si observas dificultades de aprendizaje, atención o comunicación, solicita una tutoría para concretar qué sucede y en qué contextos.",
+      "Si observes dificultats d’aprenentatge, atenció o comunicació, sol·licita una tutoria per concretar què passa i en quins contextos."
+    ],
+    "step": [
+      "Aporta trabajos y observaciones de casa. Pide la intervención de orientación, un acuerdo de medidas y fecha de revisión. Pregunta en pediatría por la vía de atención temprana de tu zona.",
+      "Aporta treballs i observacions de casa. Demana la intervenció d’orientació, un acord de mesures i data de revisió. Pregunta a pediatria per la via d’atenció precoç de la zona."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-7899",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "age": "child"
+  },
+  {
+    "slug": "ceapat",
+    "group": 1,
+    "categories": [
+      17
+    ],
+    "profiles": "mdgch",
+    "area": 3,
+    "tags": "",
+    "org": "Ceapat · Imserso",
+    "title": [
+      "Productos de apoyo para la autonomía",
+      "Productes de suport per a l’autonomia"
+    ],
+    "body": [
+      "El catálogo del Ceapat permite explorar soluciones de movilidad, comunicación y vida diaria. Aparecer en el catálogo no implica financiación.",
+      "El catàleg del Ceapat permet explorar solucions de mobilitat, comunicació i vida diària. Aparèixer al catàleg no implica finançament."
+    ],
+    "step": [
+      "Define la tarea, mide el espacio y compara alternativas con terapia ocupacional. Antes de comprar, pregunta por prueba, préstamo y mantenimiento.",
+      "Defineix la tasca, mesura l’espai i compara alternatives amb teràpia ocupacional. Abans de comprar, pregunta per prova, préstec i manteniment."
+    ],
+    "url": "https://ceapat.imserso.es/catalogo-productos-apoyo",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "owner": "public"
+  },
+  {
+    "slug": "regcess",
+    "group": 1,
+    "categories": [
+      6,
+      7
+    ],
+    "profiles": "msigh",
+    "area": 3,
+    "tags": "",
+    "org": "Ministerio de Sanidad · REGCESS",
+    "title": [
+      "Comprobar la autorización de un centro sanitario",
+      "Comprovar l’autorització d’un centre sanitari"
+    ],
+    "body": [
+      "Consulta el registro sanitario antes de elegir un centro. La autorización no acredita un concierto con tu aseguradora.",
+      "Consulta el registre sanitari abans de triar un centre. L’autorització no acredita un concert amb la teva asseguradora."
+    ],
+    "step": [
+      "Busca por localidad y nombre. Contrasta dirección y oferta asistencial. Para una valoración neuropsicológica pregunta qué profesional evalúa, qué incluye el informe y el coste total.",
+      "Cerca per localitat i nom. Contrasta adreça i oferta assistencial. Per a una valoració neuropsicològica pregunta quin professional avalua, què inclou l’informe i el cost total."
+    ],
+    "url": "https://www.sanidad.gob.es/estadEstudios/sistInfSanit/centrosServicios/regcess/consulta/home.htm",
+    "phone": "",
+    "reviewed": "2026-12-30",
+    "owner": "public"
+  },
+  {
+    "slug": "salud-mental",
+    "group": 1,
+    "categories": [
+      6,
+      7
+    ],
+    "profiles": "sih",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · RD 1030/2006",
+    "title": [
+      "Acceso a atención de salud mental",
+      "Accés a atenció de salut mental"
+    ],
+    "body": [
+      "Para una consulta programada, atención primaria puede valorar la situación y coordinarse con salud mental.",
+      "Per a una consulta programada, atenció primària pot valorar la situació i coordinar-se amb salut mental."
+    ],
+    "step": [
+      "Pide visita en tu centro de salud. Prepara la evolución, el impacto cotidiano y tratamientos actuales. Aclara quién hará el seguimiento mientras esperas la próxima cita.",
+      "Demana visita al centre de salut. Prepara l’evolució, l’impacte quotidià i tractaments actuals. Aclareix qui farà el seguiment mentre esperes la propera cita."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-16212",
+    "phone": "",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "slug": "paliativos",
+    "group": 1,
+    "categories": [
+      6,
+      16
+    ],
+    "profiles": "hc",
+    "area": 3,
+    "tags": "",
+    "org": "BOE · RD 1030/2006",
+    "title": [
+      "Cuidados paliativos y acompañamiento",
+      "Cures pal·liatives i acompanyament"
+    ],
+    "body": [
+      "Ante una enfermedad avanzada, la persona y la familia pueden plantear al equipo tratante qué apoyo necesitan en casa o en el hospital.",
+      "Davant d’una malaltia avançada, la persona i la família poden plantejar a l’equip tractant quin suport necessiten a casa o a l’hospital."
+    ],
+    "step": [
+      "Solicita una reunión con el equipo. Anota preferencias, dificultades de cuidado y síntomas. Pide un plan escrito con responsables y teléfonos fuera de horario.",
+      "Sol·licita una reunió amb l’equip. Anota preferències, dificultats de cura i símptomes. Demana un pla escrit amb responsables i telèfons fora d’horari."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-16212",
+    "phone": "",
+    "reviewed": "2026-12-30"
+  },
+  {
+    "slug": "residencia-mayores-vallecas",
+    "group": 1,
+    "categories": [
+      3,
+      4
+    ],
+    "profiles": "gdc",
+    "area": 4,
+    "tags": "",
+    "org": "Comunidad de Madrid",
+    "title": [
+      "Residencia de Mayores Vallecas",
+      "Residencia de Mayores Vallecas"
+    ],
+    "body": [
+      "Ofrece atención personal, rehabilitación y apoyo diurno para personas mayores que necesitan una alternativa al domicilio.",
+      "Ofereix atenció personal, rehabilitació i suport diürn per a gent gran que necessita una alternativa al domicili."
+    ],
+    "step": [
+      "Llama para concertar una visita. Pregunta por admisión, turnos, accesibilidad y tarifa con extras. Para una plaza financiada consulta la vía de acceso con servicios sociales.",
+      "Truca per concertar una visita. Pregunta per admissió, torns, accessibilitat i tarifa amb extres. Per a una plaça finançada consulta la via d’accés amb serveis socials."
+    ],
+    "url": "https://www.comunidad.madrid/centros/residencia-mayores-vallecas",
+    "phone": "917791440",
+    "reviewed": "2026-12-30",
+    "town": "Madrid",
+    "address": "Benjamín Palencia, 25 · 28038 Madrid",
+    "lat": 40.3946424,
+    "lon": -3.6477599,
+    "fund": "",
+    "age": "senior"
+  },
+  {
+    "slug": "residencia-centro-dia-ensanche-vallecas",
+    "group": 1,
+    "categories": [
+      3,
+      4
+    ],
+    "profiles": "gmdc",
+    "area": 4,
+    "tags": "",
+    "org": "Comunidad de Madrid",
+    "title": [
+      "Ensanche de Vallecas",
+      "Ensanche de Vallecas"
+    ],
+    "body": [
+      "Centro de día y residencia con espacios diferenciados según el nivel de deterioro cognitivo.",
+      "Centre de dia i residència amb espais diferenciats segons el nivell de deteriorament cognitiu."
+    ],
+    "step": [
+      "Llama para concertar una visita. Pregunta por admisión, turnos, accesibilidad y tarifa con extras. Para una plaza financiada consulta la vía de acceso con servicios sociales.",
+      "Truca per concertar una visita. Pregunta per admissió, torns, accessibilitat i tarifa amb extres. Per a una plaça finançada consulta la via d’accés amb serveis socials."
+    ],
+    "url": "https://www.comunidad.madrid/centros/residencia-centro-dia-ensanche-vallecas",
+    "phone": "914948677",
+    "reviewed": "2026-12-30",
+    "town": "Madrid",
+    "address": "Cerro Milano, 1 · 28031 Madrid",
+    "lat": 40.3687051,
+    "lon": -3.6182214,
+    "fund": "total",
+    "age": "senior"
+  },
+  {
+    "slug": "residencia-centro-dia-amavir-vallecas",
+    "group": 1,
+    "categories": [
+      3,
+      4
+    ],
+    "profiles": "gmdc",
+    "area": 4,
+    "tags": "",
+    "org": "Comunidad de Madrid",
+    "title": [
+      "Amavir Puente de Vallecas",
+      "Amavir Puente de Vallecas"
+    ],
+    "body": [
+      "Residencia y centro de día. Cuenta con una unidad para alteraciones de conducta y riesgo de desorientación.",
+      "Residència i centre de dia. Disposa d’una unitat per a alteracions de conducta i risc de desorientació."
+    ],
+    "step": [
+      "Llama para concertar una visita. Pregunta por admisión, turnos, accesibilidad y tarifa con extras. Para una plaza financiada consulta la vía de acceso con servicios sociales.",
+      "Truca per concertar una visita. Pregunta per admissió, torns, accessibilitat i tarifa amb extres. Per a una plaça finançada consulta la via d’accés amb serveis socials."
+    ],
+    "url": "https://www.comunidad.madrid/centros/residencia-centro-dia-amavir-vallecas",
+    "phone": "913287070",
+    "reviewed": "2026-12-30",
+    "town": "Madrid",
+    "address": "Baltasar Santos, 2 · 28038 Madrid",
+    "lat": 40.4023747,
+    "lon": -3.6592485,
+    "fund": "partial",
+    "age": "senior"
+  },
+  {
+    "area": 4,
+    "group": 2,
+    "profiles": "mdscgih",
+    "categories": [
+      1
+    ],
+    "slug": "dependencia-madrid",
+    "org": "Comunidad de Madrid",
+    "phone": "",
+    "tags": "",
+    "reviewed": "2026-12-30",
+    "url": "https://www.comunidad.madrid/asuntos-sociales/guia-practica-dependencia?language=es",
+    "title": [
+      "Dependencia en la Comunidad de Madrid",
+      "Dependència a la Comunitat de Madrid"
+    ],
+    "body": [
+      "Si necesitas ayuda cotidiana, inicia la solicitud por vía electrónica o acude al centro de atención social primaria que corresponde a tu domicilio.",
+      "Si necessites ajuda quotidiana, inicia la sol·licitud per via electrònica o ves al centre d’atenció social primària del teu domicili."
+    ],
+    "step": [
+      "Comprueba el teléfono de contacto del expediente. Tras revisar los requisitos, el equipo concierta la valoración en casa. Prepara ejemplos de apoyos y pregunta qué servicios serían compatibles con tu rutina.",
+      "Comprova el telèfon de contacte de l’expedient. Després de revisar els requisits, l’equip concerta la valoració a casa. Prepara exemples de suports i pregunta quins serveis serien compatibles amb la teva rutina."
+    ],
+    "owner": "public"
   }
 ];
