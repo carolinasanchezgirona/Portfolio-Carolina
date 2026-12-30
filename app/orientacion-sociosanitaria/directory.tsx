@@ -1,5 +1,6 @@
 "use client";
-import {useEffect,useState} from "react";
+import {registries,loadServices} from "./registry";
+import {useEffect,useState,useMemo} from "react";
 import {catalog,categories,codes,distance,search,names,profiles,provinces,roots,route,territory,type Item} from "./catalog";
 import {question} from "./questions";
 import styles from "./directory.module.css";
@@ -15,6 +16,19 @@ export default function Directory({ca}:{ca:boolean}){
  const l=ca?1:0, t=(es:string,cat:string)=>ca?cat:es;
  const [catalogFilters,setCatalog]=useState(empty);
  const [routeFilters,setRoute]=useState(empty);
+ const [external,loaded]=useState<Item[]>([]);
+ const [failed,unavailable]=useState<string[]>([]);
+ const [loading,busy]=useState(true);
+ const [selected,selectService]=useState("");
+ const combined=useMemo(()=>catalog.concat(external),[external]);
+ useEffect(()=>{
+   const abort=new AbortController();
+   loadServices(abort.signal).then(result=>{
+     if(abort.signal.aborted)return;
+     loaded(result.items);unavailable(result.failed);busy(false);
+   });
+   return ()=>abort.abort();
+ },[]);
  const [liked,like]=useState<string[]>([]);
  const [comparison,compare]=useState<string[]>([]);
  const [center,locate]=useState<number[]>([]);
@@ -34,6 +48,11 @@ export default function Directory({ca}:{ca:boolean}){
  useEffect(()=>{
    function sync(){
      const id=window.location.hash.slice(1);
+     if(id.startsWith("centro-")){
+       selectService(id);view("service");
+       requestAnimationFrame(()=>document.getElementById("directorio")?.scrollIntoView());
+       return;
+     }
      if(["ruta","guias","actualidad","buscar",...anchors].includes(id)||!id){
        view(["ruta","guias","actualidad"].includes(id)?id:"buscar");
        selectGroup(anchors.indexOf(id));
@@ -69,18 +88,19 @@ export default function Directory({ca}:{ca:boolean}){
     ...(["region","province"].includes(k)?{county:""}:{}),...(k==="region"?{province:""}:{})})}>
     <option value="">{panel==="ruta"?t("Selecciona…","Selecciona…"):t("Cualquiera","Qualsevol")}</option>{list.map((s,i)=><option key={s} value={values[i]}>{ca&&s==="Cataluña"?"Catalunya":s}</option>)}</select></label>
  }
- const areas=catalog.filter(e=>!f.region||!e.region||e.region===f.region);
- const local=areas.filter(e=>!f.province||!e.province||e.province===f.province);
- const county=local.filter(e=>!f.county||!e.county||e.county===f.county);
+ const areas=useMemo(()=>combined.filter(e=>!f.region||!e.region||e.region===f.region),[combined,f.region]);
+ const local=useMemo(()=>areas.filter(e=>!f.province||!e.province||e.province===f.province),[areas,f.province]);
+ const county=useMemo(()=>local.filter(e=>!f.county||!e.county||e.county===f.county),[local,f.county]);
+ const matchedCounties=new Set(county.filter(e=>e.town===f.town).map(e=>e.county));
  const km=(e:Item)=>distance(center[0],center[1],e);
 
  const score=search(f.q);
  const results=(panel==="buscar"?county:[]).filter(e=>(!f.town||!e.town||e.town===f.town)
- &&(!f.town||!e.county||county.some(x=>x.town===f.town&&x.county===e.county))
+ &&(!f.town||!e.county||matchedCounties.has(e.county))
  &&(!f.profile||e.profiles.includes(f.profile))&&(!f.kind||e.categories.includes(Number(f.kind)))
  &&(!f.only||liked.includes(e.slug))
  &&(!f.owner||f.owner===e.owner)&&(!f.fund||e.fund===f.fund||f.fund==="total"&&e.fund==="partial")
- &&(!f.radius||center.length>0&&km(e)<=Number(f.radius))&&(!centersOnly||!!e.address))
+ &&(!f.radius||center.length>0&&km(e)<=Number(f.radius))&&(!centersOnly||!!e.address||!!e.registry))
  .map(e=>({e,rank:score(e)})).filter(({rank})=>rank>=0)
  .sort((a,b)=>{
    if(sort==="az")return a.e.title[l].localeCompare(b.e.title[l],ca?"ca":"es");
@@ -93,16 +113,22 @@ export default function Directory({ca}:{ca:boolean}){
  const reset=()=>{change(empty);locate([]);selectGroup(-1);order("");centers(false);expand(false)};
  const count=[f.profile,f.kind,f.region,f.owner,f.fund,f.radius,centersOnly].filter(Boolean).length;
  const list=plan&&panel==="ruta"?route(f.profile,f.region,f.age,f.status,today,f):[];
+ const nearby=plan&&panel==="ruta"&&f.town?county.filter(e=>e.registry&&e.town===f.town&&e.profiles.includes(f.profile)&&f.age!=="child"&&(!e.profiles.includes("g")||["65","senior","over80"].includes(f.age))):[];
  const regional=(panel==="guias"?catalog:[]).filter(e=>e.slug==="dependencia-catalunya"||e.slug==="dependencia-madrid"||e.slug==="dependencia-espana");
- const chosen=catalog.filter(e=>comparison.includes(e.slug));
+ const chosen=combined.filter(e=>comparison.includes(e.slug));
  const current=visible.find(e=>e.slug===map);
- const link=(e:Item)=><a href={roots[l]+e.slug+"/"}>{e.title[l]}</a>;
+ const href=(e:Item)=>e.registry?"#"+e.slug:roots[l]+e.slug+"/";
+ const active=panel==="service"?external.find(e=>e.slug===selected):undefined;
+ const ownerName=(e:Item)=>e.owner==="public"?"Pública":e.owner==="private"?"Privada":e.owner==="social"?t("Iniciativa social","Iniciativa social"):t("Sin confirmar","Sense confirmar");
+ const link=(e:Item)=><a href={href(e)}>{e.title[l]}</a>;
  const finance=(e:Item)=>e.fund==="partial"?t("Residencia parcial o total, día total","Residència parcial o total, dia total"):e.fund==="total"?t("Plazas de financiación total","Places de finançament total"):t("Por verificar","Per verificar");
- const all=(a:(string|undefined)[])=>Array.from(new Set(a.filter((s):s is string=>!!s)));
+ const all=(a:(string|undefined)[])=>Array.from(new Set(a.filter((s):s is string=>!!s))).sort((a,b)=>a.localeCompare(b,ca?"ca":"es"));
+ const counties=useMemo(()=>all(local.map(e=>e.county)),[local,l]);
+ const towns=useMemo(()=>all(county.map(e=>e.town)),[county,l]);
  const places=<>
  {f.region&&provinces[f.region].length>0&&field("province",t("Provincia","Província"),provinces[f.region])}
- {f.region&&all(local.map(e=>e.county)).length>0&&field("county","Comarca",all(local.map(e=>e.county)))}
- {f.region&&all(county.map(e=>e.town)).length>0&&field("town",t("Municipio","Municipi"),all(county.map(e=>e.town)))}
+ {f.region&&counties.length>0&&field("county","Comarca",counties)}
+ {f.region&&towns.length>0&&field("town",t("Municipio","Municipi"),towns)}
  </>;
  const events=(panel==="actualidad"?catalog:[]).filter(e=>e.end).sort((a,b)=>a.end!.localeCompare(b.end!));
  const print=t("Imprimir o guardar como PDF","Imprimeix o desa en PDF");
@@ -128,6 +154,20 @@ export default function Directory({ca}:{ca:boolean}){
  {tabs.map(([id,label,path])=><a key={id} href={"#"+id} aria-current={panel===id?"page":undefined} onClick={()=>{enter(id);start()}}>{icon(path)}{label}</a>)}
  </nav>
  </div>
+ {panel==="service"&&<section className={styles.library}>
+ <a href="#buscar">← {t("Volver al buscador","Torna al cercador")}</a>
+ {active?<><h2>{active.title[l]}</h2>
+ <p>{active.body[l]} · {territory(active,l)}</p>
+ {active.address&&<p>{active.address}</p>}
+ {active.phone&&<a href={"tel:+34"+active.phone}>{active.phone}</a>}
+ <p>{t("Referencia","Referència")} · {active.register} · {ownerName(active)}</p>
+ <p>{t("Capacidad registrada","Capacitat registrada")} · {active.capacity??t("Sin confirmar","Sense confirmar")}</p>
+ <p>{t("La capacidad no indica vacantes. Confirma la vigencia, las plazas concertadas y los precios directamente con el servicio.","La capacitat no indica vacants. Confirma la vigència, les places concertades i els preus directament amb el servei.")}</p>
+ {question(active,l).slice(1).map(([q,a])=><section key={q}><h2>{q}</h2><p>{a}</p></section>)}
+ <a href={active.url} referrerPolicy="no-referrer">{active.org} ↗</a> · {t("Importación","Importació")} {active.reviewed}
+ <div className={styles.actions}><button onClick={()=>window.print()}>{print}</button>
+ <button aria-pressed={liked.includes(active.slug)} onClick={()=>favorite(active.slug)}>{t("Favorito","Preferit")}</button></div></>:<p role="status">{loading?t("Cargando…","Carregant…"):t("Ficha no disponible. Comprueba el registro de origen.","Fitxa no disponible. Comprova el registre d’origen.")}</p>}
+ </section>}
  {panel==="buscar"&&<>
  <div className={styles.hero} id="buscar">
  <form role="search" onSubmit={ev=>{ev.preventDefault();document.getElementById("resultados")?.focus()}}>
@@ -138,7 +178,7 @@ export default function Directory({ca}:{ca:boolean}){
  <button className={styles.primary}>{t("Buscar","Cerca")}</button>
  </div></form>
  <div className={styles.examples}>
- {["Alzheimer",t("Dependencia","Dependència"),t("Ayuda a domicilio","Ajuda a domicili"),"TDAH"].map(q=>
+ {[t("Residencias","Residències"),"Alzheimer",t("Dependencia","Dependència"),t("Ayuda a domicilio","Ajuda a domicili"),"TDAH"].map(q=>
  <button key={q} aria-pressed={f.q===q} onClick={()=>{chooseGroup(-1);change({q:f.q===q?"":q})}}>{q}</button>)}
  </div>
  </div>
@@ -173,27 +213,30 @@ export default function Directory({ca}:{ca:boolean}){
  </details>
 
  <button className={styles.apply} onClick={()=>{expand(false);document.getElementById("resultados")?.focus()}}>{t("Ver resultados","Veure resultats")} ({visible.length})</button>
- <p>{t("Incluimos recursos estatales y una selección local de Cataluña y Madrid. Confirma los requisitos con cada entidad.","Incloem recursos estatals i una selecció local de Catalunya i Madrid. Confirma els requisits amb cada entitat.")}</p>
+ <p>{t("Cobertura parcial. Un mismo centro puede tener varios servicios inscritos. Las plazas registradas no son vacantes.","Cobertura parcial. Un mateix centre pot tenir diversos serveis inscrits. Les places registrades no són vacants.")}</p>
  <a href="#ruta" onClick={()=>enter("ruta")}>{t("¿Por dónde empiezo? Crea tu ruta","Per on començo? Crea la teva ruta")} →</a>
  </aside>
  <div className={styles.results}>
  <p role="alert">{error}</p>
+ {loading&&<p role="status">{t("Cargando registros de centros…","Carregant registres de centres…")}</p>}
+ {failed.length>0&&<p role="alert">{t("Registros no disponibles","Registres no disponibles")} · {failed.join(", ")}</p>}
  <div className={styles.count} id="resultados" tabIndex={-1}>
  <div role="status"><h2>{visible.length} {visible.length===1?t("recurso","recurs"):"recursos"}</h2></div>
  <select aria-label={t("Ordenar por","Ordena per")} value={sort} onChange={ev=>{order(ev.target.value);more(6)}}>
  <option value="">{f.radius?t("Distancia","Distància"):t("Relevancia","Rellevància")}</option>
  <option value="az">A – Z</option><option value="recent">{t("Última revisión","Última revisió")}</option></select>
  </div>
+ {centersOnly&&<p>{t("Cada resultado corresponde a un servicio inscrito. El radio de búsqueda solo incluye centros con coordenadas publicadas.","Cada resultat correspon a un servei inscrit. El radi de cerca només inclou centres amb coordenades publicades.")}</p>}
  <div className={styles.categories}>
  {[t("Todos","Tots"),...groups].map((label,i)=>
  <button key={label} id={anchors[i-1]} aria-pressed={group===i-1} onClick={()=>chooseGroup(i-1)}>{label}</button>)}
  </div>
- {!visible.length&&<div className={styles.empty}>
+ {!loading&&!visible.length&&<div className={styles.empty}>
  <h3>{f.only&&!liked.length?t("Todavía no tienes favoritos","Encara no tens preferits"):t("Sin coincidencias","Sense coincidències")}</h3>
  <p>{f.only&&!liked.length?t("Usa el marcador de una ficha para guardarla en este navegador.","Fes servir el marcador d’una fitxa per desar-la al navegador."):t("Prueba con menos palabras o amplía la zona de búsqueda.","Prova amb menys paraules o amplia la zona de cerca.")}</p>
  <button onClick={()=>{chooseGroup(-1);reset()}}>{t("Ver todo el catálogo","Veure tot el catàleg")}</button></div>}
   {chosen.length>0&&<section id="comparar"><h2>{t("Comparar centros","Compara centres")}</h2>
- <div className={styles.grid}>{chosen.map(e=><article key={e.slug}>{link(e)}<small>{e.address} · {e.phone}</small><p>{e.body[l]}</p>{finance(e)}<button onClick={()=>compare(toggle(comparison,e.slug))}>{t("Quitar","Treu")}</button></article>)}</div></section>}
+ <div className={styles.grid}>{chosen.map(e=><article key={e.slug}>{link(e)}<small>{e.address} · {e.phone}</small><p>{e.body[l]}</p>{e.registry&&<small>{territory(e,l)} · {ownerName(e)} · {e.capacity??"—"} {t("plazas","places")}</small>}{finance(e)}<button onClick={()=>compare(toggle(comparison,e.slug))}>{t("Quitar","Treu")}</button></article>)}</div></section>}
  {current&&<section id="mapa"><h2>{current.title[l]}</h2><p>{current.address}</p>
  <iframe title={current.title[l]} loading="lazy" referrerPolicy="no-referrer" src={"https://www.openstreetmap.org/export/embed.html?bbox="+[current.lon!-.012,current.lat!-.008,current.lon!+.012,current.lat!+.008].join(",")+"&layer=mapnik&marker="+current.lat+","+current.lon}/>
  <button onClick={()=>show("")}>{t("Cerrar mapa","Tanca el mapa")}</button></section>}
@@ -206,14 +249,18 @@ export default function Directory({ca}:{ca:boolean}){
  <small>{territory(e,l)} · {e.org}</small>
  {e.end&&today&&e.end<today&&<strong>{t("Convocatoria cerrada","Convocatòria tancada")}</strong>}
  <p>{e.body[l]}</p>
-  {e.address&&<><small>{e.address} {center.length>0&&" · "+km(e).toFixed(1)+" km"}</small>
- <a href="#mapa" onClick={ev=>{ev.preventDefault();show(e.slug);requestAnimationFrame(()=>document.getElementById("mapa")?.scrollIntoView())}}>{t("Abrir mapa","Obre el mapa")} · OpenStreetMap</a>
- <button aria-pressed={comparison.includes(e.slug)} onClick={()=>compare(toggle(comparison,e.slug))}>{t("Comparar","Compara")}</button>
+ {e.registry&&<small>{ownerName(e)} · {e.register}{e.capacity?" · "+e.capacity+t(" plazas registradas"," places registrades"):""}</small>}
+ {(e.address||e.registry)&&<>
+ {e.address&&<small>{e.address} {center.length>0&&e.lat!=null&&" · "+km(e).toFixed(1)+" km"}</small>}
+ {e.phone&&<a href={"tel:+34"+e.phone.replaceAll(" ","")}>{e.phone}</a>}
+ {e.lat!=null&&e.lon!=null?<>
+ <a href="#mapa" onClick={ev=>{ev.preventDefault();show(e.slug);requestAnimationFrame(()=>document.getElementById("mapa")?.scrollIntoView())}}>{t("Abrir mapa","Obre el mapa")} · OpenStreetMap</a></>:e.address?<a referrerPolicy="no-referrer" href={"https://www.openstreetmap.org/search?query="+encodeURIComponent(e.address+", "+e.town+", España")}>{t("Buscar dirección en el mapa","Cerca adreça al mapa")} ↗</a>:null}
+ <button disabled={comparison.length>=4&&!comparison.includes(e.slug)} aria-pressed={comparison.includes(e.slug)} onClick={()=>compare(toggle(comparison,e.slug))}>{t("Comparar","Compara")}</button>
  {comparison.length>0&&<a href="#comparar">{t("Ver selección","Veure selecció")} ({comparison.length})</a>}</>}
 
  <div className={styles.actions}>
  <button aria-expanded={quick===e.slug} onClick={()=>preview(quick===e.slug?"":e.slug)}>{quick===e.slug?t("Ocultar pasos","Amaga passos"):t("Ver pasos","Veure passos")} {quick===e.slug?"−":"+"}</button>
- <a href={roots[l]+e.slug+"/"}>{t("Ficha completa","Fitxa completa")} →</a>
+ <a href={href(e)}>{t("Ficha completa","Fitxa completa")} →</a>
  </div>
  {quick===e.slug&&<div className={styles.steps}>
  {question(e,l).slice(1).map(([q,a])=><div key={q}><strong>{q}</strong><p>{a}</p></div>)}
@@ -240,6 +287,10 @@ export default function Directory({ca}:{ca:boolean}){
  <p>{f.status==="waiting"?t("Recupera el resguardo y consulta el estado y los requerimientos pendientes con el órgano gestor.","Recupera el resguard i consulta l’estat i els requeriments pendents amb l’òrgan gestor."):t("Empieza por servicios sociales municipales. Lleva una lista de necesidades y apoyos disponibles.","Comença per serveis socials municipals. Porta una llista de necessitats i suports disponibles.")}</p>
  {!list.length&&<p>{t("No hay fichas específicas para esta combinación. Puedes consultar el catálogo general.","No hi ha fitxes específiques per a aquesta combinació. Pots consultar el catàleg general.")}</p>}
  <ol>{list.map(e=><li key={e.slug}>{link(e)} · {territory(e,l)}<p>{e.body[l]} {e.step[l]}</p><a href={e.url} referrerPolicy="no-referrer">{e.org} ↗</a><small className={styles.printUrl}>{e.url}</small></li>)}</ol>
+ {nearby.length>0&&<><h3>{t("Servicios del municipio","Serveis del municipi")} ({nearby.length})</h3>
+ <p>{t("Consulta la disponibilidad y los requisitos con cada servicio.","Consulta la disponibilitat i els requisits amb cada servei.")}</p>
+ <ul>{nearby.slice(0,6).map(e=><li key={e.slug}>{link(e)} · {e.body[l]} {e.phone}</li>)}</ul>
+ <a href="#buscar" onClick={()=>{setCatalog({...empty,region:f.region,town:f.town,profile:f.profile,province:f.province,county:f.county});centers(true)}}>{t("Consultar todos","Consulta’ls tots")}</a></>}
  <button onClick={()=>window.print()}>{print}</button></section>}
 
  </>}
@@ -258,12 +309,16 @@ export default function Directory({ca}:{ca:boolean}){
  <p>{ca?"PIA · Programa individual d’atenció. SAD · Servei d’ajuda a domicili. PEV · Prestació econòmica vinculada al servei.":"PIA · Programa individual de atención. SAD · Servicio de ayuda a domicilio. PEV · Prestación económica vinculada al servicio."}</p>
 </section>}
  {panel==="buscar"&&<details className={styles.index}>
- <summary>{t("Índice completo de recursos","Índex complet de recursos")} · {catalog.length}</summary>
+ <summary>{t("Índice de guías y fichas editoriales","Índex de guies i fitxes editorials")} · {catalog.length}</summary>
  <ul>{alphabetical[l].map(e=><li key={e.slug}>{link(e)}</li>)}</ul>
  </details>}
  <div className={printing?styles.hidePrint:styles.footer} id="editorial">
  <h2>{t("Política editorial","Política editorial")}</h2>
  <p>Carolina Sánchez Girona · COPC 24892</p>
+ <details><summary>{t("Registros de centros y licencias","Registres de centres i llicències")}</summary>
+ <p>{t("Datos abiertos seleccionados, normalizados y traducidos por tipo de servicio. Cada conjunto conserva la licencia indicada. La fecha es de importación, no de comprobación telefónica.","Dades obertes seleccionades, normalitzades i traduïdes per tipus de servei. Cada conjunt conserva la llicència indicada. La data és d’importació, no de comprovació telefònica.")}</p>
+ {Object.entries(registries).map(([code,[,name,url,license]])=><p key={code}><a href={url}>{name}</a> · <a href={license}>{code==="gal"?"CC BY-SA 4.0":code==="cat"?t("Licencia","Llicència"):"CC BY 4.0"}</a> · {external.find(e=>e.registry===code)?.reviewed}</p>)}
+ </details>
  <p>{t("Acceso gratuito y sin posiciones de pago. Cada ficha identifica la administración o entidad de origen y su fecha de revisión. Contrastamos cambios con la fuente competente y apartamos datos contradictorios. La autorización de un centro no acredita disponibilidad ni calidad comparativa.","Accés gratuït i sense posicions de pagament. Cada fitxa identifica l’administració o entitat d’origen i la data de revisió. Contrastem canvis amb la font competent i apartem dades contradictòries. L’autorització d’un centre no acredita disponibilitat ni qualitat comparativa.")}</p>
  <a href="mailto:contact@carolinasanchezgirona.com?subject=Directorio">{t("Comunicar un error sin datos personales","Comunica un error sense dades personals")}</a>
 

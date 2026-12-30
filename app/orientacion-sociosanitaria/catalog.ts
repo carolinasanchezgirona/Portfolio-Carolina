@@ -5,7 +5,7 @@ export type Resource = {
   area:number; group:number; tags:string; categories:number[]; profiles:string; reviewed:string;
   town?:string; province?:string; region?:string; county?:string; age?:string; owner?:string; fund?:string;
   address?:string; lat?:number; lon?:number; end?:string; start?:string; suspended?:boolean;
-  capacity?:number; register?:string; access?:string[]; price?:string[]; documents?:string[];
+  registry?:string; keywords?:string; capacity?:number; register?:string; access?:string[]; price?:string[]; documents?:string[];
   deadline?:string[]; appeal?:string[]; outcome?:string[]; requirements?:string[];
 };
 export const roots=["/orientacion-sociosanitaria/","/ca/orientacio-sociosanitaria/"];
@@ -79,13 +79,26 @@ const index = new Map(catalog.map(e=>{
  const text=searchText(e);
  return [e.slug,{text,words:new Set(text.split(/[^a-z0-9]+/)),title:normalize(e.title.join(" ")+(e.slug==="sad-arenys"?" ajuda a domicili":""))}] as const;
 }));
-const stop=new Set(["de","la","el","en","los","las","del","para","per","les","els","al","y","i","un","una"]);
+const stop=new Set(["a","de","la","el","en","los","las","del","para","per","les","els","al","y","i","un","una"]);
 export function search(q:string){
  const input=normalize(q).split(/[^a-z0-9]+/).filter(Boolean);
  const useful=input.filter(w=>!stop.has(w));
  const words=useful.length?useful:input;
+ const locality=normalize(q).match(/\b(?:en|a)\s+(.+)$/)?.[1];
+ const place=locality&&[...Object.keys(provinces),...Object.values(provinces).flat()].find(p=>normalize(p)===locality);
  return (e:Item)=>{
+   if(place&&e.registry&&e.region!==place&&e.province!==place&&e.town!==place)return -1;
    if(!words.length)return 0;
+   if(e.keywords){
+     let score=0;
+     for(const w of words){
+       const exact=e.keywords.includes(" "+w+" ");
+       if(!exact&&(w.length<=3||!e.keywords.includes(w)))return -1;
+       if(exact)score++;
+     }
+     const name=normalize(e.title[0]);
+     return score+words.filter(w=>name.includes(w)).length*10;
+   }
    const row=index.get(e.slug)!;
    let score=0;
    for(const w of words){
