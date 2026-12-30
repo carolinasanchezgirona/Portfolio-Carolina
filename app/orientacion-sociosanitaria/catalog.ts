@@ -5,7 +5,7 @@ export type Resource = {
   area:number; group:number; tags:string; categories:number[]; profiles:string; reviewed:string;
   town?:string; province?:string; region?:string; county?:string; age?:string; owner?:string; fund?:string;
   address?:string; lat?:number; lon?:number; end?:string; start?:string; suspended?:boolean;
-  registry?:string; keywords?:string; capacity?:number; register?:string; access?:string[]; price?:string[]; documents?:string[];
+  specialty?:string; registry?:string; keywords?:string; capacity?:number; register?:string; access?:string[]; price?:string[]; documents?:string[];
   deadline?:string[]; appeal?:string[]; outcome?:string[]; requirements?:string[];
 };
 export const roots=["/orientacion-sociosanitaria/","/ca/orientacio-sociosanitaria/"];
@@ -81,12 +81,20 @@ const index = new Map(catalog.map(e=>{
 }));
 const stop=new Set(["a","de","la","el","en","los","las","del","para","per","les","els","al","y","i","un","una"]);
 export function search(q:string){
- const input=normalize(q).split(/[^a-z0-9]+/).filter(Boolean);
- const useful=input.filter(w=>!stop.has(w));
- const words=useful.length?useful:input;
+ const raw=normalize(q);
+ const intent=raw.replace(/\b(busco|quiero|necesito|buscar|cerca de|cerco|vull|necessito|a prop de|mi|madre|padre|tiene|tinc|tiene que|la meva|mare|el meu|pare|te|para mi familiar)\b/g," ")
+   .replace(/\b(residencia|geriatrico)\b/g,"residencias")
+   .replace(/\b(descansar|descanso|respiro familiar|desconnectar|descans)\b.*/,"respir")
+   .replace(/\b(ayuda en casa|ayuda para cuidarla|ajuda a casa)\b/,"sad");
+ const input=intent.split(/[^a-z0-9]+/).filter(Boolean);
+ const owner=input.some(w=>["publica","publicas","publiques"].includes(w))?"public":input.some(w=>["privada","privadas","privades"].includes(w))?"private":"";
+ const useful=input.filter(w=>!stop.has(w)&&!["publica","publicas","publiques","privada","privadas","privades"].includes(w));
+ if(!useful.length&&!owner&&raw)useful.push(...raw.split(/[^a-z0-9]+/).filter(Boolean));
+ const words=useful;
  const locality=normalize(q).match(/\b(?:en|a)\s+(.+)$/)?.[1];
  const place=locality&&[...Object.keys(provinces),...Object.values(provinces).flat()].find(p=>normalize(p)===locality);
  return (e:Item)=>{
+   if(owner&&e.owner!==owner)return -1;
    if(place&&e.registry&&e.region!==place&&e.province!==place&&e.town!==place)return -1;
    if(!words.length)return 0;
    if(e.keywords){

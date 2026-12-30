@@ -120,3 +120,27 @@
 .printUrl {display:none}
 @media(max-width:600px){.index ul{columns:1}}
 @media print{.printUrl{display:block}.index,.applied{display:none}}
+.map {height:380px;position:relative;overflow:hidden;background:#e2ece9;border-radius:1rem;margin:1rem 0}
+.map img {position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+.map button {position:absolute;transform:translate(-50%,-50%);border:2px solid white;padding:.3rem;min-width:44px;background:#165954;color:white;border-radius:50%;box-shadow:0 2px 6px #19353555}
+.map button[data-approx=true] {background:#86511c}
+.map button[aria-pressed=true] {outline:3px solid #142c40;z-index:1}
+.map a {position:absolute;bottom:0;right:0;font-size:.75rem;background:white;padding:.1rem .3rem}
+.controls {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.locations {max-height:18rem;overflow:auto}
+.check {display:flex;align-items:center;gap:.7rem;line-height:1.35}
+.check input {width:1.25rem;flex:none;accent-color:#165954}
+.grid textarea {width:100%;min-height:6rem;border:1px solid #779794;border-radius:.5rem;padding:.7rem;font:inherit}
+@media print{.map,.controls,.grid textarea{display:none}.check input{min-height:0}}
+.guideTool {padding:1.2rem;background:var(--pale);border-radius:1rem}
+.guideTool .filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.guide .filters .check{display:flex;font-weight:400}
+.guide fieldset{border:1px solid var(--edge);border-radius:.7rem}
+@media print{
+ .guide:has(.guideTool)>:not(:has(.guideTool)),.library:has(.guideTool)>:not(.guideTool){display:none}
+ .guide:has(.guideTool) .guideTool{display:block}
+ .guide:has(section[id="comparar"]) *:not(:has(section[id="comparar"])):not(section[id="comparar"]):not(section[id="comparar"] *){display:none}
+ .guide:has(section[id="comparar"]) .layout{display:block}
+ .guide section[id="comparar"] article{break-inside:avoid}
+ .guide section[id="comparar"] .printUrl{white-space:pre-wrap;display:block}
+}

@@ -13,7 +13,7 @@ const modes={
  day:["Centro de día","Centre de dia",4],
  home:["Vivienda con apoyo","Habitatge amb suport",12]
 } as const;
-const target={
+export const target={
  older:["personas mayores","gent gran","gc"],
  intellectual:["discapacidad intelectual","discapacitat intel·lectual","dc"],
  physical:["discapacidad física","discapacitat física","dc"],
@@ -41,7 +41,7 @@ export function decode(code:Code,data:{imported:string;items:unknown[][]}):Item[
     m[2]===3?"residencias residencies":m[2]===4?"centros de dia centres de dia":"viviendas habitatges",
     profile==="older"?"mayores geriatrica gent gran":profile==="memory"?"demencia":""
    ].join(" ")).replace(/[^a-z0-9]+/g," ");
-   return {slug:"centro-"+code+"-"+id.toLowerCase(),register:id,registry:code,keywords:" "+keywords+" ",
+   return {slug:"centro-"+code+"-"+id.toLowerCase(),register:id,specialty:profile,registry:code,keywords:" "+keywords+" ",
     title:[name,name],group:1,area:4,region,province,town,county,address,phone,owner,capacity:capacity??undefined,lat,lon,
     body,step:mode==="home"?housing:phone?visit:contact,profiles:p[2],tags:"",categories:[m[2]],reviewed:data.imported,
     org,url:code==="gal"?"https://ruepss.xunta.gal/XiacWeb/centros/publico/aCentroPublico.do?{actionForm.id_cent}="+id:url};

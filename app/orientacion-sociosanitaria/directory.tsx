@@ -1,5 +1,8 @@
 "use client";
-import {registries,loadServices} from "./registry";
+import {identify,collapse,sitePath,displayName} from "./sites";
+import ResultsMap from "./results-map";
+import Tools from "./tools";
+import {target,registries,loadServices} from "./registry";
 import {useEffect,useState,useMemo} from "react";
 import {catalog,categories,codes,distance,search,names,profiles,provinces,roots,route,territory,type Item} from "./catalog";
 import {question} from "./questions";
@@ -20,6 +23,13 @@ export default function Directory({ca}:{ca:boolean}){
  const [failed,unavailable]=useState<string[]>([]);
  const [loading,busy]=useState(true);
  const [selected,selectService]=useState("");
+ const [ungrouped,split]=useState(false);
+ const [overview,toggleMap]=useState(false);
+ const [notes,annotate]=useState<Record<string,string>>({});
+ const [preferences,prefer]=useState<string[]>([]);
+ const [specialty,specialize]=useState("");
+ const {byId}=useMemo(()=>identify(external),[external]);
+ const hints=useMemo(()=>Array.from(new Set(external.flatMap(e=>[e.town,e.address?.match(/\b\d{5}\b/)?.[0]||""]).filter(Boolean))).sort(),[external]);
  const combined=useMemo(()=>catalog.concat(external),[external]);
  useEffect(()=>{
    const abort=new AbortController();
@@ -98,6 +108,7 @@ export default function Directory({ca}:{ca:boolean}){
  const results=(panel==="buscar"?county:[]).filter(e=>(!f.town||!e.town||e.town===f.town)
  &&(!f.town||!e.county||matchedCounties.has(e.county))
  &&(!f.profile||e.profiles.includes(f.profile))&&(!f.kind||e.categories.includes(Number(f.kind)))
+ &&(!specialty||e.specialty===specialty)
  &&(!f.only||liked.includes(e.slug))
  &&(!f.owner||f.owner===e.owner)&&(!f.fund||e.fund===f.fund||f.fund==="total"&&e.fund==="partial")
  &&(!f.radius||center.length>0&&km(e)<=Number(f.radius))&&(!centersOnly||!!e.address||!!e.registry))
@@ -109,15 +120,19 @@ export default function Directory({ca}:{ca:boolean}){
    const priority=(e:Item)=>Number(Boolean(f.region&&e.region))+Number(Boolean(f.town&&e.town))*2;
    return Number(!!a.e.end&&a.e.end<today)-Number(!!b.e.end&&b.e.end<today)||b.rank-a.rank||priority(b.e)-priority(a.e);
  }).map(x=>x.e);
- const visible=results.filter(e=>group===-1||e.group===group);
- const reset=()=>{change(empty);locate([]);selectGroup(-1);order("");centers(false);expand(false)};
- const count=[f.profile,f.kind,f.region,f.owner,f.fund,f.radius,centersOnly].filter(Boolean).length;
+ const services=results.filter(e=>group===-1||e.group===group);
+ const visible=ungrouped?services:collapse(services,byId);
+ function members(e:Item){return ungrouped?[e]:byId.get(e.slug)||[e]}
+ const displayed=(e:Item)=>members(e)[0];
+ const compareId=(e:Item)=>displayed(e).slug;
+ const reset=()=>{change(empty);specialize("");locate([]);selectGroup(-1);order("");centers(false);expand(false)};
+ const count=[f.profile,f.kind,f.region,f.owner,f.fund,f.radius,centersOnly,specialty].filter(Boolean).length;
  const list=plan&&panel==="ruta"?route(f.profile,f.region,f.age,f.status,today,f):[];
  const nearby=plan&&panel==="ruta"&&f.town?county.filter(e=>e.registry&&e.town===f.town&&e.profiles.includes(f.profile)&&f.age!=="child"&&(!e.profiles.includes("g")||["65","senior","over80"].includes(f.age))):[];
  const regional=(panel==="guias"?catalog:[]).filter(e=>e.slug==="dependencia-catalunya"||e.slug==="dependencia-madrid"||e.slug==="dependencia-espana");
  const chosen=combined.filter(e=>comparison.includes(e.slug));
  const current=visible.find(e=>e.slug===map);
- const href=(e:Item)=>e.registry?"#"+e.slug:roots[l]+e.slug+"/";
+ const href=(e:Item)=>members(e).length>1?sitePath(displayed(e),l):e.registry?"#"+e.slug:roots[l]+e.slug+"/";
  const active=panel==="service"?external.find(e=>e.slug===selected):undefined;
  const ownerName=(e:Item)=>e.owner==="public"?"Pública":e.owner==="private"?"Privada":e.owner==="social"?t("Iniciativa social","Iniciativa social"):t("Sin confirmar","Sense confirmar");
  const link=(e:Item)=><a href={href(e)}>{e.title[l]}</a>;
@@ -157,6 +172,7 @@ export default function Directory({ca}:{ca:boolean}){
  {panel==="service"&&<section className={styles.library}>
  <a href="#buscar">← {t("Volver al buscador","Torna al cercador")}</a>
  {active?<><h2>{active.title[l]}</h2>
+ {byId.has(active.slug)&&<a href={sitePath(byId.get(active.slug)![0],l)}>{t("Todos los servicios del centro","Tots els serveis del centre")} →</a>}
  <p>{active.body[l]} · {territory(active,l)}</p>
  {active.address&&<p>{active.address}</p>}
  {active.phone&&<a href={"tel:+34"+active.phone}>{active.phone}</a>}
@@ -174,7 +190,8 @@ export default function Directory({ca}:{ca:boolean}){
  <label htmlFor="consulta">{t("¿Qué necesitas encontrar?","Què necessites trobar?")}</label>
  <div className={styles.bar}>
  {icon(tabs[0][2])}
- <input type="search" id="consulta" autoComplete="off" placeholder={t("Ayudas, residencias, trámites…","Ajuts, residències, tràmits…")} value={f.q} onChange={ev=>change({q:ev.target.value})}/>
+ <datalist id="municipios">{f.q.length>=2&&hints.filter(h=>h.toLocaleLowerCase().startsWith(f.q.toLocaleLowerCase())).slice(0,12).map(h=><option key={h} value={h}/>)}</datalist>
+ <input list="municipios" type="search" id="consulta" autoComplete="off" placeholder={t("Recurso, municipio o código postal…","Recurs, municipi o codi postal…")} value={f.q} onChange={ev=>change({q:ev.target.value})}/>
  <button className={styles.primary}>{t("Buscar","Cerca")}</button>
  </div></form>
  <div className={styles.examples}>
@@ -186,6 +203,8 @@ export default function Directory({ca}:{ca:boolean}){
  <button onClick={()=>expand(!filters)} aria-expanded={filters} aria-controls="opciones">{icon("M3 6h18M3 12h18M3 18h18M8 4v4m8 2v4m-5 2v4")}{t("Filtros","Filtres")}{count>0?" ("+count+")":""}</button>
  <button aria-pressed={f.only} onClick={()=>{chooseGroup(-1);change({only:!f.only})}}>{icon("M6 3h12v18l-6-4-6 4z")}{t("Favoritos","Preferits")} ({liked.length})</button>
  <button aria-pressed={centersOnly} onClick={()=>{chooseGroup(-1);centers(!centersOnly)}}>{t("Solo centros","Només centres")}</button>
+ <button aria-pressed={overview} onClick={()=>toggleMap(!overview)}>{overview?t("Ocultar mapa","Amaga mapa"):"Mapa"}</button>
+ <button aria-pressed={ungrouped} onClick={()=>{split(!ungrouped);compare([]);more(6)}}>{ungrouped?t("Agrupar por centro","Agrupa per centre"):t("Separar servicios","Separa serveis")}</button>
  {(count>0||f.q||f.only||group!==-1)&&<button className={styles.clear} onClick={()=>{chooseGroup(-1);reset()}}>{resetLabel}</button>}
  </div>
  {count>0&&<div className={styles.applied}>
@@ -195,6 +214,10 @@ export default function Directory({ca}:{ca:boolean}){
  <aside aria-label={t("Filtros","Filtres")} id="opciones" className={styles.side} data-expanded={filters}>
  <div className={styles.filters}>
  {field("profile",t("Situación personal","Situació personal"),profiles[l],codes.split(""))}
+ <label>{t("Colectivo del registro","Col·lectiu del registre")}<select value={specialty} onChange={ev=>{specialize(ev.target.value);more(6)}}>
+ <option value="">{t("Todos","Tots")}</option>
+ {Object.entries(target).map(([v,item])=><option key={v} value={v}>{item[l]}</option>)}
+ </select></label>
  {field("kind",t("Tipo de recurso","Tipus de recurs"),categories[l],categories[l].map((_,i)=>String(i)))}
  {field("region",t("Comunidad autónoma","Comunitat autònoma"),Object.keys(provinces))}
  {places}
@@ -208,7 +231,7 @@ export default function Directory({ca}:{ca:boolean}){
  if(!navigator.geolocation)return fail();
  navigator.geolocation.getCurrentPosition(pos=>{locate([pos.coords.latitude,pos.coords.longitude]);warn("")},fail,{timeout:10000});
  }}>{t("Usar mi ubicación","Utilitza la meva ubicació")}</button>
- {center.length>0&&field("radius",t("Radio en línea recta","Radi en línia recta"),["10 km","25 km","50 km","100 km","250 km"],["10","25","50","100","250"])}
+ {center.length>0&&field("radius",t("Radio en línea recta","Radi en línia recta"),["5 km","10 km","25 km","50 km","100 km","250 km"],["5","10","25","50","100","250"])}
  </div><p>{t("Solo se filtran datos documentados. El radio excluye fichas sin coordenadas. La posición se calcula en tu dispositivo.","Només es filtren dades documentades. El radi exclou fitxes sense coordenades. La posició es calcula al dispositiu.")}</p>
  </details>
 
@@ -226,8 +249,9 @@ export default function Directory({ca}:{ca:boolean}){
  <option value="">{f.radius?t("Distancia","Distància"):t("Relevancia","Rellevància")}</option>
  <option value="az">A – Z</option><option value="recent">{t("Última revisión","Última revisió")}</option></select>
  </div>
- {centersOnly&&<p>{t("Cada resultado corresponde a un servicio inscrito. El radio de búsqueda solo incluye centros con coordenadas publicadas.","Cada resultat correspon a un servei inscrit. El radi de cerca només inclou centres amb coordenades publicades.")}</p>}
- <div className={styles.categories}>
+ {services.length!==visible.length&&<p>{services.length} {t("fichas antes de agrupar. Cada servicio conserva sus plazas y referencia.","fitxes abans d’agrupar. Cada servei conserva les places i la referència.")}</p>}
+ {overview&&<ResultsMap key={JSON.stringify([f,group,specialty,ungrouped,centersOnly,visible.length])} items={visible.filter(e=>e.registry||e.address)} href={href} l={l}/>}
+  <div className={styles.categories}>
  {[t("Todos","Tots"),...groups].map((label,i)=>
  <button key={label} id={anchors[i-1]} aria-pressed={group===i-1} onClick={()=>chooseGroup(i-1)}>{label}</button>)}
  </div>
@@ -236,8 +260,16 @@ export default function Directory({ca}:{ca:boolean}){
  <p>{f.only&&!liked.length?t("Usa el marcador de una ficha para guardarla en este navegador.","Fes servir el marcador d’una fitxa per desar-la al navegador."):t("Prueba con menos palabras o amplía la zona de búsqueda.","Prova amb menys paraules o amplia la zona de cerca.")}</p>
  <button onClick={()=>{chooseGroup(-1);reset()}}>{t("Ver todo el catálogo","Veure tot el catàleg")}</button></div>}
   {chosen.length>0&&<section id="comparar"><h2>{t("Comparar centros","Compara centres")}</h2>
- <div className={styles.grid}>{chosen.map(e=><article key={e.slug}>{link(e)}<small>{e.address} · {e.phone}</small><p>{e.body[l]}</p>{e.registry&&<small>{territory(e,l)} · {ownerName(e)} · {e.capacity??"—"} {t("plazas","places")}</small>}{finance(e)}<button onClick={()=>compare(toggle(comparison,e.slug))}>{t("Quitar","Treu")}</button></article>)}</div></section>}
- {current&&<section id="mapa"><h2>{current.title[l]}</h2><p>{current.address}</p>
+ <p>{t("Hasta cuatro centros. Las notas se pierden al recargar la página. Evita incluir datos personales.","Fins a quatre centres. Les notes es perden en recarregar la pàgina. Evita incloure dades personals.")}</p>
+ <div className={styles.grid}>{chosen.map(e=><article key={e.slug}><h3>{link(e)}</h3>
+ <small>{e.address||e.town} · {ownerName(e)} {center.length>0&&e.lat!=null?" · "+km(e).toFixed(1)+" km":""}</small>
+ {members(e).map(service=><div key={service.slug}><strong>{service.body[l]}</strong><p>{service.register} · {service.capacity??"—"} {t("plazas","places")} · {service.phone}</p></div>)}
+ <small>{t("Financiación","Finançament")} · {finance(e)}<br/>{t("Tarifa","Tarifa")} · {e.price?.[l]??t("Por confirmar","Per confirmar")}<br/>{e.org} · {e.reviewed}</small>
+ <textarea aria-label={t("Notas sobre ","Notes sobre ")+e.title[l]} placeholder={t("Notas de la visita","Notes de la visita")} value={notes[e.slug]||""} onChange={ev=>annotate({...notes,[e.slug]:ev.target.value})}/>
+ <p className={styles.printUrl}>{notes[e.slug]}</p>
+ <button onClick={()=>compare(toggle(comparison,e.slug))}>{t("Quitar","Treu")}</button></article>)}</div>
+ <button onClick={()=>window.print()}>{print}</button></section>}
+  {current&&<section id="mapa"><h2>{current.title[l]}</h2><p>{current.address}</p>
  <iframe title={current.title[l]} loading="lazy" referrerPolicy="no-referrer" src={"https://www.openstreetmap.org/export/embed.html?bbox="+[current.lon!-.012,current.lat!-.008,current.lon!+.012,current.lat!+.008].join(",")+"&layer=mapnik&marker="+current.lat+","+current.lon}/>
  <button onClick={()=>show("")}>{t("Cerrar mapa","Tanca el mapa")}</button></section>}
 
@@ -245,17 +277,18 @@ export default function Directory({ca}:{ca:boolean}){
  {visible.slice(0,limit).map((e,i)=><article key={e.slug} id={"item-"+i} tabIndex={-1} data-group={e.group}>
  <div className={styles.meta}><small>{categories[l][e.categories[0]]}</small>
  <button title={t("Favorito","Preferit")} aria-label={t("Favorito","Preferit")+" · "+e.title[l]} aria-pressed={liked.includes(e.slug)} onClick={()=>favorite(e.slug)}>{icon("M6 3h12v18l-6-4-6 4z")}</button></div>
- <h3>{link(e)}</h3>
+ <h3>{members(e).length>1?<a href={href(e)}>{displayName(displayed(e))}</a>:link(e)}</h3>
  <small>{territory(e,l)} · {e.org}</small>
  {e.end&&today&&e.end<today&&<strong>{t("Convocatoria cerrada","Convocatòria tancada")}</strong>}
- <p>{e.body[l]}</p>
- {e.registry&&<small>{ownerName(e)} · {e.register}{e.capacity?" · "+e.capacity+t(" plazas registradas"," places registrades"):""}</small>}
+ {members(e).length>1?<><strong>{members(e).length} {t("servicios en el centro","serveis al centre")}</strong>
+ {members(e).map(x=><small key={x.slug}><a href={"#"+x.slug}>{x.body[l]}</a> · {x.register} · {x.capacity??"—"} {t("plazas","places")}</small>)}</>:<p>{e.body[l]}</p>}
+ {e.registry&&members(e).length===1&&<small>{ownerName(e)} · {e.register}{e.capacity?" · "+e.capacity+t(" plazas registradas"," places registrades"):""}</small>}
  {(e.address||e.registry)&&<>
  {e.address&&<small>{e.address} {center.length>0&&e.lat!=null&&" · "+km(e).toFixed(1)+" km"}</small>}
  {e.phone&&<a href={"tel:+34"+e.phone.replaceAll(" ","")}>{e.phone}</a>}
  {e.lat!=null&&e.lon!=null?<>
  <a href="#mapa" onClick={ev=>{ev.preventDefault();show(e.slug);requestAnimationFrame(()=>document.getElementById("mapa")?.scrollIntoView())}}>{t("Abrir mapa","Obre el mapa")} · OpenStreetMap</a></>:e.address?<a referrerPolicy="no-referrer" href={"https://www.openstreetmap.org/search?query="+encodeURIComponent(e.address+", "+e.town+", España")}>{t("Buscar dirección en el mapa","Cerca adreça al mapa")} ↗</a>:null}
- <button disabled={comparison.length>=4&&!comparison.includes(e.slug)} aria-pressed={comparison.includes(e.slug)} onClick={()=>compare(toggle(comparison,e.slug))}>{t("Comparar","Compara")}</button>
+ <button disabled={comparison.length>=4&&!comparison.includes(compareId(e))} aria-pressed={comparison.includes(compareId(e))} onClick={()=>compare(toggle(comparison,compareId(e)))}>{t("Comparar","Compara")}</button>
  {comparison.length>0&&<a href="#comparar">{t("Ver selección","Veure selecció")} ({comparison.length})</a>}</>}
 
  <div className={styles.actions}>
@@ -279,6 +312,8 @@ export default function Directory({ca}:{ca:boolean}){
  {field("profile",t("Situación","Situació"),profiles[l],codes.split(""))}
  {field("age",t("Edad","Edat"),["< 18","18–64","65","66–80","> 80"],["child","adult","65","senior","over80"])}
  {field("status",t("Dependencia","Dependència"),ca?["Sense sol·licitar","En tràmit","Reconeguda"]:["Sin solicitar","En trámite","Reconocida"],["new","waiting","done"])}
+ <fieldset><legend>{t("Prioridades opcionales","Prioritats opcionals")}</legend>
+ {["home","relief","residence","support"].map((id,i)=><label className={styles.check} key={id}><input type="checkbox" checked={preferences.includes(id)} onChange={()=>{prefer(toggle(preferences,id));open(false)}}/>{(ca?["Continuar a casa","Descans del cuidador","Buscar residència","Necessito supervisió"]:["Seguir en casa","Respiro del cuidador","Buscar residencia","Necesito supervisión"])[i]}</label>)}</fieldset>
  <button disabled={!f.region||!f.age||!f.profile||!f.status} onClick={()=>{open(true);requestAnimationFrame(()=>document.getElementById("plan")?.focus())}}>{t("Crear mi ruta","Crea la ruta")}</button>
  </div></div>
  {plan&&<section id="plan" tabIndex={-1} aria-live="polite" className={styles.plan}>
@@ -286,10 +321,14 @@ export default function Directory({ca}:{ca:boolean}){
  <p>{profiles[l][codes.indexOf(f.profile)]} · {t("Orientación sin garantía de acceso. Revisa edad y municipio en cada ficha.","Orientació sense garantia d’accés. Revisa edat i municipi a cada fitxa.")}</p>
  <p>{f.status==="waiting"?t("Recupera el resguardo y consulta el estado y los requerimientos pendientes con el órgano gestor.","Recupera el resguard i consulta l’estat i els requeriments pendents amb l’òrgan gestor."):t("Empieza por servicios sociales municipales. Lleva una lista de necesidades y apoyos disponibles.","Comença per serveis socials municipals. Porta una llista de necessitats i suports disponibles.")}</p>
  {!list.length&&<p>{t("No hay fichas específicas para esta combinación. Puedes consultar el catálogo general.","No hi ha fitxes específiques per a aquesta combinació. Pots consultar el catàleg general.")}</p>}
+ {preferences.includes("home")&&<p>{t("Pregunta por ayuda domiciliaria, teleasistencia y adaptación de la vivienda.","Pregunta per ajuda domiciliària, teleassistència i adaptació de l’habitatge.")}</p>}
+ {preferences.includes("relief")&&<p>{t("Prepara fechas de descanso y consulta estancias temporales y centros de día.","Prepara dates de descans i consulta estades temporals i centres de dia.")}</p>}
+ {preferences.includes("support")&&<p>{t("Anota en qué tareas y franjas horarias falta supervisión y acuerda un apoyo de sustitución.","Anota en quines tasques i franges horàries falta supervisió i acorda un suport de substitució.")}</p>}
+ {preferences.includes("residence")&&<p><a href="#guias">{t("Preparar la visita y calcular el coste","Prepara la visita i calcula el cost")}</a></p>}
  <ol>{list.map(e=><li key={e.slug}>{link(e)} · {territory(e,l)}<p>{e.body[l]} {e.step[l]}</p><a href={e.url} referrerPolicy="no-referrer">{e.org} ↗</a><small className={styles.printUrl}>{e.url}</small></li>)}</ol>
  {nearby.length>0&&<><h3>{t("Servicios del municipio","Serveis del municipi")} ({nearby.length})</h3>
  <p>{t("Consulta la disponibilidad y los requisitos con cada servicio.","Consulta la disponibilitat i els requisits amb cada servei.")}</p>
- <ul>{nearby.slice(0,6).map(e=><li key={e.slug}>{link(e)} · {e.body[l]} {e.phone}</li>)}</ul>
+ <ul>{nearby.sort((a,b)=>Number(b.categories.includes(preferences.includes("residence")?3:4))-Number(a.categories.includes(preferences.includes("residence")?3:4))).slice(0,6).map(e=><li key={e.slug}>{link(e)} · {e.body[l]} {e.phone}</li>)}</ul>
  <a href="#buscar" onClick={()=>{setCatalog({...empty,region:f.region,town:f.town,profile:f.profile,province:f.province,county:f.county});centers(true)}}>{t("Consultar todos","Consulta’ls tots")}</a></>}
  <button onClick={()=>window.print()}>{print}</button></section>}
 
@@ -301,7 +340,7 @@ export default function Directory({ca}:{ca:boolean}){
  <ul>{[...catalog].sort((a,b)=>b.reviewed.localeCompare(a.reviewed)).map(e=><li key={e.slug}><time>{e.reviewed}</time> · {link(e)}</li>)}</ul></details>
  <a href="/directorio.xml">{t("Suscribirse a novedades por RSS","Subscriu-te a novetats per RSS")}</a>
 </section>}
- {panel==="guias"&&<section id="guias" className={styles.library}> <h2>{t("Dependencia por territorio","Dependència per territori")}</h2>
+ {panel==="guias"&&<section id="guias" className={styles.library}><Tools ca={ca}/> <h2>{t("Dependencia por territorio","Dependència per territori")}</h2>
  <nav>{regional.map(e=><span key={e.slug}>{link(e)}</span>)}</nav>
  <h2>{t("Guías prácticas","Guies pràctiques")}</h2>
  <nav>{catalog.filter(e=>["pia","regcess","vivienda","apoyo-escolar","ceapat","justicia-gratuita"].includes(e.slug)).map(e=><span key={e.slug}>{link(e)}</span>)}</nav>
