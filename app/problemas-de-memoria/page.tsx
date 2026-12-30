@@ -91,7 +91,7 @@ export default function MemoryProblemsPage() {
           <section>
             <h2>Qué se explora además de la memoria</h2>
             <p>
-              La memoria no funciona de forma aislada. Para interpretar adecuadamente una queja de memoria puede ser necesario explorar atención, velocidad de procesamiento, lenguaje, funciones ejecutivas, aprendizaje y otros procesos cognitivos.
+              La memoria no funciona de forma aislada. Para interpretar adecuadamente una queja de memoria puede ser necesario explorar atención, velocidad de procesamiento, lenguaje, funciones ejecutivas, aprendizaje y otros procesos cognitivos. <a href="/evaluacion-neuropsicologica/">Evaluar la atención y la concentración</a> ayuda a distinguir si la dificultad aparece al registrar la información o al recordarla después.
             </p>
             <p>
               También se revisan antecedentes, evolución de los síntomas, estado emocional, sueño, medicación y autonomía en actividades de la vida diaria. Esta integración ayuda a diferenciar perfiles que pueden parecer similares en la vida cotidiana pero responden a mecanismos distintos.
