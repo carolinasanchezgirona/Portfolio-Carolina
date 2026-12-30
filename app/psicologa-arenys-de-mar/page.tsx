@@ -3,9 +3,9 @@ import "../seo-pages.css";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Psicóloga en Arenys de Mar",
+  title: "Psicóloga en Arenys de Mar · Primera visita y cómo llegar",
   description:
-    "Psicóloga en Arenys de Mar: terapia para adultos, ansiedad y duelo. Neuropsicología, memoria y evaluación del TDAH y TEA adulto. Consulta presencial.",
+    "Consulta de psicología y neuropsicología en Carrer Barcelona 8, Arenys de Mar. Conoce el espacio, consulta las tarifas y reserva tu primera visita.",
   alternates: { canonical: "/psicologa-arenys-de-mar/" },
   openGraph: {
     title: "Psicóloga en Arenys de Mar | Carolina Sánchez Girona",
@@ -59,13 +59,14 @@ export default function LocalPsychologistPage() {
         <div className="editorial-wrap seo-hero-inner">
           <p className="seo-breadcrumbs"><a href="/">Inicio</a><span>·</span><span>Arenys de Mar</span></p>
           <p className="editorial-eyebrow">Consulta en Arenys de Mar · Maresme</p>
-          <h1>Psicóloga General Sanitaria y Neuropsicóloga en Arenys de Mar</h1>
+          <h1>Psicóloga en Arenys de Mar para adultos y familias</h1>
           <p className="seo-lead">
-            Soy Carolina Sánchez Girona, psicóloga sanitaria y neuropsicóloga. Atiendo a personas adultas con dificultades emocionales y a quienes consultan por cambios de memoria, atención o funcionamiento cognitivo. La consulta está en Arenys de Mar, con atención online cuando es adecuada.
+            Soy Carolina Sánchez Girona, psicóloga sanitaria y neuropsicóloga. Atiendo a personas adultas con dificultades emocionales y a quienes consultan por cambios de memoria, atención o funcionamiento cognitivo. Te atiendo en <a href="#consulta-map-title">Carrer Barcelona 8, local, Arenys de Mar</a>. La primera visita dura 60 minutos.
           </p>
           <div className="seo-actions">
             <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir cita</a>
             <a className="editorial-btn editorial-btn-secondary" href="#como-puedo-ayudarte">Ver áreas de atención</a>
+            <a className="editorial-card-link" href="#consulta-map-title">Cómo llegar →</a>
           </div>
         </div>
       </section>
@@ -185,7 +186,7 @@ export default function LocalPsychologistPage() {
               <li><span>Modalidad</span><strong>Presencial y online</strong></li>
               <li><span>Ubicación</span><strong>Arenys de Mar</strong></li>
             </ul>
-            <p className="seo-card-note">La sesión de Psicología General Sanitaria tiene una tarifa de 60 € y la sesión de Neuropsicología de 75 €, ambas de 60 minutos. Las evaluaciones neuropsicológicas que requieran varias sesiones, pruebas específicas o informe se valoran aparte.</p>
+            <p className="seo-card-note">La sesión de Psicología General Sanitaria tiene una tarifa de 60 € y la sesión de Neuropsicología de 75 €, ambas de 60 minutos. Las evaluaciones neuropsicológicas que requieran varias sesiones, pruebas específicas o informe se valoran aparte. <a href="/tarifas-evaluaciones/">Ver tarifas de evaluación</a>.</p>
             <a className="editorial-btn editorial-btn-primary" href="/cita/">Consultar disponibilidad</a>
           </div>
 
