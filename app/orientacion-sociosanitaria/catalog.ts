@@ -79,7 +79,7 @@ const index = new Map(catalog.map(e=>{
  const text=searchText(e);
  return [e.slug,{text,words:new Set(text.split(/[^a-z0-9]+/)),title:normalize(e.title.join(" ")+(e.slug==="sad-arenys"?" ajuda a domicili":""))}] as const;
 }));
-const stop=new Set(["de","la","el","en","los","las","del","para","per","les","els","al","y","i","un","una"]);
+const stop=new Set(["a","de","la","el","en","los","las","del","para","per","les","els","al","y","i","un","una"]);
 export function search(q:string){
  const input=normalize(q).split(/[^a-z0-9]+/).filter(Boolean);
  const useful=input.filter(w=>!stop.has(w));
