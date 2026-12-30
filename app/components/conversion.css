@@ -60,3 +60,20 @@
 
 /* Contrastes detectados por axe en la auditoría pública del 11/12/2026. */
 .global-shell :is(.captacion-index,.psychology-reason-index,.resources-hero-note>span,.resource-card-status,.seo-breadcrumbs>span,.site-global-nav .site-nav-group>summary){color:#304750!important}
+
+.global-shell .service-nav-column {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 1rem;
+}
+.global-shell .service-nav-category strong {
+  color: #304750;
+  border-bottom-color: #b7c9ca;
+}
+.global-shell .service-nav-category a[aria-current="page"] {
+  color: #173c42 !important;
+  background: #e5f1ef !important;
+  box-shadow: inset 3px 0 #23645c;
+  font-weight: 700;
+}
