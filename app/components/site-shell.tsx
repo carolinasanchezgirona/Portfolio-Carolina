@@ -43,7 +43,6 @@ const serviceGroups = [
   { label: "Neuropsicología", links: [
     {href:"/neuropsicologia/",label:"Neuropsicología clínica"},
     {href:"/problemas-de-memoria/",label:"Memoria y cambios cognitivos"},
-    {href:"/familiares-y-cuidadores-de-personas-con-demencia/",label:"Familiares y cuidadores"},
     {href:"/evaluacion-neuropsicologica/",label:"Evaluación neuropsicológica"},
     {href:"/evaluacion-tdah-adultos/",label:"TDAH en adultos"},
     {href:"/evaluacion-tea-adultos/",label:"TEA en adultos"},
@@ -52,10 +51,13 @@ const serviceGroups = [
     {href:"/evaluacion-dislexia/",label:"Evaluación de dislexia"},
     {href:"/rehabilitacion-neuropsicologica/",label:"Rehabilitación neuropsicológica"},
   ]},
-  { label: "Servicios especializados", links: [
-    {href:"/consultoria-neuropsicologica-juridica/",label:"Consultoría neuropsicológica"},
+  { label: "Pacientes y familias", links: [
     {href:"/orientacion-sociosanitaria/",label:"Orientación sociosanitaria"},
-    {href:"/residencias/",label:"Residencias y centros"},
+    {href:"/familiares-y-cuidadores-de-personas-con-demencia/",label:"Cuidar a una persona con demencia"},
+  ]},
+  { label: "Consultoría y colaboración", links: [
+    {href:"/consultoria-neuropsicologica-juridica/",label:"Consultoría neuropsicológica"},
+    {href:"/residencias/",label:"Residencias y centros de día"},
     {href:"/profesionales-y-centros/",label:"Colaboración profesional"},
   ]},
 ];
@@ -75,6 +77,19 @@ function SiteHeader({ pathname }: { pathname: string }) {
   const currentPath = pathname === "/" || pathname.endsWith("/") ? pathname : pathname + "/";
   const caPath = caPaths[currentPath] || "/ca/";
   const currentPage = (href: string) => currentPath === href ? "page" as const : undefined;
+  const [psychology, neuropsychology, ...support] = serviceGroups;
+  const serviceMenu = [[psychology], [neuropsychology], support].map(column => (
+    <div key={column[0].label} className="service-nav-column">
+      {column.map(group => (
+        <div key={group.label} className="service-nav-category" role="group" aria-label={group.label}>
+          <strong>{group.label}</strong>
+          {group.links.map(({href, label}) => (
+            <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>
+          ))}
+        </div>
+      ))}
+    </div>
+  ));
   const servicesActive = servicePaths.some(href => currentPath === href);
 
   return (
@@ -91,7 +106,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
         <details className={"site-nav-group" + (servicesActive ? " is-current" : "")}>
           <summary>Servicios <ChevronIcon /></summary>
           <div className="site-nav-submenu service-nav-balanced">
-            {serviceGroups.map(group => <div key={group.label} className="service-nav-category"><strong>{group.label}</strong>{group.links.map(({href,label}) => <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>)}</div>)}
+            {serviceMenu}
           </div>
         </details>
         <a href="/recursos/" aria-current={currentPage("/recursos/")}>Recursos</a>
@@ -114,7 +129,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
             <details className="site-mobile-nav-section">
               <summary>Servicios <ChevronIcon /></summary>
               <div className="site-mobile-nav-items">
-                {serviceGroups.map(group => <div key={group.label} className="service-nav-category"><strong>{group.label}</strong>{group.links.map(({href,label}) => <a key={href} href={href} aria-current={currentPage(href)}>{label}</a>)}</div>)}
+                {serviceMenu}
               </div>
             </details>
             <a href="/recursos/" aria-current={currentPage("/recursos/")}>Recursos</a>
