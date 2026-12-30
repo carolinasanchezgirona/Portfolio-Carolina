@@ -190,7 +190,7 @@ export default function Directory({ca}:{ca:boolean}){
  <label htmlFor="consulta">{t("¿Qué necesitas encontrar?","Què necessites trobar?")}</label>
  <div className={styles.bar}>
  {icon(tabs[0][2])}
- <datalist id="municipios">{f.q.length>=2&&hints.filter(h=>h.toLocaleLowerCase().startsWith(f.q.toLocaleLowerCase())).slice(0,12).map(h=><option key={h} value={h}/>)}</datalist>
+ <datalist id="municipios">{f.q.length>=2&&hints.filter((h): h is string=>typeof h==="string"&&h.toLocaleLowerCase().startsWith(f.q.toLocaleLowerCase())).slice(0,12).map(h=><option key={h} value={h}/>)}</datalist>
  <input list="municipios" type="search" id="consulta" autoComplete="off" placeholder={t("Recurso, municipio o código postal…","Recurs, municipi o codi postal…")} value={f.q} onChange={ev=>change({q:ev.target.value})}/>
  <button className={styles.primary}>{t("Buscar","Cerca")}</button>
  </div></form>
