@@ -62,7 +62,7 @@ export function territory(e:Item,l:number){
 export function normalize(s:string){
  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
 }
-export function matches(e:Item,q:string){
+function searchText(e:Item){
  const keys=[...e.profiles].map(c=>codes.indexOf(c));
  const terms=[...e.title,...e.body,...e.step,e.org,e.address,territory(e,0),territory(e,1),
  ...categories.flatMap(list=>e.categories.map(i=>list[i])),
@@ -70,11 +70,33 @@ export function matches(e:Item,q:string){
  keys.includes(0)?"alzheimer memoria demencia":"",
  e.tags.includes("d")?"tdah":"",e.tags.includes("l")?"dislexia":"",
  e.tags.includes("t")?"tea autismo autisme":"",e.tags.includes("a")?"altas capacidades altes capacitats":"",
- e.slug==="sad-arenys"?"sad":"",e.slug==="ingreso-minimo-vital"?"imv":""
+ e.slug==="sad-arenys"?"sad ajuda a domicili":"",e.slug==="ingreso-minimo-vital"?"imv":""
  ].join(" ");
- const haystack=normalize(terms);
- return normalize(q).split(/\s+/).every(t=>t.length<=3?haystack.split(/[^a-z0-9]+/).includes(t):haystack.includes(t));
+ return normalize(terms);
 }
+// Build once per catalogue, including bilingual terms and acronyms.
+const index = new Map(catalog.map(e=>{
+ const text=searchText(e);
+ return [e.slug,{text,words:new Set(text.split(/[^a-z0-9]+/)),title:normalize(e.title.join(" ")+(e.slug==="sad-arenys"?" ajuda a domicili":""))}] as const;
+}));
+const stop=new Set(["de","la","el","en","los","las","del","para","per","les","els","al","y","i","un","una"]);
+export function search(q:string){
+ const input=normalize(q).split(/[^a-z0-9]+/).filter(Boolean);
+ const useful=input.filter(w=>!stop.has(w));
+ const words=useful.length?useful:input;
+ return (e:Item)=>{
+   if(!words.length)return 0;
+   const row=index.get(e.slug)!;
+   let score=0;
+   for(const w of words){
+     if(w.length<=3&&!row.words.has(w)||w.length>3&&!row.text.includes(w))return -1;
+     if(row.title.includes(w))score+=10;
+     if(row.words.has(w))score++;
+   }
+   return score;
+ };
+}
+export function matches(e:Item,q:string){return search(q)(e)>=0}
 export function distance(a:number,b:number,e:Item){
  if(e.lat==null||e.lon==null)return Infinity;
  const r=Math.PI/180;
