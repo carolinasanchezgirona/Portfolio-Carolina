@@ -52,7 +52,7 @@ const serviceGroups = [
     {href:"/rehabilitacion-neuropsicologica/",label:"Rehabilitación neuropsicológica"},
   ]},
   { label: "Pacientes y familias", links: [
-    {href:"/orientacion-sociosanitaria/",label:"Orientación sociosanitaria"},
+    {href:"/orientacion-sociosanitaria/",label:"Directorio sociosanitario"},
     {href:"/familiares-y-cuidadores-de-personas-con-demencia/",label:"Cuidar a una persona con demencia"},
   ]},
   { label: "Consultoría y colaboración", links: [
@@ -75,7 +75,7 @@ function PatientIcon() {
 
 function SiteHeader({ pathname }: { pathname: string }) {
   const currentPath = pathname === "/" || pathname.endsWith("/") ? pathname : pathname + "/";
-  const caPath = caPaths[currentPath] || "/ca/";
+  const caPath = caPaths[currentPath] || (currentPath.startsWith("/orientacion-sociosanitaria/") ? currentPath.replace("/orientacion-sociosanitaria/", "/ca/orientacio-sociosanitaria/") : "/ca/");
   const currentPage = (href: string) => currentPath === href ? "page" as const : undefined;
   const [psychology, neuropsychology, ...support] = serviceGroups;
   const serviceMenu = [[psychology], [neuropsychology], support].map(column => (
@@ -200,7 +200,7 @@ function SiteFooter() {
           <a href="/primera-visita/">Guía de primera visita</a>
           <a href="/profesionales-y-centros/">Profesionales y centros</a>
           <a href="/ca/" lang="ca">Informació en català</a>
-          <a href="/orientacion-sociosanitaria/">Orientación sociosanitaria</a>
+          <a href="/orientacion-sociosanitaria/">Directorio sociosanitario</a>
           <a href="/recursos/">Recursos y materiales</a>
           <a href="/articulos/">Blog</a>
           <a href="/mi-espacio/">Mi espacio</a>
@@ -293,11 +293,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   if (pathname === "/ca/cita" || pathname === "/ca/cita/") return <>{children}</>;
 
   if (catalan) {
-    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Orientació","/ca/orientacio-sociosanitaria/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"],["Tarifes","/ca/tarifes-avaluacions/"]];
+    const links=[["Inici","/ca/"],["Psicologia","/ca/psicologia/"],["Neuropsicologia","/ca/neuropsicologia/"],["Avaluació","/ca/avaluacio-neuropsicologica/"],["Directori","/ca/orientacio-sociosanitaria/"],["Familiars","/ca/familiars-i-cuidadors/"],["Primera visita","/ca/primera-visita/"],["Tarifes","/ca/tarifes-avaluacions/"]];
     const current=pathname.endsWith("/")?pathname:pathname+"/";
     return <div lang="ca" className="editorial-site global-shell catalan-shell">
       <a className="skip-link" href="#contenido-principal">Ves al contingut principal</a>
-      <header className="catalan-header"><a className="brand" href="/ca/"><strong>Carolina Sánchez</strong><span>Psicòloga · Neuropsicòloga</span></a><a href={esPaths[current]||"/"} lang="es">Castellano</a><a className="editorial-btn editorial-btn-primary" href="/ca/cita/">Demanar cita</a></header>
+      <header className="catalan-header"><a className="brand" href="/ca/"><strong>Carolina Sánchez</strong><span>Psicòloga · Neuropsicòloga</span></a><a href={esPaths[current]||(current.startsWith("/ca/orientacio-sociosanitaria/")?current.replace("/ca/orientacio-sociosanitaria/","/orientacion-sociosanitaria/"):"/")} lang="es">Castellano</a><a className="editorial-btn editorial-btn-primary" href="/ca/cita/">Demanar cita</a></header>
       <nav className="catalan-nav" aria-label="Navegació principal">{links.map(([label,href])=><a key={href} href={href} aria-current={current===href?"page":undefined}>{label}</a>)}</nav>
       <div id="contenido-principal" className="site-public-content" tabIndex={-1}>{children}</div>
       <footer className="editorial-footer site-global-footer"><div className="editorial-wrap"><p><strong>Carolina Sánchez Girona</strong> · Psicòloga General Sanitària i neuropsicòloga · COPC 24892 · Registre sanitari E08768201</p><p>Carrer Barcelona 8, local, Arenys de Mar · <a href="mailto:contact@carolinasanchezgirona.com">contact@carolinasanchezgirona.com</a></p><nav className="site-legal-links" aria-label="Informació legal"><a href="/ca/avis-legal/">Avís legal</a><a href="/ca/privacitat/">Privacitat</a><a href="/ca/galetes/">Galetes</a></nav></div></footer>
@@ -330,3 +330,4 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     </div>
   );
 }
+

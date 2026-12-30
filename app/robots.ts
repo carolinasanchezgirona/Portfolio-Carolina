@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       // Esta directiva no autoriza el entrenamiento de modelos.
       { userAgent: "OAI-SearchBot", allow: "/", disallow: ["/admin/"] },
     ],
-    sitemap: "https://carolinasanchezgirona.com/sitemap.xml",
+    sitemap: ["https://carolinasanchezgirona.com/sitemap.xml","https://carolinasanchezgirona.com/orientacion-sociosanitaria/sitemap.xml"],
   };
 }
+

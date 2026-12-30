@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Directory from "../../orientacion-sociosanitaria/directory";
 
-const title = "Orientació sociosanitària | Maresme i Barcelona";
-const description = "Guia per a pacients i famílies del Maresme i Barcelona. Ajuts, dependència, discapacitat, serveis i associacions de Catalunya i Espanya.";
+const title = "Directori Nacional de Recursos Sociosanitaris";
+const description = "Cerca ajuts, serveis i tràmits per necessitat i territori. Prepara una ruta per a la família i consulta fonts oficials.";
 
 export const metadata: Metadata = {
   title: { absolute: title }, description,
@@ -13,3 +13,4 @@ export const metadata: Metadata = {
 export default function Page() {
   return <Directory ca={true} />;
 }
+
