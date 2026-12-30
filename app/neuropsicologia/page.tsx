@@ -54,7 +54,7 @@ export default function NeuropsychologyPage() {
             Soy Carolina Sánchez Girona, neuropsicóloga con experiencia especializada en deterioro cognitivo y demencias. Realizo evaluación cognitiva, seguimiento y orientación a personas adultas y familias desde mi consulta en Arenys de Mar.
           </p>
           <div className="seo-actions">
-            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir cita</a>
+            <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Reservar primera visita · 75 €</a>
             <a className="editorial-btn editorial-btn-secondary" href="#cuando-consultar">Cuándo consultar</a>
           </div>
         </div><figure className="service-hero-visual"><img src="/images/neuropsicologia-hero.webp" alt="Material de evaluación neuropsicológica en una consulta: modelo cerebral y pruebas cognitivas" width="720" height="850" loading="eager" decoding="async" /></figure></div>
@@ -64,7 +64,11 @@ export default function NeuropsychologyPage() {
         <article className="seo-copy">
           <section>
             <h2>Por dónde empezar si te preocupa la memoria</h2>
-            <p>Si te preocupan los olvidos, puedes empezar por la <a href="/problemas-de-memoria/">valoración de problemas de memoria</a>. Cuando existe sospecha de deterioro cognitivo o un diagnóstico previo, ofrezco <a href="/demencias/">evaluación y seguimiento neuropsicológico en demencias</a> y <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a familiares y cuidadores</a>. También puedes consultar cómo se realiza una <a href="/evaluacion-neuropsicologica/">evaluación neuropsicológica completa</a>.</p>
+            <ul>
+              <li><strong>He notado olvidos.</strong> Consulta <a href="/problemas-de-memoria/">cuándo conviene valorar la memoria</a> y qué ejemplos puedes traer a la visita.</li>
+              <li><strong>Me han pedido un informe.</strong> Revisa <a href="/evaluacion-neuropsicologica/">cómo se realiza la evaluación neuropsicológica</a> y <a href="/tarifas-evaluaciones/">qué incluye cada modalidad</a>.</li>
+              <li><strong>Ya hay un diagnóstico de demencia.</strong> Puedo ayudarte con el <a href="/demencias/">seguimiento de los cambios cognitivos</a> y ofrecer <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a la familia</a>.</li>
+            </ul>
           </section>
           <section className="neuro-illustrated neuro-illustrated-right">
             <h2>¿Qué evalúa la neuropsicología?</h2>

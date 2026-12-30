@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { tdahPrices } from "../tarifas-evaluaciones/rates";
 import Image from "next/image";
 import "../seo-pages.css";
 import "./tdah.css";
@@ -6,9 +7,8 @@ import "./tdah.css";
 const baseUrl = "https://carolinasanchezgirona.com/evaluacion-tdah-adultos/";
 
 export const metadata: Metadata = {
-  title: "Evaluación del TDAH en adultos en Arenys de Mar y Maresme",
-  description:
-    "Evaluación de TDAH adulto en Arenys de Mar. Dos modalidades clínicas, con sesiones de evaluación, informe y devolución incluidos.",
+  title: "Evaluación del TDAH en adultos en el Maresme",
+  description: "Evaluación de TDAH en adultos en Arenys de Mar. Compara precios, sesiones y alcance de las dos modalidades. Ambas incluyen informe escrito y devolución.",
   alternates: { canonical: "/evaluacion-tdah-adultos/", languages: { es: "/evaluacion-tdah-adultos/", ca: "/ca/avaluacio-tdah-adults/" } },
   openGraph: {
     title: "Evaluación del TDAH en adultos | Carolina Sánchez",
@@ -27,7 +27,8 @@ export const metadata: Metadata = {
 const modalities = [
   {
     title: "Evaluación diagnóstica del TDAH",
-    time: "Orientativamente, 2–3 sesiones · Precio cerrado",
+    time: "Orientativamente, 2–3 sesiones",
+    price: tdahPrices.diagnostic,
     description:
       "Una evaluación clínica completa para determinar si las dificultades cumplen criterios de TDAH, valorar otras posibles explicaciones y obtener conclusiones diagnósticas fundamentadas.",
     features: [
@@ -39,7 +40,8 @@ const modalities = [
   },
   {
     title: "Evaluación neuropsicológica ampliada",
-    time: "Orientativamente, 3–4 sesiones · Precio cerrado",
+    time: "Orientativamente, 3–4 sesiones",
+    price: tdahPrices.extended,
     description:
       "Incorpora la evaluación diagnóstica y una exploración más extensa del funcionamiento cognitivo cuando existe una indicación clínica concreta.",
     features: [
@@ -132,7 +134,7 @@ export default function AdultAdhdAssessmentPage() {
           </p>
           <div className="seo-actions">
             <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir primera visita</a>
-            <a className="editorial-btn editorial-btn-secondary" href="#modalidades">Ver modalidades</a>
+            <a className="editorial-btn editorial-btn-secondary" href="#modalidades">Ver modalidades y precios</a>
           </div>
           <p className="tdah-hero-note">Atención presencial en Arenys de Mar · Psicóloga General Sanitaria y Neuropsicóloga · COPC 24892</p>
             <p className="tdah-hero-note"><a href="/orientacion-tdah-tea-adultos/">¿No sabes si tus dificultades tienen relación con TDAH, TEA u otra causa? Consulta la orientación previa →</a></p>
@@ -173,7 +175,7 @@ export default function AdultAdhdAssessmentPage() {
                   <div className="tdah-modality-top">
                     <h3>{item.title}</h3>
                   </div>
-                  <p className="tdah-time">{item.time}</p>
+                  <p className="tdah-time">{item.time} · <strong>{item.price}</strong></p>
                   <p>{item.description}</p>
                   <ul>
                     {item.features.map((feature) => <li key={feature}>{feature}</li>)}
@@ -189,6 +191,7 @@ export default function AdultAdhdAssessmentPage() {
               </div>
             </div>
             <p className="tdah-price-summary">Las modalidades incluyen sesiones de evaluación, pruebas, interpretación clínica, informe escrito y devolución. Los tratamientos posteriores se contratan por separado.</p>
+            <p>La primera visita de neuropsicología dura 60 minutos y cuesta 75 €. Antes de iniciar la evaluación acordaremos el presupuesto y cómo se aplica el importe de esa visita. <a href="/tarifas-evaluaciones/">Consultar todas las tarifas</a>.</p>
             <p className="tdah-tariffs-link"><a className="editorial-card-link" href="/tarifas-evaluaciones-adultos.pdf" download="Tarifas_evaluaciones_Carolina_Sanchez.pdf" type="application/pdf">Descargar modalidades y tarifas (PDF) →</a></p>
           </section>
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "../seo-pages.css";
 
 export const metadata: Metadata = {
-  title: "Evaluación de problemas de memoria en Arenys de Mar",
+  title: "Evaluación de memoria y deterioro cognitivo en Arenys de Mar",
   description:
     "Valoración neuropsicológica de problemas de memoria y olvidos en adultos para estudiar posibles cambios cognitivos. Consulta en Arenys de Mar.",
   alternates: { canonical: "/problemas-de-memoria/", languages: { es: "/problemas-de-memoria/", ca: "/ca/problemes-de-memoria/" } },
@@ -52,7 +52,7 @@ export default function MemoryProblemsPage() {
             <span>Problemas de memoria</span>
           </p>
           <p className="editorial-eyebrow">Neuropsicología · Memoria</p>
-          <h1>Problemas de memoria y olvidos en adultos</h1>
+          <h1>Evaluación de la memoria en adultos en Arenys de Mar</h1>
           <p className="seo-lead">
             Cuando los olvidos empiezan a preocupar, una valoración neuropsicológica puede ayudar a describir qué está ocurriendo, qué factores pueden estar influyendo y si conviene realizar un seguimiento más específico.
           </p>
@@ -91,7 +91,7 @@ export default function MemoryProblemsPage() {
           <section>
             <h2>Qué se explora además de la memoria</h2>
             <p>
-              La memoria no funciona de forma aislada. Para interpretar adecuadamente una queja de memoria puede ser necesario explorar atención, velocidad de procesamiento, lenguaje, funciones ejecutivas, aprendizaje y otros procesos cognitivos.
+              La memoria no funciona de forma aislada. Para interpretar adecuadamente una queja de memoria puede ser necesario explorar atención, velocidad de procesamiento, lenguaje, funciones ejecutivas, aprendizaje y otros procesos cognitivos. <a href="/evaluacion-neuropsicologica/">Evaluar la atención y la concentración</a> ayuda a distinguir si la dificultad aparece al registrar la información o al recordarla después.
             </p>
             <p>
               También se revisan antecedentes, evolución de los síntomas, estado emocional, sueño, medicación y autonomía en actividades de la vida diaria. Esta integración ayuda a diferenciar perfiles que pueden parecer similares en la vida cotidiana pero responden a mecanismos distintos.
@@ -159,6 +159,7 @@ export default function MemoryProblemsPage() {
               <li><span>Ubicación</span><strong>Arenys de Mar</strong></li>
               <li><span>Área</span><strong>Neuropsicología</strong></li>
             </ul>
+            <p className="seo-card-note">En la primera visita valoraremos si hace falta una exploración más amplia. Puedes consultar las <a href="/tarifas-evaluaciones/">tarifas de evaluación con informe</a> antes de reservar.</p>
             <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Consultar disponibilidad</a>
           </div>
           <div className="seo-card">
@@ -166,11 +167,8 @@ export default function MemoryProblemsPage() {
             <div className="seo-related">
               <a href="/neuropsicologia/">Neuropsicología</a>
               <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a>
-              <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica: memoria y otras funciones cognitivas</a>
-              <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a>
-                            <a href="/demencias/">Demencias y Alzheimer</a>
+              <a href="/demencias/">Demencias y Alzheimer</a>
               <a href="/familiares-y-cuidadores-de-personas-con-demencia/">Familiares y cuidadores</a>
-              <a href="/evaluacion-neuropsicologica/">Evaluar la atención y la concentración</a>
               <a href="/alzheimer-primeros-sintomas-y-evaluacion/">Alzheimer: primeros síntomas y evaluación</a>
               <a href="/psicologa-arenys-de-mar/">Consulta en Arenys de Mar</a>
             </div>

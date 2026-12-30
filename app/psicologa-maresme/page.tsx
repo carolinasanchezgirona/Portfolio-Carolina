@@ -62,7 +62,7 @@ export default function PsychologistMaresmePage() {
               <a href="/">Inicio</a><span aria-hidden="true">·</span><span>Psicóloga en el Maresme</span>
             </nav>
             <p className="editorial-eyebrow">Psicología General Sanitaria · Consulta en Arenys de Mar</p>
-            <h1 id="maresme-title">Psicóloga en el Maresme para adultos</h1>
+            <h1 id="maresme-title">Psicóloga y neuropsicóloga en el Maresme</h1>
             <p className="seo-lead">Soy Carolina Sánchez Girona, psicóloga general sanitaria y neuropsicóloga (COPC 24892). Ofrezco atención psicológica a personas adultas y evaluación neuropsicológica desde mi consulta en Arenys de Mar.</p>
             <p className="maresme-intro">Un espacio para comprender lo que ocurre, delimitar el motivo de consulta y trabajar con objetivos clínicos concretos, sin aplicar el mismo protocolo a todas las personas.</p>
             <div className="seo-actions">
@@ -89,7 +89,7 @@ export default function PsychologistMaresmePage() {
         <div className="editorial-wrap">
           <div className="editorial-section-head">
             <p className="editorial-section-eyebrow">Áreas de atención</p>
-            <h2 id="maresme-services-title">Dos ámbitos clínicos, un mismo enfoque individualizado</h2>
+            <h2 id="maresme-services-title">¿Psicoterapia o evaluación neuropsicológica?</h2>
             <p>La demanda puede ser emocional o cognitiva. La primera entrevista permite orientarla y valorar qué tipo de atención resulta indicada.</p>
           </div>
           <div className="maresme-service-grid">
@@ -132,6 +132,8 @@ export default function PsychologistMaresmePage() {
           </section>
           <section aria-labelledby="maresme-faq-title">
             <h2 id="maresme-faq-title">Preguntas habituales</h2>
+            <h3>¿Puedo consultar por los olvidos de un familiar?</h3>
+            <p>Si has notado cambios en su día a día, puedes consultar <a href="/problemas-de-memoria/">cuándo valorar la memoria</a>. Si ya hay un diagnóstico de demencia, encontrarás <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación para familiares y cuidadores</a>.</p>
             <h3>¿Atiendes de forma presencial en Mataró?</h3>
             <p>No. La atención presencial se realiza en Arenys de Mar. También puedes consultar la modalidad online cuando resulte clínicamente adecuada.</p>
             <h3>¿Realizas evaluaciones de TDAH y TEA en adultos?</h3>
@@ -150,7 +152,7 @@ export default function PsychologistMaresmePage() {
               <li><span>Consulta presencial</span><strong>Arenys de Mar</strong></li>
               <li><span>Atención online</span><strong>Según indicación</strong></li>
             </ul>
-            <p className="maresme-card-note">Las evaluaciones neuropsicológicas completas tienen un presupuesto específico según su alcance.</p>
+            <p className="maresme-card-note">Las evaluaciones neuropsicológicas completas tienen un presupuesto específico según su alcance. <a href="/tarifas-evaluaciones/">Comparar modalidades y tarifas</a>.</p>
             <a className="editorial-btn editorial-btn-primary" href="/cita/">Pedir cita</a>
           </div>
           <div className="seo-card">

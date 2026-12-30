@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { teaPrices } from "../tarifas-evaluaciones/rates";
 import "../seo-pages.css";
 import "../evaluacion-tdah-adultos/tdah.css";
 
 const baseUrl = "https://carolinasanchezgirona.com/evaluacion-tea-adultos/";
 
 export const metadata: Metadata = {
-  title: "Evaluación de autismo (TEA) en adultos | Maresme",
-  description: "Evaluación clínica del autismo (TEA) en adultos en Arenys de Mar: modalidad clínica diagnóstica y neuropsicológica ampliada, con informe y devolución.",
+  title: "Evaluación de autismo (TEA) en adultos en el Maresme",
+  description: "Evaluación de TEA en adultos en Arenys de Mar. Compara precios, sesiones y alcance de las dos modalidades. Ambas incluyen informe escrito y devolución.",
   alternates: { canonical: "/evaluacion-tea-adultos/", languages: { es: "/evaluacion-tea-adultos/", ca: "/ca/avaluacio-tea-adults/" } },
   openGraph: {
     title: "Evaluación del autismo (TEA) en adultos | Carolina Sánchez",
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 const modalities = [
   {
     title: "Evaluación clínica diagnóstica del TEA",
-    time: "Orientativamente, 3–4 sesiones · Precio cerrado",
+    time: "Orientativamente, 3–4 sesiones",
+    price: teaPrices.clinical,
     description: "Exploración clínica integral para determinar si la trayectoria evolutiva y el funcionamiento actual son compatibles con los criterios diagnósticos del espectro autista, considerando otras explicaciones posibles.",
     features: [
       "Entrevista clínica, historia del neurodesarrollo y antecedentes desde la infancia.",
@@ -31,7 +33,8 @@ const modalities = [
   },
   {
     title: "Evaluación neuropsicológica ampliada",
-    time: "Orientativamente, 4–5 sesiones · Precio cerrado",
+    time: "Orientativamente, 4–5 sesiones",
+    price: teaPrices.extended,
     description: "Incluye la evaluación diagnóstica y una exploración individualizada de funciones cognitivas y funcionamiento adaptativo cuando existe una pregunta clínica que justifica ampliar el estudio.",
     features: [
       "Todo el proceso de evaluación clínica diagnóstica.",
@@ -114,7 +117,7 @@ export default function AdultAutismAssessmentPage() {
             </p>
             <div className="seo-actions">
               <a className="editorial-btn editorial-btn-primary" href="/cita/#neuropsicologia">Pedir primera visita</a>
-              <a className="editorial-btn editorial-btn-secondary" href="#modalidades">Ver modalidades</a>
+              <a className="editorial-btn editorial-btn-secondary" href="#modalidades">Ver modalidades y precios</a>
             </div>
             <p className="tdah-hero-note">Atención presencial en Arenys de Mar · Psicóloga General Sanitaria y Neuropsicóloga · COPC 24892</p>
             <p className="tdah-hero-note"><a href="/orientacion-tdah-tea-adultos/">¿No sabes si tus dificultades tienen relación con TDAH, TEA u otra causa? Consulta la orientación previa →</a></p>
@@ -149,7 +152,7 @@ export default function AdultAutismAssessmentPage() {
                   <div className="tdah-modality-top">
                     <h3>{item.title}</h3>
                   </div>
-                  <p className="tdah-time">{item.time}</p>
+                  <p className="tdah-time">{item.time} · <strong>{item.price}</strong></p>
                   <p>{item.description}</p>
                   <ul>{item.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
                 </article>
@@ -162,6 +165,7 @@ export default function AdultAutismAssessmentPage() {
               </div>
             </div>
             <p className="tdah-price-summary">Las modalidades incluyen sesiones de evaluación, pruebas pertinentes, integración clínica, informe y devolución.</p>
+            <p>La primera visita de neuropsicología dura 60 minutos y cuesta 75 €. Antes de iniciar la evaluación acordaremos el presupuesto y cómo se aplica el importe de esa visita. <a href="/tarifas-evaluaciones/">Consultar todas las tarifas</a>.</p>
             <p className="tdah-tariffs-link"><a className="editorial-card-link" href="/tarifas-evaluaciones-adultos.pdf" download="Tarifas_evaluaciones_Carolina_Sanchez.pdf" type="application/pdf">Descargar modalidades y tarifas (PDF) →</a></p>
           </section>
 
