@@ -4532,6 +4532,8 @@ export const entries = [
     "outcome": [
       "Si necesitas más horas o cuidados especializados, solicita valoración de SAD, centro de día u otros apoyos profesionales.",
       "Si necessites més hores o cures especialitzades, demana valoració de SAD, centre de dia o altres suports professionals."
-    ]
+    ],
+    "town": "Murcia",
+    "province": "Murcia"
   }
 ];
