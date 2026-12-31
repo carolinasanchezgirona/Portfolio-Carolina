@@ -305,6 +305,9 @@ export default function Directory({ca}:{ca:boolean}){
  <nav>{regional.map(e=><span key={e.slug}>{link(e)}</span>)}</nav>
  <h2>{t("Guías prácticas","Guies pràctiques")}</h2>
  <nav>{catalog.filter(e=>["pia","regcess","vivienda","apoyo-escolar","ceapat","justicia-gratuita"].includes(e.slug)).map(e=><span key={e.slug}>{link(e)}</span>)}</nav>
+ <h2>{t("Salud mental · Autolesiones","Salut mental · Autolesions")}</h2>
+ <p>{t("Dos guías gratuitas del Ministerio de Sanidad para jóvenes y su entorno. Materiales de apoyo, no sustituyen una valoración clínica.","Dues guies gratuïtes del Ministeri de Sanitat per a joves i el seu entorn. Materials de suport, no substitueixen una valoració clínica.")}</p>
+ <nav>{catalog.filter(e=>["autolesiones-guia-jovenes","autolesiones-guia-familias-entorno"].includes(e.slug)).map(e=><span key={e.slug}>{link(e)} · <a href={e.url} referrerPolicy="no-referrer">{t("PDF oficial (castellano)","PDF oficial (castellà)")} ↗</a></span>)}</nav>
  <h2>{t("Glosario","Glossari")}</h2>
  <p>{ca?"PIA · Programa individual d’atenció. SAD · Servei d’ajuda a domicili. PEV · Prestació econòmica vinculada al servei.":"PIA · Programa individual de atención. SAD · Servicio de ayuda a domicilio. PEV · Prestación económica vinculada al servicio."}</p>
 </section>}
