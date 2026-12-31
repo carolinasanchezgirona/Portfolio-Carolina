@@ -2808,5 +2808,1059 @@ export const entries = [
       "Si conviven varios titulares de PNC en el mismo alquiler, solo puede percibirlo quien figure como titular del contrato o el primero de los titulares si son varios.",
       "Si conviuen diversos titulars de PNC al mateix lloguer, només pot percebre’l qui figuri com a titular del contracte o el primer dels titulars si n’hi ha diversos."
     ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-andalucia",
+    "region": "Andalucía",
+    "org": "Junta de Andalucía · ASSDA",
+    "url": "https://www.juntadeandalucia.es/organismos/assda/areas/dependencia/servicios/ayuda-domicilio.html",
+    "title": [
+      "Servicio de ayuda a domicilio en Andalucía",
+      "Servei d’ajuda a domicili a Andalusia"
+    ],
+    "body": [
+      "El SAD andaluz ofrece apoyo personal y doméstico, con actuaciones preventivas y asistenciales.",
+      "El SAD andalús ofereix suport personal i domèstic, amb actuacions preventives i assistencials."
+    ],
+    "step": [
+      "Pide cita en los servicios sociales comunitarios y solicita valoración del SAD; si tienes dependencia reconocida, revisa qué apoyo figura en el PIA.",
+      "Demana cita als serveis socials comunitaris i sol·licita la valoració del SAD; si tens dependència reconeguda, revisa quin suport figura al PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-aragon",
+    "region": "Aragón",
+    "org": "Gobierno de Aragón · IASS · Ley 5/2009",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-13689",
+    "title": [
+      "Servicio de ayuda a domicilio en Aragón",
+      "Servei d’ajuda a domicili a Aragó"
+    ],
+    "body": [
+      "La ayuda domiciliaria puede apoyar la autonomía y prevenir un ingreso residencial evitable. La ley autonómica prevé atención de proximidad.",
+      "L’ajuda domiciliària pot donar suport a l’autonomia i prevenir un ingrés residencial evitable. La llei autonòmica preveu atenció de proximitat."
+    ],
+    "step": [
+      "Consulta en el centro comarcal o municipal de servicios sociales. Si el apoyo forma parte del SAAD, contacta con el IASS para el reconocimiento o revisión del PIA.",
+      "Consulta al centre comarcal o municipal de serveis socials. Si el suport forma part del SAAD, contacta amb l’IASS per al reconeixement o revisió del PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-asturias",
+    "region": "Asturias",
+    "org": "Principado de Asturias · Socialasturias",
+    "url": "https://socialasturias.asturias.es/documents/38532/0/INSTRUCCION_IMPULSAD53.pdf/887ac083-b42a-cb04-a75c-c0666d2d425e?t=1664445883358#page=1",
+    "title": [
+      "Servicio de ayuda a domicilio en Asturias",
+      "Servei d’ajuda a domicili a Astúries"
+    ],
+    "body": [
+      "En Asturias se distingue el SAD de dependencia, de competencia autonómica, del SAD dirigido a la población general, de competencia local.",
+      "A Astúries es distingeix el SAD de dependència, de competència autonòmica, del SAD adreçat a la població general, de competència local."
+    ],
+    "step": [
+      "Contacta con los servicios sociales del ayuntamiento o mancomunidad y explica si dispones de resolución de dependencia. La instrucción enlazada describe la distinción de competencias.",
+      "Contacta amb els serveis socials de l’ajuntament o mancomunitat i explica si disposes de resolució de dependència. La instrucció enllaçada descriu la distinció de competències."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-illes-balears",
+    "region": "Illes Balears",
+    "org": "Govern de les Illes Balears · Direcció General de Dependència",
+    "url": "https://caib.es/sites/dgdependencia/es/preguntas_y_respuestas-16353/",
+    "title": [
+      "Servicio de ayuda a domicilio en Illes Balears",
+      "Servei d’ajuda a domicili a les Illes Balears"
+    ],
+    "body": [
+      "El SAD de dependencia contempla atención de necesidades personales y del hogar. La teleasistencia y los centros de día son apoyos distintos.",
+      "El SAD de dependència preveu atenció de necessitats personals i de la llar. La teleassistència i els centres de dia són suports diferents."
+    ],
+    "step": [
+      "Consulta con servicios sociales municipales el recurso domiciliario local y, si necesitas prestaciones de dependencia, el procedimiento y PIA del Govern.",
+      "Consulta amb els serveis socials municipals el recurs domiciliari local i, si necessites prestacions de dependència, el procediment i PIA del Govern."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-canarias",
+    "region": "Canarias",
+    "org": "Gobierno de Canarias · Bienestar Social",
+    "url": "https://www.gobiernodecanarias.org/bienestarsocial/infanciayfamilia/ayuda_domicilio/",
+    "title": [
+      "Servicio de ayuda a domicilio en Canarias",
+      "Servei d’ajuda a domicili a Canàries"
+    ],
+    "body": [
+      "La ayuda a domicilio busca facilitar la autonomía y permanencia de la persona o familia en su medio habitual, con funciones preventivas y asistenciales.",
+      "L’ajuda a domicili cerca facilitar l’autonomia i permanència de la persona o família en el medi habitual, amb funcions preventives i assistencials."
+    ],
+    "step": [
+      "Pide una valoración en servicios sociales municipales; pregunta por el SAD local y por la vía del PIA si tienes dependencia reconocida.",
+      "Demana una valoració als serveis socials municipals; pregunta pel SAD local i per la via del PIA si tens dependència reconeguda."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-cantabria",
+    "region": "Cantabria",
+    "org": "Gobierno de Cantabria · Servicios Sociales de Atención Primaria",
+    "url": "https://www.serviciossocialescantabria.org/index.php?page=servicio-de-ayuda-a-domicilio-municipal",
+    "title": [
+      "Servicio de ayuda a domicilio en Cantabria",
+      "Servei d’ajuda a domicili a Cantàbria"
+    ],
+    "body": [
+      "El SAD municipal ofrece cuidados personales y domésticos; sus condiciones de acceso se concretan en las ordenanzas locales.",
+      "El SAD municipal ofereix cures personals i domèstiques; les condicions d’accés es concreten en les ordenances locals."
+    ],
+    "step": [
+      "Acude a servicios sociales de atención primaria de tu ayuntamiento. Si tienes dependencia reconocida, consulta además al ICASS las prestaciones de tu PIA.",
+      "Ves als serveis socials d’atenció primària de l’ajuntament. Si tens dependència reconeguda, consulta també a l’ICASS les prestacions del PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-castilla-la-mancha",
+    "region": "Castilla-La Mancha",
+    "org": "Junta de Castilla-La Mancha · Bienestar Social",
+    "url": "https://bienestarsocial.castillalamancha.es/actuaciones/ayuda-domicilio",
+    "title": [
+      "Servicio de ayuda a domicilio en Castilla-La Mancha",
+      "Servei d’ajuda a domicili a Castella-la Manxa"
+    ],
+    "body": [
+      "El SAD de atención primaria aborda necesidades personales, domésticas y sociales que dificulten permanecer en casa; el trabajador social prescribe el recurso según valoración.",
+      "El SAD d’atenció primària aborda necessitats personals, domèstiques i socials que dificultin romandre a casa; el treballador social prescriu el recurs segons valoració."
+    ],
+    "step": [
+      "Pide cita al trabajador social de tu municipio y consulta el baremo local. Para el SAD del SAAD, revisa el expediente de dependencia y su PIA.",
+      "Demana cita al treballador social del municipi i consulta el barem local. Per al SAD del SAAD, revisa l’expedient de dependència i el PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-castilla-y-leon",
+    "region": "Castilla y León",
+    "org": "Junta de Castilla y León · Servicios Sociales",
+    "url": "https://serviciossociales.jcyl.es/web/jcyl/binarios/934/442/Ayuda_a_domicilio.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true#page=1",
+    "title": [
+      "Servicio de ayuda a domicilio en Castilla y León",
+      "Servei d’ajuda a domicili a Castella i Lleó"
+    ],
+    "body": [
+      "La ayuda a domicilio apoya cuidados y tareas domésticas para mantener la autonomía. Los servicios sociales pueden valorar alternativas si el apoyo domiciliario es insuficiente.",
+      "L’ajuda a domicili dona suport a cures i tasques domèstiques per mantenir l’autonomia. Els serveis socials poden valorar alternatives si el suport domiciliari és insuficient."
+    ],
+    "step": [
+      "Contacta con tu Centro de Acción Social (CEAS), explica las necesidades y pregunta por el servicio municipal o por el SAD prescrito en dependencia.",
+      "Contacta amb el Centre d’Acció Social (CEAS), explica les necessitats i pregunta pel servei municipal o pel SAD prescrit en dependència."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-catalunya",
+    "region": "Cataluña",
+    "org": "Generalitat de Catalunya · Servicios Sociales",
+    "url": "https://web.gencat.cat/es/ciutadania/societat-families-inclusio/serveis-socials/ajuda-domicili",
+    "title": [
+      "Servicio de ayuda a domicilio en Cataluña",
+      "Servei d’ajuda a domicili a Catalunya"
+    ],
+    "body": [
+      "El SAD permite recibir apoyo personal y doméstico por limitaciones de autonomía relacionadas con edad, discapacidad o dependencia.",
+      "El SAD permet rebre suport personal i domèstic per limitacions d’autonomia relacionades amb edat, discapacitat o dependència."
+    ],
+    "step": [
+      "Pide cita en los servicios sociales básicos de tu municipio. Si ya tienes un grado de dependencia, pregunta por la inclusión o revisión del SAD en el PIA.",
+      "Demana cita als serveis socials bàsics del municipi. Si ja tens un grau de dependència, pregunta per la inclusió o revisió del SAD al PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-comunitat-valenciana",
+    "region": "Comunitat Valenciana",
+    "org": "Generalitat Valenciana · Contrato-programa 2025–2028",
+    "url": "https://serviciossociales.gva.es/documents/172864657/392465504/Ficha%2B3.2%2BPROMOCI%C3%93N%2BDE%2BLA%2BAUTONOM%C3%8DA%2BPERSONAL.pdf/3dfb92ea-dcc0-6e9b-4f8a-fcfe4b4ff6c3?t=1747031221632#page=2",
+    "title": [
+      "Servicio de ayuda a domicilio en Comunitat Valenciana",
+      "Servei d’ajuda a domicili a la Comunitat Valenciana"
+    ],
+    "body": [
+      "El contrato-programa distingue el SAD tramitado mediante dependencia y el SAD gestionado mediante la entidad local. No son necesariamente el mismo circuito.",
+      "El contracte-programa distingeix el SAD tramitat mitjançant dependència i el SAD gestionat mitjançant l’entitat local. No són necessàriament el mateix circuit."
+    ],
+    "step": [
+      "Contacta con el equipo social de zona del municipio para saber qué vía corresponde y qué valoración se necesita; si tienes PIA, llévalo a la entrevista.",
+      "Contacta amb l’equip social de zona del municipi per saber quina via correspon i quina valoració cal; si tens PIA, porta’l a l’entrevista."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-extremadura",
+    "region": "Extremadura",
+    "org": "Junta de Extremadura · SEPAD",
+    "url": "https://www.juntaex.es/es/hechos-vitales/tengo-un-familiar-dependiente?inheritRedirect=true",
+    "title": [
+      "Servicio de ayuda a domicilio en Extremadura",
+      "Servei d’ajuda a domicili a Extremadura"
+    ],
+    "body": [
+      "El SAD del sistema de dependencia se presta por entidades públicas o privadas acreditadas por SEPAD para apoyar las actividades cotidianas.",
+      "El SAD del sistema de dependència es presta per entitats públiques o privades acreditades pel SEPAD per donar suport a les activitats quotidianes."
+    ],
+    "step": [
+      "Solicita orientación a servicios sociales de atención social básica. Para la vía de dependencia, contacta al SEPAD si necesitas reconocimiento, servicio en el PIA o revisión.",
+      "Demana orientació als serveis socials d’atenció social bàsica. Per a la via de dependència, contacta amb el SEPAD si necessites reconeixement, servei al PIA o revisió."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-galicia",
+    "region": "Galicia",
+    "org": "Xunta de Galicia · Política Social",
+    "url": "https://politicasocial.xunta.gal/es/areas/mayores-y-dependencia/que-es-la-dependencia",
+    "title": [
+      "Servicio de ayuda a domicilio en Galicia",
+      "Servei d’ajuda a domicili a Galícia"
+    ],
+    "body": [
+      "El servicio de ayuda en el hogar (SAF) facilita la permanencia en casa. En dependencia, el PIA determina el servicio o prestación conforme al catálogo.",
+      "El servei d’ajuda a la llar (SAF) facilita la permanència a casa. En dependència, el PIA determina el servei o prestació segons el catàleg."
+    ],
+    "step": [
+      "Consulta al trabajador social municipal el SAF y su modalidad de acceso. Para dependencia se utiliza el procedimiento BS210A; si ya tienes PIA, solicita su revisión si cambian las necesidades.",
+      "Consulta al treballador social municipal el SAF i la modalitat d’accés. Per a dependència s’utilitza el procediment BS210A; si ja tens PIA, demana’n la revisió si canvien les necessitats."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-madrid",
+    "region": "Madrid",
+    "org": "Comunidad de Madrid · Guía de dependencia",
+    "url": "https://www.comunidad.madrid/asuntos-sociales/guia-practica-dependencia?language=es",
+    "title": [
+      "Servicio de ayuda a domicilio en Madrid",
+      "Servei d’ajuda a domicili a Madrid"
+    ],
+    "body": [
+      "El SAD de dependencia permite recibir apoyo en higiene, comida, movilidad y tareas del hogar mediante proveedores acreditados.",
+      "El SAD de dependència permet rebre suport en higiene, menjar, mobilitat i tasques de la llar mitjançant proveïdors acreditats."
+    ],
+    "step": [
+      "Pide cita con servicios sociales municipales. En el circuito de dependencia, el servicio debe concretarse en el PIA de acuerdo con las necesidades y preferencias.",
+      "Demana cita amb els serveis socials municipals. Al circuit de dependència, el servei s’ha de concretar al PIA d’acord amb les necessitats i preferències."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-murcia",
+    "region": "Murcia",
+    "org": "Región de Murcia · IMAS · Guía de recursos para familias",
+    "url": "https://dspace.carm.es/jspui/bitstream/20.500.11914/5330/15/guiarecursos2023.pdf#page=114",
+    "title": [
+      "Servicio de ayuda a domicilio en Murcia",
+      "Servei d’ajuda a domicili a Múrcia"
+    ],
+    "body": [
+      "La guía regional describe el SAD de dependencia como apoyo a las actividades diarias para mantener la autonomía y permanecer en el domicilio.",
+      "La guia regional descriu el SAD de dependència com a suport a les activitats diàries per mantenir l’autonomia i romandre al domicili."
+    ],
+    "step": [
+      "Acude a servicios sociales del ayuntamiento para obtener los modelos vigentes; para el circuito SAAD consulta el expediente al IMAS.",
+      "Ves als serveis socials de l’ajuntament per obtenir els models vigents; per al circuit SAAD consulta l’expedient a l’IMAS."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-navarra",
+    "region": "Navarra",
+    "org": "Gobierno de Navarra · Cartera de Servicios Sociales, DF 69/2008",
+    "url": "https://www.lexnavarra.navarra.es/detalle.asp?d=1&r=29663#page=18",
+    "title": [
+      "Servicio de ayuda a domicilio en Navarra",
+      "Servei d’ajuda a domicili a Navarra"
+    ],
+    "body": [
+      "La cartera foral contempla la atención domiciliaria municipal con apoyo personal, doméstico y psicosocial a personas que necesitan ayuda para permanecer en su entorno.",
+      "La cartera foral preveu l’atenció domiciliària municipal amb suport personal, domèstic i psicosocial a persones que necessiten ajuda per romandre al seu entorn."
+    ],
+    "step": [
+      "Solicita orientación en el Servicio Social de Base o Unidad de Barrio. Si tienes dependencia reconocida, consulta la asignación del recurso en el PIA.",
+      "Demana orientació al Servei Social de Base o Unitat de Barri. Si tens dependència reconeguda, consulta l’assignació del recurs al PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-pais-vasco",
+    "region": "País Vasco",
+    "org": "Gobierno Vasco · Cartera de Servicios Sociales",
+    "url": "https://www.euskadi.eus/web01-s2enple/es/contenidos/informacion/cartera02_servicios_sociales/es_def/index.shtml",
+    "title": [
+      "Servicio de ayuda a domicilio en País Vasco",
+      "Servei d’ajuda a domicili al País Basc"
+    ],
+    "body": [
+      "El SAD presta apoyo doméstico y personal a personas con dependencia o riesgo de dependencia, con el fin de favorecer su permanencia en casa y evitar el aislamiento.",
+      "El SAD presta suport domèstic i personal a persones amb dependència o risc de dependència, per afavorir la permanència a casa i evitar l’aïllament."
+    ],
+    "step": [
+      "Contacta con servicios sociales de base del municipio. Si necesitas modificar las prestaciones forales de dependencia, consulta también a tu diputación.",
+      "Contacta amb els serveis socials de base del municipi. Si necessites modificar les prestacions forals de dependència, consulta també la diputació."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-la-rioja",
+    "region": "La Rioja",
+    "org": "Gobierno de La Rioja · Servicios Sociales",
+    "url": "https://www.larioja.org/servicios-sociales/fr/haz-gestiones/centros/red-basica-servicios-sociales/servicio-ayuda-domicilio/servicio-ayuda-domicilio-sad",
+    "title": [
+      "Servicio de ayuda a domicilio en La Rioja",
+      "Servei d’ajuda a domicili a La Rioja"
+    ],
+    "body": [
+      "El SAD riojano ofrece apoyo a personas dependientes y también contempla situaciones de dificultad social de personas o unidades de convivencia.",
+      "El SAD de La Rioja ofereix suport a persones dependents i també preveu situacions de dificultat social de persones o unitats de convivència."
+    ],
+    "step": [
+      "Solicita valoración a la unidad de trabajo social de tu localidad. Consulta los requisitos municipales y, si corresponde, el servicio propuesto en el PIA.",
+      "Demana valoració a la unitat de treball social de la localitat. Consulta els requisits municipals i, si correspon, el servei proposat al PIA."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-ceuta",
+    "region": "Ceuta",
+    "org": "Imserso · Dirección Territorial de Ceuta",
+    "url": "https://sede.imserso.gob.es/web/sede-electronica/procedimiento-servicios/detalle/-/asset_publisher/Clv43EZRrpqn/content/dependencia-reconocimiento-de-la-situacion-y-prestaciones/20123",
+    "title": [
+      "Servicio de ayuda a domicilio en Ceuta",
+      "Servei d’ajuda a domicili a Ceuta"
+    ],
+    "body": [
+      "El Imserso tramita las prestaciones del SAAD en Ceuta, incluida la vía para solicitar el apoyo domiciliario según las necesidades de la persona.",
+      "L’Imserso tramita les prestacions del SAAD a Ceuta, inclosa la via per demanar el suport domiciliari segons les necessitats de la persona."
+    ],
+    "step": [
+      "Contacta con la Dirección Territorial del Imserso para iniciar el trámite SIA 0994457 o revisar el PIA. Si necesitas apoyo social sin grado reconocido, consulta a servicios sociales de la ciudad.",
+      "Contacta amb la Direcció Territorial de l’Imserso per iniciar el tràmit SIA 0994457 o revisar el PIA. Si necessites suport social sense grau reconegut, consulta els serveis socials de la ciutat."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-melilla",
+    "region": "Melilla",
+    "org": "Imserso · Dirección Territorial de Melilla",
+    "url": "https://sede.imserso.gob.es/web/sede-electronica/procedimiento-servicios/detalle/-/asset_publisher/Clv43EZRrpqn/content/dependencia-reconocimiento-de-la-situacion-y-prestaciones/20123",
+    "title": [
+      "Servicio de ayuda a domicilio en Melilla",
+      "Servei d’ajuda a domicili a Melilla"
+    ],
+    "body": [
+      "El Imserso tramita las prestaciones del SAAD en Melilla, incluida la vía para solicitar el apoyo domiciliario según las necesidades de la persona.",
+      "L’Imserso tramita les prestacions del SAAD a Melilla, inclosa la via per demanar el suport domiciliari segons les necessitats de la persona."
+    ],
+    "step": [
+      "Contacta con la Dirección Territorial del Imserso para iniciar el trámite SIA 0994457 o revisar el PIA. Si necesitas apoyo social sin grado reconocido, consulta a servicios sociales de la ciudad.",
+      "Contacta amb la Direcció Territorial de l’Imserso per iniciar el tràmit SIA 0994457 o revisar el PIA. Si necessites suport social sense grau reconegut, consulta els serveis socials de la ciutat."
+    ],
+    "documents": [
+      "Prepara información sobre movilidad, aseo, vestido, alimentación, supervisión y apoyos familiares; lleva la resolución de dependencia y PIA si existen. Confirma los documentos y justificantes económicos exigidos.",
+      "Prepara informació sobre mobilitat, higiene, vestit, alimentació, supervisió i suports familiars; porta la resolució de dependència i PIA si existeixen. Confirma els documents i justificants econòmics exigits."
+    ],
+    "price": [
+      "Consulta si hay aportación de la persona usuaria y cómo se calcula; el servicio público no implica necesariamente gratuidad.",
+      "Consulta si hi ha aportació de la persona usuària i com es calcula; el servei públic no implica necessàriament gratuïtat."
+    ],
+    "outcome": [
+      "La valoración concreta tareas, intensidad y condiciones. Si el apoyo resulta insuficiente, solicita revisar el plan y comparar centros de día, teleasistencia u otras alternativas.",
+      "La valoració concreta tasques, intensitat i condicions. Si el suport resulta insuficient, demana revisar el pla i comparar centres de dia, teleassistència o altres alternatives."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 3,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "sad-espana",
+    "org": "BOE · Ley 39/2006, artículo 23",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990",
+    "title": [
+      "Ayuda a domicilio: cómo acceder y qué cubre",
+      "Ajuda a domicili: com accedir-hi i què cobreix"
+    ],
+    "body": [
+      "El SAD del sistema de dependencia apoya las actividades diarias en el domicilio y entorno próximo, según la redacción del artículo 23 vigente desde octubre de 2026. Existe también atención domiciliaria municipal con condiciones propias.",
+      "El SAD del sistema de dependència dona suport a les activitats diàries al domicili i entorn proper, segons la redacció de l’article 23 vigent des d’octubre de 2026. També existeix atenció domiciliària municipal amb condicions pròpies."
+    ],
+    "step": [
+      "Si no tienes grado, contacta con servicios sociales para valorar el SAD municipal y tramitar dependencia si procede. Si tienes grado, solicita incluir o revisar la ayuda en tu PIA.",
+      "Si no tens grau, contacta amb els serveis socials per valorar el SAD municipal i tramitar dependència si escau. Si tens grau, demana incloure o revisar l’ajuda al PIA."
+    ],
+    "outcome": [
+      "No equivale a enfermería domiciliaria ni garantiza vigilancia permanente. Consulta las tareas, horarios, coste, compatibilidades y posibles alternativas antes de contratar apoyos complementarios.",
+      "No equival a infermeria domiciliària ni garanteix vigilància permanent. Consulta les tasques, horaris, cost, compatibilitats i possibles alternatives abans de contractar suports complementaris."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "respiro-andalucia",
+    "region": "Andalucía",
+    "org": "Junta de Andalucía · Programa Respiro Familiar",
+    "url": "https://www.juntadeandalucia.es/organismos/assda/areas/dependencia/programa-respiro-familiar.html",
+    "title": [
+      "Respiro familiar y estancias temporales en Andalucía",
+      "Respir familiar i estades temporals a Andalusia"
+    ],
+    "body": [
+      "Estancias residenciales de atención integral para personas dependientes o en riesgo, por descanso, enfermedad o circunstancias temporales de sus cuidadores. El programa contempla periodos de 24 horas a un mes, prorrogables según condiciones.",
+      "Estades residencials d’atenció integral per a persones dependents o en risc, per descans, malaltia o circumstàncies temporals dels cuidadors. El programa preveu períodes de 24 hores a un mes, prorrogables segons condicions."
+    ],
+    "step": [
+      "Consulta la solicitud del programa a través de servicios sociales comunitarios y confirma los requisitos y disponibilidad para las fechas que necesitas.",
+      "Consulta la sol·licitud del programa mitjançant els serveis socials comunitaris i confirma els requisits i disponibilitat per a les dates que necessites."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "respiro-madrid",
+    "region": "Madrid",
+    "org": "Comunidad de Madrid · Estancias temporales",
+    "url": "https://www.comunidad.madrid/asuntos-sociales/estancias-temporales-residencias-centros-dia-personas-mayores?language=es",
+    "title": [
+      "Respiro familiar y estancias temporales en Madrid",
+      "Respir familiar i estades temporals a Madrid"
+    ],
+    "body": [
+      "Plazas temporales para personas mayores autónomas o con dependencia cuando una circunstancia familiar transitoria impide prestar la atención habitual. La estancia residencial tiene un máximo ordinario de dos meses, con posible ampliación excepcional justificada.",
+      "Places temporals per a persones grans autònomes o amb dependència quan una circumstància familiar transitòria impedeix prestar l’atenció habitual. L’estada residencial té un màxim ordinari de dos mesos, amb possible ampliació excepcional justificada."
+    ],
+    "step": [
+      "Solicita la plaza en el centro de servicios sociales municipal que corresponda a tu empadronamiento o mediante el trámite electrónico enlazado.",
+      "Demana la plaça al centre de serveis socials municipal que correspongui a l’empadronament o mitjançant el tràmit electrònic enllaçat."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "respiro-navarra",
+    "region": "Navarra",
+    "org": "Gobierno de Navarra · Atención residencial para personas con dependencia",
+    "url": "https://www.navarra.es/es/tramites/on/-/line/Atencion-residencial-para-personas-con-dependencia?back=true&pageBackId=5722676",
+    "title": [
+      "Respiro familiar y estancias temporales en Navarra",
+      "Respir familiar i estades temporals a Navarra"
+    ],
+    "body": [
+      "Los ingresos temporales en residencias de dependencia permiten responder a necesidades transitorias de la persona atendida o de su cuidador habitual.",
+      "Els ingressos temporals en residències de dependència permeten respondre a necessitats transitòries de la persona atesa o del cuidador habitual."
+    ],
+    "step": [
+      "Si la estancia no está contemplada en el PIA, solicita su modificación mediante el impreso específico, por ejemplo a través del Servicio Social de Base. El portal indica tres meses de antelación para las solicitudes de apoyo a cuidadores no profesionales.",
+      "Si l’estada no està prevista al PIA, demana’n la modificació mitjançant l’imprès específic, per exemple a través del Servei Social de Base. El portal indica tres mesos d’antelació per a les sol·licituds de suport a cuidadors no professionals."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "respiro-pais-vasco",
+    "region": "País Vasco",
+    "org": "Gobierno Vasco · Cartera de Servicios Sociales",
+    "url": "https://www.euskadi.eus/web01-a2gizar/es/contenidos/informacion/cartera02_servicios_sociales/es_def/index.shtml",
+    "title": [
+      "Respiro familiar y estancias temporales en País Vasco",
+      "Respir familiar i estades temporals al País Basc"
+    ],
+    "body": [
+      "El servicio de respiro ofrece estancias temporales en centros residenciales, de día o de noche a personas dependientes, con discapacidad o enfermedad mental crónica atendidas habitualmente por su red familiar.",
+      "El servei de respir ofereix estades temporals en centres residencials, de dia o de nit a persones dependents, amb discapacitat o malaltia mental crònica ateses habitualment per la seva xarxa familiar."
+    ],
+    "step": [
+      "Consulta en servicios sociales de base y en tu diputación foral la modalidad, criterios y disponibilidad de plazas. Explica las necesidades del cuidador y de la persona atendida.",
+      "Consulta als serveis socials de base i a la diputació foral la modalitat, criteris i disponibilitat de places. Explica les necessitats del cuidador i de la persona atesa."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "respiro-la-rioja",
+    "region": "La Rioja",
+    "org": "Gobierno de La Rioja · Oficina electrónica",
+    "url": "https://web.larioja.org/oficina-electronica/tramite?n=06850",
+    "title": [
+      "Respiro familiar y estancias temporales en La Rioja",
+      "Respir familiar i estades temporals a La Rioja"
+    ],
+    "body": [
+      "El servicio público de estancias temporales residenciales contempla situaciones urgentes o sobrevenidas de personas mayores con dependencia severa o gran dependencia. Su duración máxima indicada es de tres meses al año sin prórroga.",
+      "El servei públic d’estades temporals residencials preveu situacions urgents o sobrevingudes de persones grans amb dependència severa o gran dependència. La durada màxima indicada és de tres mesos l’any sense pròrroga."
+    ],
+    "step": [
+      "Contacta con la unidad de trabajo social, revisa los requisitos del trámite 06850 y el anexo de solicitud. Confirma la compatibilidad o suspensión de las prestaciones durante la estancia.",
+      "Contacta amb la unitat de treball social, revisa els requisits del tràmit 06850 i l’annex de sol·licitud. Confirma la compatibilitat o suspensió de les prestacions durant l’estada."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 3,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "respiro-espana",
+    "org": "BOE · Ley 39/2006, art. 25",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990",
+    "title": [
+      "Respiro familiar: alternativas para personas cuidadoras",
+      "Respir familiar: alternatives per a persones cuidadores"
+    ],
+    "body": [
+      "El respiro ofrece tiempo de descanso a quien cuida sin interrumpir los apoyos de la persona atendida. La ley de dependencia contempla estancias residenciales temporales por convalecencia, vacaciones, enfermedad o descanso del cuidador; también pueden existir servicios diurnos o domiciliarios y programas locales.",
+      "El respir ofereix temps de descans a qui cuida sense interrompre els suports de la persona atesa. La llei de dependència preveu estades residencials temporals per convalescència, vacances, malaltia o descans del cuidador; també poden existir serveis diürns o domiciliaris i programes locals."
+    ],
+    "step": [
+      "Pide valoración en servicios sociales de tu localidad antes de que la sobrecarga se vuelva insostenible. Si hay dependencia reconocida, consulta si el PIA admite estancia temporal o revisión.",
+      "Demana valoració als serveis socials de la localitat abans que la sobrecàrrega esdevingui insostenible. Si hi ha dependència reconeguda, consulta si el PIA admet estada temporal o revisió."
+    ],
+    "outcome": [
+      "No todos los territorios ofrecen idénticas ayudas. Confirma requisitos, fechas, disponibilidad de plaza, coste, apoyos específicos en demencia y posible impacto sobre otras prestaciones.",
+      "No tots els territoris ofereixen ajuts idèntics. Confirma requisits, dates, disponibilitat de plaça, cost, suports específics en demència i possible impacte sobre altres prestacions."
+    ]
   }
 ];
