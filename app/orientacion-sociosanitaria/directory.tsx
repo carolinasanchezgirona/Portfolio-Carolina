@@ -129,7 +129,7 @@ export default function Directory({ca}:{ca:boolean}){
  const count=[f.profile,f.kind,f.region,f.owner,f.fund,f.radius,centersOnly,specialty].filter(Boolean).length;
  const list=plan&&panel==="ruta"?route(f.profile,f.region,f.age,f.status,today,f):[];
  const nearby=plan&&panel==="ruta"&&f.town?county.filter(e=>e.registry&&e.town===f.town&&e.profiles.includes(f.profile)&&f.age!=="child"&&(!e.profiles.includes("g")||["65","senior","over80"].includes(f.age))):[];
- const regional=(panel==="guias"?catalog:[]).filter(e=>e.slug==="dependencia-catalunya"||e.slug==="dependencia-madrid"||e.slug==="dependencia-espana");
+ const regional=(panel==="guias"?catalog:[]).filter(e=>e.slug.startsWith("dependencia-")).sort((a,b)=>Number(b.slug==="dependencia-espana")-Number(a.slug==="dependencia-espana")||a.title[l].localeCompare(b.title[l],ca?"ca":"es"));
  const chosen=combined.filter(e=>comparison.includes(e.slug));
  const current=visible.find(e=>e.slug===map);
  const href=(e:Item)=>members(e).length>1?sitePath(displayed(e),l):e.registry?"#"+e.slug:roots[l]+e.slug+"/";
@@ -186,6 +186,7 @@ export default function Directory({ca}:{ca:boolean}){
  </section>}
  {panel==="buscar"&&<>
  <div className={styles.hero} id="buscar">
+ <div className={styles.heroContent}>
  <form role="search" onSubmit={ev=>{ev.preventDefault();document.getElementById("resultados")?.focus()}}>
  <label htmlFor="consulta">{t("¿Qué necesitas encontrar?","Què necessites trobar?")}</label>
  <div className={styles.bar}>
@@ -198,6 +199,8 @@ export default function Directory({ca}:{ca:boolean}){
  {[t("Residencias","Residències"),"Alzheimer",t("Dependencia","Dependència"),t("Ayuda a domicilio","Ajuda a domicili"),"TDAH"].map(q=>
  <button key={q} aria-pressed={f.q===q} onClick={()=>{chooseGroup(-1);change({q:f.q===q?"":q})}}>{q}</button>)}
  </div>
+ </div>
+ <img className={styles.heroPhoto} src="/images/neuro-familia.webp" width={706} height={718} alt="" decoding="async"/>
  </div>
  <div className={styles.toolbar}>
  <button onClick={()=>expand(!filters)} aria-expanded={filters} aria-controls="opciones">{icon("M3 6h18M3 12h18M3 18h18M8 4v4m8 2v4m-5 2v4")}{t("Filtros","Filtres")}{count>0?" ("+count+")":""}</button>
