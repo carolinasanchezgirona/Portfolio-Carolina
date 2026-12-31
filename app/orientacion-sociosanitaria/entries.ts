@@ -3862,5 +3862,676 @@ export const entries = [
       "No todos los territorios ofrecen idénticas ayudas. Confirma requisitos, fechas, disponibilidad de plaza, coste, apoyos específicos en demencia y posible impacto sobre otras prestaciones.",
       "No tots els territoris ofereixen ajuts idèntics. Confirma requisits, dates, disponibilitat de plaça, cost, suports específics en demència i possible impacte sobre altres prestacions."
     ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-aragon",
+    "region": "Aragón",
+    "org": "Instituto Aragonés de Servicios Sociales (IASS)",
+    "url": "https://www.aragon.es/gobierno/iass/dependencia/prestacion-de-servicios/estancias-temporales",
+    "title": [
+      "Respiro familiar y estancias temporales en Aragón",
+      "Respir familiar i estades temporals a Aragó"
+    ],
+    "body": [
+      "El IASS contempla ingresos temporales para personas mayores dependientes que residen habitualmente en casa y necesitan apoyo por convalecencia, enfermedad o descanso de quien las cuida. La información autonómica se refiere a grados II y III.",
+      "L’IASS preveu ingressos temporals per a persones grans dependents que viuen habitualment a casa i necessiten suport per convalescència, malaltia o descans de qui les cuida. La informació autonòmica es refereix als graus II i III."
+    ],
+    "step": [
+      "Acude a trabajo social de tu centro municipal o al IASS y pide información sobre solicitud de estancia temporal, fechas y modalidad que se ajuste a tu resolución de dependencia.",
+      "Ves a treball social del teu centre municipal o a l’IASS i demana informació sobre la sol·licitud d’estada temporal, dates i modalitat que s’ajusti a la resolució de dependència."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-asturias",
+    "region": "Asturias",
+    "org": "Principado de Asturias · ERA",
+    "url": "https://miprincipado.asturias.es/ast/-/dboid-6269000079290555807573",
+    "title": [
+      "Respiro familiar y estancias temporales en Asturias",
+      "Respir familiar i estades temporals a Astúries"
+    ],
+    "body": [
+      "El trámite PSPM0034T03 permite solicitar alojamiento temporal en centros del ERA a personas con dependencia reconocida. Está recogido como trámite durante todo el año; exige reconocimiento del derecho residencial temporal y valoración de requisitos de residencia y salud.",
+      "El tràmit PSPM0034T03 permet demanar allotjament temporal en centres de l’ERA a persones amb dependència reconeguda. Es pot tramitar tot l’any; requereix reconeixement del dret residencial temporal i valoració dels requisits de residència i salut."
+    ],
+    "step": [
+      "Consulta con servicios sociales si corresponde el trámite T03 o el T02 para otras personas mayores. Si hay síntomas conductuales asociados a demencia, pregunta expresamente por centros adecuados a su perfil.",
+      "Consulta amb serveis socials si correspon el tràmit T03 o el T02 per a altres persones grans. Si hi ha símptomes conductuals associats a demència, pregunta expressament pels centres adequats al seu perfil."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-illes-balears",
+    "region": "Illes Balears",
+    "org": "Govern de les Illes Balears · Cartera 2023–2027",
+    "url": "https://www.caib.es/sites/concertacio/f/428733",
+    "title": [
+      "Respiro familiar y estancias temporales en Illes Balears",
+      "Respir familiar i estades temporals a les Illes Balears"
+    ],
+    "body": [
+      "La cartera autonómica incluye una modalidad residencial temporal de respiro, con atención continuada y prevista para necesidades de quienes cuidan a personas dependientes. El acceso se vincula al PIA y a las reglas de asignación de plazas.",
+      "La cartera autonòmica inclou una modalitat residencial temporal de respir, amb atenció continuada i prevista per a necessitats de qui cuida persones dependents. L’accés es vincula al PIA i a les regles d’assignació de places."
+    ],
+    "step": [
+      "Consulta con servicios sociales y tu consell insular la vía de acceso. Pide valoración de la modalidad temporal, no una plaza permanente; los programas insulares pueden tener requisitos propios.",
+      "Consulta amb serveis socials i el teu consell insular la via d’accés. Demana valoració de la modalitat temporal, no una plaça permanent; els programes insulars poden tenir requisits propis."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Hay participación económica de la persona usuaria; solicita el cálculo aplicable antes de aceptar.",
+      "Hi ha participació econòmica de la persona usuària; demana el càlcul aplicable abans d’acceptar."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-canarias",
+    "region": "Canarias",
+    "org": "Gobierno de Canarias · Recursos de dependencia",
+    "url": "https://www.gobiernodecanarias.org/bienestarsocial/dependencia/recursos/",
+    "title": [
+      "Respiro familiar y estancias temporales en Canarias",
+      "Respir familiar i estades temporals a les Canàries"
+    ],
+    "body": [
+      "El portal autonómico distingue opciones de respiro en centros diurnos o residencias, atención a domicilio mediante programas municipales y acompañamiento. La oferta concreta varía por isla y municipio.",
+      "El portal autonòmic diferencia opcions de respir en centres diürns o residències, atenció a domicili mitjançant programes municipals i acompanyament. L’oferta concreta varia per illa i municipi."
+    ],
+    "step": [
+      "Pregunta en tu ayuntamiento o cabildo por apoyos por horas o días, según la intensidad de cuidados; explica si necesitas apoyo profesional o solo acompañamiento.",
+      "Pregunta al teu ajuntament o cabildo pels suports per hores o dies, segons la intensitat de cures; explica si necessites suport professional o només acompanyament."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-cantabria",
+    "region": "Cantabria",
+    "org": "Instituto Cántabro de Servicios Sociales (ICASS)",
+    "url": "https://www.serviciossocialescantabria.org/index.php?page=servicio-de-atencion-residencial-temporal",
+    "title": [
+      "Respiro familiar y estancias temporales en Cantabria",
+      "Respir familiar i estades temporals a Cantàbria"
+    ],
+    "body": [
+      "La atención residencial temporal del SAAD contempla recuperación de la persona dependiente y descanso, enfermedad o formación del cuidador. Se dirige a personas con grado II o III sin plaza residencial permanente; puede solicitarse todo el año.",
+      "L’atenció residencial temporal del SAAD preveu recuperació de la persona dependent i descans, malaltia o formació del cuidador. S’adreça a persones amb grau II o III sense plaça residencial permanent; es pot demanar tot l’any."
+    ],
+    "step": [
+      "Contacta con servicios sociales de atención primaria o trabajo social sanitario. El ICASS indica que se utiliza la documentación del reconocimiento de dependencia y asignación de prestaciones. Existe participación en el coste.",
+      "Contacta amb serveis socials d’atenció primària o treball social sanitari. L’ICASS indica que s’utilitza la documentació del reconeixement de dependència i assignació de prestacions. Hi ha participació en el cost."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Hay participación económica de la persona usuaria; solicita el cálculo aplicable antes de aceptar.",
+      "Hi ha participació econòmica de la persona usuària; demana el càlcul aplicable abans d’acceptar."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-castilla-la-mancha",
+    "region": "Castilla-La Mancha",
+    "org": "Junta de Castilla-La Mancha · Bienestar Social",
+    "url": "https://bienestarsocial.castillalamancha.es/actuaciones/estancias-temporales-en-residencias-para-mayores",
+    "title": [
+      "Respiro familiar y estancias temporales en Castilla-La Mancha",
+      "Respir familiar i estades temporals a Castella-la Manxa"
+    ],
+    "body": [
+      "Las estancias temporales de la red pública para mayores atienden necesidades limitadas en el tiempo: recuperación sin ingreso hospitalario, imposibilidad transitoria de cuidar, obras en casa o descanso de cuidadores. Deben cumplirse los criterios de acceso a plaza residencial.",
+      "Les estades temporals de la xarxa pública per a gent gran atenen necessitats limitades en el temps: recuperació sense ingrés hospitalari, impossibilitat transitòria de cuidar, obres a casa o descans dels cuidadors. Cal complir els criteris d’accés a plaça residencial."
+    ],
+    "step": [
+      "Pide orientación al centro de servicios sociales de tu localidad y pregunta por estancia temporal general o, si procede, el circuito poshospitalario. Concreta el motivo y la duración prevista.",
+      "Demana orientació al centre de serveis socials de la teva localitat i pregunta per l’estada temporal general o, si escau, el circuit posthospitalari. Concreta el motiu i la durada prevista."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-castilla-y-leon",
+    "region": "Castilla y León",
+    "org": "Junta de Castilla y León · Reglamento de plazas residenciales",
+    "url": "https://sirdoc.ccyl.es/Biblioteca/Dosieres/DL199Residencias/pdfs/CyL-Decreto-56-2001-ReglPlazas.pdf#page=13",
+    "title": [
+      "Respiro familiar y estancias temporales en Castilla y León",
+      "Respir familiar i estades temporals a Castella i Lleó"
+    ],
+    "body": [
+      "La regulación de plazas residenciales contempla el apoyo al descanso del cuidador, su ausencia temporal y la convalecencia de la persona mayor que no requiere hospitalización. Una estancia temporal no genera automáticamente derecho a plaza permanente.",
+      "La regulació de places residencials preveu suport al descans del cuidador, la seva absència temporal i la convalescència de la persona gran que no requereix hospitalització. Una estada temporal no genera automàticament dret a plaça permanent."
+    ],
+    "step": [
+      "Consulta el Centro de Acción Social (CEAS) y la Gerencia Territorial de Servicios Sociales de tu provincia. Solicita el formulario vigente y confirma informes social y sanitario exigidos y requisitos actuales.",
+      "Consulta el Centre d’Acció Social (CEAS) i la Gerència Territorial de Serveis Socials de la teva província. Demana el formulari vigent i confirma els informes social i sanitari exigits i els requisits actuals."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-cataluna",
+    "region": "Cataluña",
+    "org": "Generalitat de Catalunya · Drets Socials i Inclusió",
+    "url": "https://dretssocials.gencat.cat/ca/ambits_tematics/gent_gran/residencies_centres_de_dia_i_habitatges_tutelats",
+    "title": [
+      "Respiro familiar y estancias temporales en Cataluña",
+      "Respir familiar i estades temporals a Catalunya"
+    ],
+    "body": [
+      "La red de servicios de Cataluña contempla acogida residencial temporal en residencias asistidas para mayores que necesitan supervisión y apoyos continuados, así como centros diurnos y servicios rurales SAIAR. Son opciones que se valoran según necesidades y circunstancias familiares.",
+      "La xarxa de serveis de Catalunya preveu acolliment residencial temporal en residències assistides per a gent gran que necessita supervisió i suports continuats, així com centres diürns i serveis rurals SAIAR. Són opcions que es valoren segons necessitats i circumstàncies familiars."
+    ],
+    "step": [
+      "Acude a servicios sociales básicos de tu municipio o comarca para consultar el PIA y los recursos de proximidad. En municipios de Barcelona pregunta también por el programa Respir de la Diputación; sus condiciones no se extienden a toda Cataluña.",
+      "Ves als serveis socials bàsics del teu municipi o comarca per consultar el PIA i els recursos de proximitat. Als municipis de Barcelona pregunta també pel programa Respir de la Diputació; les seves condicions no s’estenen a tot Catalunya."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-comunitat-valenciana",
+    "region": "Comunitat Valenciana",
+    "org": "Generalitat Valenciana · Procedimiento de dependencia (BOE)",
+    "url": "https://boe.es/buscar/act.php?id=BOE-A-2026-15683",
+    "title": [
+      "Respiro familiar y estancias temporales en Comunitat Valenciana",
+      "Respir familiar i estades temporals a la Comunitat Valenciana"
+    ],
+    "body": [
+      "Orientación para solicitar un apoyo temporal mediante servicios sociales y el sistema de dependencia. El artículo 25 de la Ley 39/2006 permite atención residencial temporal por descanso o enfermedad de quien cuida. No se ha confirmado una convocatoria vigente de Bono Respiro autonómico para 2027.",
+      "Orientació per demanar un suport temporal mitjançant serveis socials i el sistema de dependència. L’article 25 de la Llei 39/2006 permet atenció residencial temporal per descans o malaltia de qui cuida. No s’ha confirmat una convocatòria vigent de Bo Respir autonòmic per al 2027."
+    ],
+    "step": [
+      "Solicita valoración en servicios sociales de tu ayuntamiento de empadronamiento y consulta revisión del PIA, disponibilidad de atención temporal, centros de día y ayudas municipales. No presupongas que un antiguo bono esté abierto.",
+      "Demana valoració als serveis socials del teu ajuntament d’empadronament i consulta revisió del PIA, disponibilitat d’atenció temporal, centres de dia i ajuts municipals. No pressuposis que un bo antic estigui obert."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-extremadura",
+    "region": "Extremadura",
+    "org": "IMSERSO · Mapa de servicios y prestaciones; SEPAD",
+    "url": "https://sipaceapat.imserso.es/documents/d/global/20260627_anexoi_mapa_servicios_prestaciones#page=120",
+    "title": [
+      "Respiro familiar y estancias temporales en Extremadura",
+      "Respir familiar i estades temporals a Extremadura"
+    ],
+    "body": [
+      "El mapa estatal de servicios identifica en Extremadura atención residencial y diurna temporal para personas mayores y estancias temporales residenciales para personas con discapacidad. Es una orientación, no una convocatoria ni una garantía de plaza.",
+      "El mapa estatal de serveis identifica a Extremadura atenció residencial i diürna temporal per a gent gran i estades temporals residencials per a persones amb discapacitat. És una orientació, no una convocatòria ni una garantia de plaça."
+    ],
+    "step": [
+      "Consulta al SEPAD o servicios sociales municipales qué modalidad existe para tu situación y cómo revisar el PIA. Si el recurso depende de un centro municipal, confirma su cobertura y posibles criterios específicos.",
+      "Consulta al SEPAD o als serveis socials municipals quina modalitat existeix per a la teva situació i com revisar el PIA. Si el recurs depèn d’un centre municipal, confirma’n la cobertura i possibles criteris específics."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-galicia",
+    "region": "Galicia",
+    "org": "Xunta de Galicia · Servicios para el cuidador",
+    "url": "https://politicasocial.xunta.gal/es/temas/mayores-y-dependencia/cuidadores/servicios-para-el-cuidador",
+    "title": [
+      "Respiro familiar y estancias temporales en Galicia",
+      "Respir familiar i estades temporals a Galícia"
+    ],
+    "body": [
+      "La Xunta describe apoyos de descanso mediante estancias temporales y recursos en el domicilio, además de formación para quienes cuidan. La ayuda económica BS614B de 2026 cerró el 15 de octubre de 2026; no se ha verificado una nueva convocatoria abierta para 2027.",
+      "La Xunta descriu suports de descans mitjançant estades temporals i recursos al domicili, a més de formació per a qui cuida. L’ajut econòmic BS614B de 2026 va tancar el 15 d’octubre de 2026; no s’ha verificat una nova convocatòria oberta per al 2027."
+    ],
+    "step": [
+      "Consulta trabajo social municipal y el portal de la Xunta para modalidades disponibles y próxima convocatoria BS614B. Si ya hay dependencia reconocida, pregunta por servicios compatibles en el PIA sin esperar a una nueva subvención.",
+      "Consulta treball social municipal i el portal de la Xunta per les modalitats disponibles i la convocatòria pròxima BS614B. Si ja hi ha dependència reconeguda, pregunta pels serveis compatibles al PIA sense esperar una nova subvenció."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-murcia",
+    "region": "Murcia",
+    "org": "IMSERSO · Oficina de Dependencia e IMAS de Murcia",
+    "url": "https://sede.imserso.gob.es/es/web/imserso/autonomia-personal-dependencia/sistema-autonomia-atencion-dependencia-saad/organos-gestores-ca-direcciones-territoriales-imserso/murcia",
+    "title": [
+      "Respiro familiar y estancias temporales en Murcia",
+      "Respir familiar i estades temporals a Múrcia"
+    ],
+    "body": [
+      "Orientación regional para solicitar apoyos temporales a través del IMAS. La atención residencial del SAAD puede ser temporal conforme a la Ley 39/2006; pregunta por las modalidades disponibles en tu municipio. El servicio municipal de respiro a domicilio de Murcia ciudad no tiene cobertura regional.",
+      "Orientació regional per demanar suports temporals mitjançant l’IMAS. L’atenció residencial del SAAD pot ser temporal segons la Llei 39/2006; pregunta per les modalitats disponibles al teu municipi. El servei municipal de respir a domicili de la ciutat de Múrcia no té cobertura regional."
+    ],
+    "step": [
+      "Dirígete a servicios sociales municipales o la Oficina para la Dependencia del IMAS y pregunta por valoración del recurso temporal o revisión del PIA, con fechas y razones de la necesidad. El teléfono 012 orienta desde la región.",
+      "Adreça’t als serveis socials municipals o a l’Oficina per a la Dependència de l’IMAS i pregunta per la valoració del recurs temporal o la revisió del PIA, amb dates i motius de la necessitat. El telèfon 012 orienta des de la regió."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-ceuta",
+    "region": "Ceuta",
+    "org": "IMSERSO · Dirección Territorial de Ceuta",
+    "url": "https://imserso.es/es/web/imserso/centros/centros-personas-mayores/centros-residenciales",
+    "title": [
+      "Respiro familiar y estancias temporales en Ceuta",
+      "Respir familiar i estades temporals a Ceuta"
+    ],
+    "body": [
+      "El IMSERSO es el gestor de la dependencia en Ceuta y de la vía de acceso a la atención residencial en el SAAD. El mapa estatal de servicios recoge estancia temporal concertada en Ceuta; la existencia de una modalidad no acredita plazas libres ni una convocatoria específica.",
+      "L’IMSERSO és el gestor de la dependència a Ceuta i de la via d’accés a l’atenció residencial al SAAD. El mapa estatal de serveis recull una estada temporal concertada a Ceuta; l’existència d’una modalitat no acredita places lliures ni una convocatòria específica."
+    ],
+    "step": [
+      "Contacta con la Dirección Territorial del IMSERSO y servicios sociales de la ciudad. Solicita valoración de estancia temporal y revisión de apoyos del PIA si procede; pregunta también por alternativas profesionales a domicilio.",
+      "Contacta amb la Direcció Territorial de l’IMSERSO i els serveis socials de la ciutat. Demana valoració d’estada temporal i revisió de suports del PIA si escau; pregunta també per alternatives professionals a domicili."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-melilla",
+    "region": "Melilla",
+    "org": "IMSERSO · Dirección Territorial de Melilla",
+    "url": "https://imserso.es/es/web/imserso/centros/centros-personas-mayores/centros-residenciales",
+    "title": [
+      "Respiro familiar y estancias temporales en Melilla",
+      "Respir familiar i estades temporals a Melilla"
+    ],
+    "body": [
+      "El centro residencial propio del IMSERSO en Melilla dispone de modalidad temporal, según su memoria anual de 2025. Para personas dependientes el acceso al servicio residencial se determina por el SAAD, no por una simple solicitud ordinaria de ingreso.",
+      "El centre residencial propi de l’IMSERSO a Melilla disposa de modalitat temporal, segons la memòria anual de 2025. Per a persones dependents l’accés al servei residencial es determina pel SAAD, no per una simple sol·licitud ordinària d’ingrés."
+    ],
+    "step": [
+      "Consulta la Dirección Territorial del IMSERSO por estancia temporal, fechas, valoración del PIA y tipo de plaza. Diferencia estas estancias del alojamiento social de emergencia para mayores con problemas de vivienda.",
+      "Consulta la Direcció Territorial de l’IMSERSO per l’estada temporal, dates, valoració del PIA i tipus de plaça. Diferencia aquestes estades de l’allotjament social d’emergència per a gent gran amb problemes d’habitatge."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      3,
+      4,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-mallorca",
+    "region": "Illes Balears",
+    "org": "IMAS · Consell de Mallorca",
+    "url": "https://www.imasmallorca.net/programa-de-estancias-temporales/",
+    "title": [
+      "Respiro familiar y estancias temporales en Mallorca",
+      "Respir familiar i estades temporals a Mallorca"
+    ],
+    "body": [
+      "Programa insular para estancia residencial por respiro, convalecencia o dificultades temporales en el domicilio. El IMAS señala personas de 65 años o más, o desde 55 con informe técnico favorable, en las situaciones previstas.",
+      "Programa insular per a estada residencial per respir, convalescència o dificultats temporals al domicili. L’IMAS indica persones de 65 anys o més, o des dels 55 amb informe tècnic favorable, en les situacions previstes."
+    ],
+    "step": [
+      "Utiliza el formulario de estancia temporal enlazado desde el IMAS hacia la sede del Consell de Mallorca. Verifica los criterios de residencia, la documentación y la disponibilidad de plaza antes de fijar fechas.",
+      "Utilitza el formulari d’estada temporal enllaçat des de l’IMAS cap a la seu del Consell de Mallorca. Verifica els criteris de residència, la documentació i la disponibilitat de plaça abans de fixar dates."
+    ],
+    "documents": [
+      "Describe fechas y motivo del descanso, necesidades de supervisión, movilidad, alimentación y medicación de la persona atendida. Consulta los informes y documentos exigidos y traslada las preferencias de la persona.",
+      "Descriu dates i motiu del descans, necessitats de supervisió, mobilitat, alimentació i medicació de la persona atesa. Consulta els informes i documents exigits i trasllada les preferències de la persona."
+    ],
+    "price": [
+      "Confirma disponibilidad, coste o aportación y condiciones de acceso antes de planificar la estancia.",
+      "Confirma disponibilitat, cost o aportació i condicions d’accés abans de planificar l’estada."
+    ],
+    "outcome": [
+      "Si no hay plaza adecuada, pregunta por apoyos a domicilio, centro de día u otras opciones acreditadas; ante una necesidad social urgente, informa a servicios sociales.",
+      "Si no hi ha plaça adequada, pregunta per suports a domicili, centre de dia o altres opcions acreditades; davant una necessitat social urgent, informa els serveis socials."
+    ]
+  },
+  {
+    "group": 1,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      5,
+      15
+    ],
+    "profiles": "mdscgh",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2027-01-01",
+    "slug": "respiro-murcia-ciudad",
+    "region": "Murcia",
+    "org": "Ayuntamiento de Murcia · Servicios Sociales",
+    "url": "https://serviciossociales.murcia.es/Servicios-Prestaciones-Sociales-Sector-Prestacion/Dependencia-y-autonomia-personal-27/Servicio-de-respiro-familiar-en-domicilio-255",
+    "title": [
+      "Respiro a domicilio en el municipio de Murcia",
+      "Respir a domicili al municipi de Múrcia"
+    ],
+    "body": [
+      "Apoyo municipal en el domicilio con una persona auxiliar de hogar para cuidados y acompañamiento. El portal municipal indica entre 3 y 16 horas al mes, sujeto a requisitos y sin prestación fuera del municipio de Murcia.",
+      "Suport municipal al domicili amb una persona auxiliar de la llar per a cures i acompanyament. El portal municipal indica entre 3 i 16 hores al mes, subjecte a requisits i sense prestació fora del municipi de Múrcia."
+    ],
+    "step": [
+      "Solicita información en tu centro municipal de servicios sociales. Comprueba los requisitos de acreditación de necesidad de ayuda según edad y los documentos que correspondan a tu caso.",
+      "Demana informació al teu centre municipal de serveis socials. Comprova els requisits d’acreditació de necessitat d’ajuda segons edat i els documents que corresponguin al teu cas."
+    ],
+    "documents": [
+      "Prepara el informe médico o acreditación de dependencia/discapacidad que se exija según edad, necesidades de atención y disponibilidad del cuidador.",
+      "Prepara l’informe mèdic o acreditació de dependència/discapacitat que s’exigeixi segons edat, necessitats d’atenció i disponibilitat del cuidador."
+    ],
+    "price": [
+      "Consulta si hay aportación por el servicio y disponibilidad de horas.",
+      "Consulta si hi ha aportació pel servei i disponibilitat d’hores."
+    ],
+    "outcome": [
+      "Si necesitas más horas o cuidados especializados, solicita valoración de SAD, centro de día u otros apoyos profesionales.",
+      "Si necessites més hores o cures especialitzades, demana valoració de SAD, centre de dia o altres suports professionals."
+    ]
   }
 ];
