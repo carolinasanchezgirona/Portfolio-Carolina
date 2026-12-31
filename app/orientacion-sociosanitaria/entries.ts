@@ -645,8 +645,16 @@ export const entries = [
     ],
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-17105",
     "phone": "",
-    "reviewed": "2026-12-30",
-    "owner": "public"
+    "reviewed": "2026-12-31",
+    "owner": "public",
+    "access": [
+      "La valoración se realiza en condiciones de accesibilidad universal. Puedes solicitar ajustes razonables y acudir con una persona de confianza; en casos especiales se puede acordar una evaluación no presencial.",
+      "La valoració es realitza en condicions d’accessibilitat universal. Pots demanar ajustos raonables i acudir amb una persona de confiança; en casos especials es pot acordar una avaluació no presencial."
+    ],
+    "appeal": [
+      "Si discrepas de la resolución de reconocimiento o revisión, consulta la vía de reclamación previa a la jurisdicción social y el plazo indicado en la notificación (art. 13 del RD 888/2022).",
+      "Si discrepes de la resolució de reconeixement o revisió, consulta la via de reclamació prèvia a la jurisdicció social i el termini indicat a la notificació (art. 13 del RD 888/2022)."
+    ]
   },
   {
     "slug": "empleo",
@@ -1956,6 +1964,849 @@ export const entries = [
     "outcome": [
       "Con el reconocimiento y la propuesta de atención, valora junto a servicios sociales qué apoyos se ajustan a las necesidades de la persona.",
       "Amb el reconeixement i la proposta d’atenció, valora amb els serveis socials quins suports s’ajusten a les necessitats de la persona."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-andalucia",
+    "region": "Andalucía",
+    "org": "Junta de Andalucía · Centros de Valoración y Orientación",
+    "url": "https://www.juntadeandalucia.es/temas/familias-igualdad/discapacidad/reconocimiento-grado/solicitud.html",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Andalucía",
+      "Reconeixement del grau de discapacitat a Andalusia"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Andalucía. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Andalusia. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Presenta la solicitud ante la Junta; puedes usar la guía electrónica en lectura fácil o pedir cita en una oficina de registro.",
+      "Presenta la sol·licitud davant la Junta; pots fer servir la guia electrònica en lectura fàcil o demanar cita en una oficina de registre."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-aragon",
+    "region": "Aragón",
+    "org": "Instituto Aragonés de Servicios Sociales · Ley 5/2019, art. 32",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-7785",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Aragón",
+      "Reconeixement del grau de discapacitat a Aragó"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Aragón. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Aragó. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Solicita al IASS el formulario vigente y localiza su centro de valoración y orientación de discapacidad. El enlace identifica al órgano competente.",
+      "Demana a l’IASS el formulari vigent i localitza el seu centre de valoració i orientació de discapacitat. L’enllaç identifica l’òrgan competent."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-asturias",
+    "region": "Asturias",
+    "org": "Principado de Asturias · Catálogo de procedimientos",
+    "url": "https://tramita.asturias.es/sta/CarpetaPublic/?APP_CODE=STA&DETALLE=6269000005728890007573&PAGE_CODE=CATALOGO",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Asturias",
+      "Reconeixement del grau de discapacitat a Astúries"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Asturias. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Astúries. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Busca el trámite de valoración inicial y presenta la documentación en la sede o en oficinas de asistencia en materia de registro. Está abierto todo el año.",
+      "Cerca el tràmit de valoració inicial i presenta la documentació a la seu o a les oficines d’assistència en matèria de registre. Està obert tot l’any."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-illes-balears",
+    "region": "Illes Balears",
+    "org": "Govern de les Illes Balears · Seu electrònica",
+    "url": "https://www.caib.es/seucaib/es/200/persones/tramites/tramite/4711729",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Illes Balears",
+      "Reconeixement del grau de discapacitat a les Illes Balears"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Illes Balears. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a les Illes Balears. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "En el procedimiento compartido selecciona la solicitud de discapacidad, no la de dependencia. Descarga el modelo específico y comprueba los justificantes que deben aportarse.",
+      "Al procediment compartit selecciona la sol·licitud de discapacitat, no la de dependència. Descarrega el model específic i comprova els justificants que cal aportar."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-canarias",
+    "region": "Canarias",
+    "org": "Gobierno de Canarias · Sede electrónica",
+    "url": "https://sede.gobiernodecanarias.org/sede/procedimientos_servicios/tramites/1978",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Canarias",
+      "Reconeixement del grau de discapacitat a Canàries"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Canarias. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Canàries. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Utiliza el trámite 1978 para el reconocimiento o calificación. Si resides y estás empadronado en Canarias, puedes elegir presentación electrónica o registro autorizado.",
+      "Utilitza el tràmit 1978 per al reconeixement o qualificació. Si resideixes i estàs empadronat a Canàries, pots triar presentació electrònica o registre autoritzat."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-cantabria",
+    "region": "Cantabria",
+    "org": "Instituto Cántabro de Servicios Sociales (ICASS)",
+    "url": "https://www.serviciossocialescantabria.org/index.php?page=servicio-de-valoracion-de-la-discapacidad",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Cantabria",
+      "Reconeixement del grau de discapacitat a Cantàbria"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Cantabria. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Cantàbria. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Solicita orientación al Centro de Evaluación, Valoración y Orientación o a servicios sociales municipales. Presenta el impreso en el registro del ICASS o en otro registro válido.",
+      "Demana orientació al Centre d’Avaluació, Valoració i Orientació o als serveis socials municipals. Presenta l’imprès al registre de l’ICASS o en un altre registre vàlid."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-castilla-la-mancha",
+    "region": "Castilla-La Mancha",
+    "org": "Junta de Comunidades · Consejería de Bienestar Social",
+    "url": "https://www.jccm.es/web/tramites/1000378",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Castilla-La Mancha",
+      "Reconeixement del grau de discapacitat a Castella-la Manxa"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Castilla-La Mancha. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Castella-la Manxa. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "La delegación provincial del domicilio tramita y resuelve. Localiza el procedimiento 1000378 en la sede de la Junta, abierto permanentemente, o solicita el modelo en la delegación.",
+      "La delegació provincial del domicili tramita i resol. Localitza el procediment 1000378 a la seu de la Junta, obert permanentment, o demana el model a la delegació."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-castilla-y-leon",
+    "region": "Castilla y León",
+    "org": "Junta de Castilla y León · Instrucciones de solicitud",
+    "url": "https://serviciossociales.jcyl.es/web/jcyl/binarios/422/237/IAPA_376__INSTRUCCIONES_COMPLETAR_CORRECTAMENTE_SOLICITUD%5B1%5D.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true#page=1",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Castilla y León",
+      "Reconeixement del grau de discapacitat a Castella i Lleó"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Castilla y León. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Castella i Lleó. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Pide el formulario al CEAS, Centro Base o Gerencia Territorial de Servicios Sociales de tu provincia. Las instrucciones enlazadas orientan sobre cómo rellenarlo.",
+      "Demana el formulari al CEAS, Centre Base o Gerència Territorial de Serveis Socials de la província. Les instruccions enllaçades orienten sobre com emplenar-lo."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-comunitat-valenciana",
+    "region": "Comunitat Valenciana",
+    "org": "Generalitat Valenciana · Conselleria de Sanitat",
+    "url": "https://alicante.san.gva.es/es/que_derechos_tengo",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Comunitat Valenciana",
+      "Reconeixement del grau de discapacitat a la Comunitat Valenciana"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Comunitat Valenciana. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a la Comunitat Valenciana. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "En la sección de reconocimiento del grado de discapacidad encontrarás el acceso al trámite de la Generalitat. También puedes consultar a servicios sociales y trabajo social sanitario.",
+      "A la secció de reconeixement del grau de discapacitat trobaràs l’accés al tràmit de la Generalitat. També pots consultar serveis socials i treball social sanitari."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-extremadura",
+    "region": "Extremadura",
+    "org": "Junta de Extremadura · CADEX",
+    "url": "https://www.juntaex.es/w/3333?inheritRedirect=true",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Extremadura",
+      "Reconeixement del grau de discapacitat a Extremadura"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Extremadura. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Extremadura. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Solicita la valoración al CADEX mediante el procedimiento SIA 213288. Admite presentación presencial o en línea durante todo el año.",
+      "Demana la valoració al CADEX mitjançant el procediment SIA 213288. Admet presentació presencial o en línia durant tot l’any."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-galicia",
+    "region": "Galicia",
+    "org": "Xunta de Galicia · BS210A",
+    "url": "https://sede.xunta.gal/es/downloadpdf?ano=2025&codtram=BS210A&idioma=es&numPubAno=1&p_p_content_type=pdf&p_p_id=mimetypeportlet_WAR_opencmsportlet&p_p_lifecycle=2&p_p_mode=view&p_p_state=normal&titulo=Reconocimiento+de+la+situaci%C3%B3n+de+dependencia+y+de+la+discapacidad#page=1",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Galicia",
+      "Reconeixement del grau de discapacitat a Galícia"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Galicia. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Galícia. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Desde enero de 2025 se emplea el procedimiento BS210A: selecciona discapacidad, dependencia o ambas según tus necesidades. El anterior BS611A está cerrado.",
+      "Des de gener de 2025 s’utilitza el procediment BS210A: selecciona discapacitat, dependència o totes dues segons les necessitats. L’anterior BS611A està tancat."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-madrid",
+    "region": "Madrid",
+    "org": "Comunidad de Madrid · Sede electrónica",
+    "url": "https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/reconocimiento-grado-discapacidad",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Madrid",
+      "Reconeixement del grau de discapacitat a Madrid"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Madrid. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Madrid. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "En la referencia 509 encontrarás la solicitud inicial y sus requisitos. Está abierta permanentemente y no exige tasa; admite gestión presencial y electrónica.",
+      "A la referència 509 trobaràs la sol·licitud inicial i els requisits. Està oberta permanentment i no exigeix taxa; admet gestió presencial i electrònica."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-murcia",
+    "region": "Murcia",
+    "org": "Instituto Murciano de Acción Social · Formulario oficial 698",
+    "url": "https://sede.carm.es/documentos/698/0698%20Solicitud%20de%20Valoraciones%20V11%20%281%29.pdf#page=4",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Murcia",
+      "Reconeixement del grau de discapacitat a Múrcia"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Murcia. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Múrcia. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Consulta al IMAS el procedimiento 698 y su formulario de valoración. Si tienes un expediente previo de otro territorio, pregunta cómo trasladarlo antes de tramitar la revisión.",
+      "Consulta a l’IMAS el procediment 698 i el formulari de valoració. Si tens un expedient previ d’un altre territori, pregunta com traslladar-lo abans de tramitar la revisió."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-navarra",
+    "region": "Navarra",
+    "org": "Gobierno de Navarra · Valoración de la discapacidad",
+    "url": "https://www.navarra.es/es/tramites/on/-/line/Valoracion-de-la-discapacidad",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Navarra",
+      "Reconeixement del grau de discapacitat a Navarra"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Navarra. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Navarra. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Solicita el formulario a tu Servicio Social de Base o Unidad de Barrio, o consulta la ficha de la sede. Reúne informes médicos y psicológicos pertinentes y el informe de salud solicitado.",
+      "Demana el formulari al Servei Social de Base o Unitat de Barri, o consulta la fitxa de la seu. Aplega informes mèdics i psicològics pertinents i l’informe de salut sol·licitat."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-pais-vasco",
+    "region": "País Vasco",
+    "org": "Behatuz · Cartera de Servicios Sociales de Euskadi",
+    "url": "https://gizarte-zerbitzuak.behatuz.eus/mi-situacion/menor-con-discapacidad/informacion-y-orientacion-sobre-los-servicios-y-como-acceder-a-ellos/valoracion-para-la-obtencion-del-grado-de-discapacidad-fc/?print-posts=pdf#page=3",
+    "title": [
+      "Reconocimiento del grado de discapacidad en País Vasco",
+      "Reconeixement del grau de discapacitat al País Basc"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en País Vasco. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració al País Basc. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Acude a servicios sociales de base y solicita la valoración a la diputación del territorio histórico donde estás empadronado: Araba, Bizkaia o Gipuzkoa. El documento identifica las tres vías.",
+      "Ves als serveis socials de base i demana la valoració a la diputació del territori històric on estàs empadronat: Araba, Bizkaia o Gipuzkoa. El document identifica les tres vies."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-la-rioja",
+    "region": "La Rioja",
+    "org": "Gobierno de La Rioja · Oficina electrónica",
+    "url": "https://web.larioja.org/oficina-electronica/tramite?n=03767",
+    "title": [
+      "Reconocimiento del grado de discapacidad en La Rioja",
+      "Reconeixement del grau de discapacitat a La Rioja"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en La Rioja. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a La Rioja. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Emplea el modelo normalizado de la oficina electrónica y comprueba los requisitos de residencia y documentación. Puede tramitarse presencial o electrónicamente.",
+      "Empra el model normalitzat de l’oficina electrònica i comprova els requisits de residència i documentació. Es pot tramitar presencialment o electrònicament."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-ceuta",
+    "region": "Ceuta",
+    "org": "Imserso · Orden DCA/348/2026",
+    "url": "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-8422&lang=es",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Ceuta",
+      "Reconeixement del grau de discapacitat a Ceuta"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Ceuta. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Ceuta. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Dirígete a la Dirección Territorial del Imserso de Ceuta o a su sede electrónica. La Orden DCA/348/2026 regula el procedimiento y la tarjeta acreditativa; consulta allí el formulario vigente.",
+      "Adreça’t a la Direcció Territorial de l’Imserso de Ceuta o a la seu electrònica. L’Ordre DCA/348/2026 regula el procediment i la targeta acreditativa; consulta-hi el formulari vigent."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "discapacidad-melilla",
+    "region": "Melilla",
+    "org": "Imserso · Orden DCA/348/2026",
+    "url": "https://boe.es/diario_boe/txt.php?id=BOE-A-2026-8422&lang=es",
+    "title": [
+      "Reconocimiento del grado de discapacidad en Melilla",
+      "Reconeixement del grau de discapacitat a Melilla"
+    ],
+    "body": [
+      "Si necesitas acreditar las limitaciones funcionales y las barreras que afectan a tu participación, solicita la valoración en Melilla. El resultado se expresa como porcentaje y no es una valoración de dependencia.",
+      "Si necessites acreditar les limitacions funcionals i les barreres que afecten la teva participació, demana la valoració a Melilla. El resultat s’expressa com a percentatge i no és una valoració de dependència."
+    ],
+    "step": [
+      "Dirígete a la Dirección Territorial del Imserso de Melilla o a su sede electrónica. La Orden DCA/348/2026 regula el procedimiento y la tarjeta acreditativa; consulta allí el formulario vigente.",
+      "Adreça’t a la Direcció Territorial de l’Imserso de Melilla o a la seu electrònica. L’Ordre DCA/348/2026 regula el procediment i la targeta acreditativa; consulta-hi el formulari vigent."
+    ],
+    "documents": [
+      "Reúne los informes de salud relevantes (también psicológicos o neuropsicológicos si procede), ejemplos de limitaciones cotidianas y los justificantes de identidad, residencia y representación que exija el trámite. Confirma la lista exacta con el organismo.",
+      "Aplega els informes de salut rellevants (també psicològics o neuropsicològics si escau), exemples de limitacions quotidianes i els justificants d’identitat, residència i representació que exigeixi el tràmit. Confirma la llista exacta amb l’organisme."
+    ],
+    "access": [
+      "Conserva el justificante de registro. Puedes pedir ajustes razonables de accesibilidad y acudir a la valoración con una persona de confianza, según el RD 888/2022.",
+      "Conserva el justificant de registre. Pots demanar ajustos raonables d’accessibilitat i acudir a la valoració amb una persona de confiança, segons el RD 888/2022."
+    ],
+    "outcome": [
+      "Revisa el porcentaje, la fecha de efectos y si el reconocimiento requiere revisión. Cada ayuda tiene requisitos propios; el porcentaje no garantiza por sí solo una prestación.",
+      "Revisa el percentatge, la data d’efectes i si el reconeixement requereix revisió. Cada ajut té requisits propis; el percentatge no garanteix per si sol una prestació."
+    ]
+  },
+  {
+    "group": 0,
+    "area": 3,
+    "tags": "",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "complemento-ayuda-infancia",
+    "org": "Instituto Nacional de la Seguridad Social (INSS)",
+    "url": "https://www.seg-social.es/wps/portal/wss/internet/FAQ/044f87eb-644b-41e1-a888-9c2cfafa78b8?changeLanguage=es",
+    "categories": [
+      0
+    ],
+    "profiles": "ivc",
+    "title": [
+      "Complemento de ayuda para la infancia (CAPI)",
+      "Complement d’ajut a la infància (CAPI)"
+    ],
+    "body": [
+      "Ayuda mensual por cada menor de la unidad de convivencia. Puede reconocerse junto al ingreso mínimo vital o de forma independiente, si se cumplen los requisitos específicos.",
+      "Ajut mensual per cada menor de la unitat de convivència. Es pot reconèixer juntament amb l’ingrés mínim vital o de manera independent, si es compleixen els requisits específics."
+    ],
+    "step": [
+      "Utiliza el formulario del ingreso mínimo vital, aunque solo quieras el complemento. Comprueba los requisitos con el simulador oficial.",
+      "Utilitza el formulari de l’ingrés mínim vital, encara que només vulguis el complement. Comprova els requisits amb el simulador oficial."
+    ],
+    "requirements": [
+      "Menores en la unidad de convivencia; ingresos por debajo del 300 % de la renta garantizada correspondiente y patrimonio neto inferior al 150 % del límite general, además del límite de activos y los restantes requisitos.",
+      "Menors a la unitat de convivència; ingressos per sota del 300 % de la renda garantida corresponent i patrimoni net inferior al 150 % del límit general, a més del límit d’actius i la resta de requisits."
+    ],
+    "documents": [
+      "Identificación, composición de la unidad de convivencia y justificantes que solicite el INSS.",
+      "Identificació, composició de la unitat de convivència i justificants que demani l’INSS."
+    ],
+    "outcome": [
+      "La cuantía depende de la edad de los menores. Las personas beneficiarias deben presentar la declaración anual del IRPF, incluso si solo perciben el CAPI.",
+      "La quantia depèn de l’edat dels menors. Les persones beneficiàries han de presentar la declaració anual de l’IRPF, encara que només percebin el CAPI."
+    ]
+  },
+  {
+    "group": 0,
+    "area": 3,
+    "tags": "",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "asignacion-hijo-discapacidad",
+    "org": "Instituto Nacional de la Seguridad Social (INSS)",
+    "url": "https://www.seg-social.es/wps/portal/wss/internet/InformacionUtil/44539/43384/44854/44855?changeLanguage=es",
+    "categories": [
+      0,
+      2
+    ],
+    "profiles": "dicv",
+    "title": [
+      "Asignación por hijo o menor a cargo con discapacidad",
+      "Assignació per fill o menor a càrrec amb discapacitat"
+    ],
+    "body": [
+      "Prestación familiar no contributiva para determinados hijos o menores acogidos a cargo con discapacidad. No es el complemento de ayuda para la infancia.",
+      "Prestació familiar no contributiva per a determinats fills o menors acollits a càrrec amb discapacitat. No és el complement d’ajut a la infància."
+    ],
+    "requirements": [
+      "Menores de 18 años con discapacidad de al menos el 33 %, o personas de 18 o más años con discapacidad de al menos el 65 %, a cargo y con los demás requisitos exigidos.",
+      "Menors de 18 anys amb discapacitat d’almenys el 33 %, o persones de 18 anys o més amb discapacitat d’almenys el 65 %, a càrrec i amb la resta de requisits exigits."
+    ],
+    "step": [
+      "Solicita al INSS el modelo de prestación familiar correspondiente a tu situación y confirma los documentos.",
+      "Demana a l’INSS el model de prestació familiar corresponent a la situació i confirma els documents."
+    ],
+    "documents": [
+      "Identidad, acreditación de la discapacidad, filiación o acogimiento y circunstancias que determinan el derecho.",
+      "Identitat, acreditació de la discapacitat, filiació o acolliment i circumstàncies que determinen el dret."
+    ],
+    "access": [
+      "Presenta la solicitud en un centro de atención e información de la Seguridad Social o consulta los canales electrónicos del INSS.",
+      "Presenta la sol·licitud en un centre d’atenció i informació de la Seguretat Social o consulta els canals electrònics de l’INSS."
+    ],
+    "outcome": [
+      "El INSS resuelve el reconocimiento. La cuantía depende de la edad y el grado; consulta los importes vigentes.",
+      "L’INSS resol el reconeixement. La quantia depèn de l’edat i el grau; consulta els imports vigents."
+    ]
+  },
+  {
+    "group": 0,
+    "area": 3,
+    "tags": "",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "complemento-alquiler-pnc",
+    "org": "BOE · RD 1191/2012",
+    "url": "https://www.boe.es/eli/es/rd/2012/08/03/1191",
+    "categories": [
+      0,
+      12
+    ],
+    "profiles": "dgvmh",
+    "title": [
+      "Complemento de alquiler para pensión no contributiva",
+      "Complement de lloguer per a pensió no contributiva"
+    ],
+    "body": [
+      "Complemento anual para titulares de pensión no contributiva que viven de alquiler y reúnen los requisitos. Consulta la convocatoria e importe del ejercicio correspondiente.",
+      "Complement anual per a titulars de pensió no contributiva que viuen de lloguer i reuneixen els requisits. Consulta la convocatòria i l’import de l’exercici corresponent."
+    ],
+    "requirements": [
+      "Ser titular de PNC, carecer de vivienda en propiedad, figurar en el contrato de alquiler habitual y cumplir las condiciones sobre residencia y relación con la propiedad previstas por la norma.",
+      "Ser titular de PNC, no tenir habitatge en propietat, figurar al contracte de lloguer habitual i complir les condicions sobre residència i relació amb la propietat previstes per la norma."
+    ],
+    "step": [
+      "Consulta al órgano que gestiona tu PNC el formulario vigente y el plazo anual; en Ceuta y Melilla corresponde al Imserso.",
+      "Consulta a l’òrgan que gestiona la PNC el formulari vigent i el termini anual; a Ceuta i Melilla correspon a l’Imserso."
+    ],
+    "documents": [
+      "Contrato de alquiler, acreditación de la residencia habitual y demás justificantes que solicite el gestor.",
+      "Contracte de lloguer, acreditació de la residència habitual i altres justificants que demani el gestor."
+    ],
+    "outcome": [
+      "Si conviven varios titulares de PNC en el mismo alquiler, solo puede percibirlo quien figure como titular del contrato o el primero de los titulares si son varios.",
+      "Si conviuen diversos titulars de PNC al mateix lloguer, només pot percebre’l qui figuri com a titular del contracte o el primer dels titulars si n’hi ha diversos."
     ]
   }
 ];
