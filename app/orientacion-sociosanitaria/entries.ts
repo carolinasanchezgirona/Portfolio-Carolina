@@ -568,7 +568,7 @@ export const entries = [
     "profiles": "mdscgih",
     "area": 3,
     "tags": "",
-    "org": "Imserso",
+    "org": "Imserso · Ley 39/2006, art. 28",
     "title": [
       "Dependencia · Dónde solicitar la valoración",
       "Dependència · On demanar la valoració"
@@ -583,8 +583,12 @@ export const entries = [
     ],
     "url": "https://imserso.es/es/autonomia-personal-dependencia/sistema-autonomia-atencion-dependencia-saad/organos-gestores-ca-direcciones-territoriales-imserso",
     "phone": "",
-    "reviewed": "2026-12-30",
-    "owner": "public"
+    "reviewed": "2026-12-31",
+    "owner": "public",
+    "deadline": [
+      "El artículo 28.1 de la Ley 39/2006, en vigor desde el 23/10/2026 en su redacción reformada, fija tres meses para la resolución del procedimiento. Consulta el régimen aplicable a tu expediente y no confundas ese plazo con la disponibilidad efectiva de una plaza o servicio.",
+      "L’article 28.1 de la Llei 39/2006, vigent des del 23/10/2026 en la redacció reformada, fixa tres mesos per a la resolució del procediment. Consulta el règim aplicable al teu expedient i no confonguis aquest termini amb la disponibilitat efectiva d’una plaça o servei."
+    ]
   },
   {
     "slug": "pia",
@@ -1382,8 +1386,8 @@ export const entries = [
       "Formulari normalitzat i justificants de l’apartat de documents de la seu. Aporta representació si actues per una altra persona."
     ],
     "deadline": [
-      "Abierto todo el año; la sede indica seis meses de plazo de resolución, no una garantía de fecha real de respuesta.",
-      "Obert tot l’any; la seu indica sis mesos de termini de resolució, no una garantia de data real de resposta."
+      "Consulta con el gestor el plazo aplicable a tu expediente, diferenciando el reconocimiento del grado de la asignación de apoyos. Conserva el justificante de registro.",
+      "Consulta amb el gestor el termini aplicable al teu expedient, diferenciant el reconeixement del grau de l’assignació de suports. Conserva el justificant de registre."
     ],
     "outcome": [
       "El equipo valora la situación y el entorno; el recurso se determina conforme a la valoración y capacidad económica.",
@@ -1426,8 +1430,8 @@ export const entries = [
       "Formulari, DNI o NIE, informe de salut, empadronament i documents addicionals que corresponguin."
     ],
     "deadline": [
-      "La guía oficial indica seis meses como plazo máximo de resolución. Consulta el estado en la sede o en el 012.",
-      "La guia oficial indica sis mesos com a termini màxim de resolució. Consulta l’estat a la seu o al 012."
+      "Consulta con el gestor el plazo aplicable a tu expediente, diferenciando el reconocimiento del grado de la asignación de apoyos. Conserva el justificante de registro.",
+      "Consulta amb el gestor el termini aplicable al teu expedient, diferenciant el reconeixement del grau de l’assignació de suports. Conserva el justificant de registre."
     ],
     "outcome": [
       "Si necesitas modificar el recurso asignado por un cambio de circunstancias, puedes pedir revisión del PIA.",
@@ -1592,6 +1596,366 @@ export const entries = [
     "deadline": [
       "Abierto todo el año. La sede indica tres meses de plazo de resolución y recurso de alzada en un mes; consulta la notificación para saber cómo recurrir.",
       "Obert tot l’any. La seu indica tres mesos de termini de resolució i recurs d’alçada en un mes; consulta la notificació per saber com recórrer."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "976 701 705",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-aragon",
+    "region": "Aragón",
+    "org": "Instituto Aragonés de Servicios Sociales (IASS) · Imserso",
+    "url": "https://sede.imserso.gob.es/web/imserso/autonomia-personal-dependencia/sistema-autonomia-atencion-dependencia-saad/organos-gestores-ca-direcciones-territoriales-imserso/aragon",
+    "title": [
+      "Reconocimiento de dependencia en Aragón",
+      "Reconeixement de dependència a Aragó"
+    ],
+    "body": [
+      "Si necesitas ayuda habitual para las actividades diarias, el IASS valora el grado de dependencia y tramita el acceso a apoyos.",
+      "Si necessites ajuda habitual per a les activitats diàries, l’IASS valora el grau de dependència i tramita l’accés a suports."
+    ],
+    "step": [
+      "Solicita una entrevista con trabajo social del centro comarcal o municipal. En Zaragoza capital, consulta al IASS.",
+      "Demana una entrevista amb treball social del centre comarcal o municipal. A Saragossa capital, consulta l’IASS."
+    ],
+    "access": [
+      "En la entrevista se orienta sobre las prestaciones y se prepara la solicitud; después se concierta la valoración.",
+      "A l’entrevista s’orienta sobre les prestacions i es prepara la sol·licitud; després es concreta la valoració."
+    ],
+    "documents": [
+      "Pide al centro la lista vigente de documentos de salud, identidad, residencia y representación que correspondan a tu caso.",
+      "Demana al centre la llista vigent de documents de salut, identitat, residència i representació que corresponguin al teu cas."
+    ],
+    "outcome": [
+      "Recibirás una resolución que informa del grado y los servicios o prestaciones reconocidos.",
+      "Rebràs una resolució que informa del grau i els serveis o prestacions reconeguts."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-illes-balears",
+    "region": "Illes Balears",
+    "org": "Govern de les Illes Balears · Seu electrònica",
+    "url": "https://www.illesbalears.cat/seucaib/es/200/personas/tramites/tramite/4711729",
+    "title": [
+      "Reconocimiento de dependencia en Illes Balears",
+      "Reconeixement de dependència a les Illes Balears"
+    ],
+    "body": [
+      "La sede balear reúne los trámites de reconocimiento de dependencia y discapacidad. Son valoraciones diferentes: identifica la opción de dependencia si buscas apoyos cotidianos.",
+      "La seu balear reuneix els tràmits de reconeixement de dependència i discapacitat. Són valoracions diferents: identifica l’opció de dependència si cerques suports quotidians."
+    ],
+    "step": [
+      "Abre el trámite de reconocimiento y selecciona la solicitud que corresponde a dependencia. Pide ayuda a servicios sociales si no puedes completarla.",
+      "Obre el tràmit de reconeixement i selecciona la sol·licitud que correspon a dependència. Demana ajuda als serveis socials si no la pots completar."
+    ],
+    "access": [
+      "Presenta la solicitud en la sede electrónica o mediante una oficina de registro habilitada; guarda el justificante.",
+      "Presenta la sol·licitud a la seu electrònica o mitjançant una oficina de registre habilitada; guarda el justificant."
+    ],
+    "documents": [
+      "Revisa el formulario y sus anexos; aporta los justificantes que se exijan cuando no puedan consultarse de oficio y la acreditación de representación si procede.",
+      "Revisa el formulari i els annexos; aporta els justificants exigits quan no es puguin consultar d’ofici i l’acreditació de representació si escau."
+    ],
+    "outcome": [
+      "Tras la valoración, consulta la resolución y el proceso de asignación de servicios o prestaciones del PIA.",
+      "Després de la valoració, consulta la resolució i el procés d’assignació de serveis o prestacions del PIA."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-cantabria",
+    "region": "Cantabria",
+    "org": "Instituto Cántabro de Servicios Sociales (ICASS)",
+    "url": "https://www.serviciossocialescantabria.org/index.php?page=servicio-de-valoracion-de-la-dependencia",
+    "title": [
+      "Reconocimiento de dependencia en Cantabria",
+      "Reconeixement de dependència a Cantàbria"
+    ],
+    "body": [
+      "El ICASS tramita el reconocimiento de dependencia y las prestaciones del SAAD. La valoración determina el grado de apoyo necesario.",
+      "L’ICASS tramita el reconeixement de dependència i les prestacions del SAAD. La valoració determina el grau de suport necessari."
+    ],
+    "step": [
+      "Acude a servicios sociales para preparar el formulario, el informe de salud y la documentación sobre la prestación que buscas.",
+      "Ves als serveis socials per preparar el formulari, l’informe de salut i la documentació sobre la prestació que cerques."
+    ],
+    "access": [
+      "Registra la solicitud en el ICASS o en otra oficina habilitada. Conserva el resguardo y atiende las comunicaciones.",
+      "Registra la sol·licitud a l’ICASS o en una altra oficina habilitada. Conserva el resguard i atén les comunicacions."
+    ],
+    "documents": [
+      "Informe de condiciones de salud; identificación y representación cuando procedan; justificantes económicos y anexos específicos según la prestación solicitada.",
+      "Informe de condicions de salut; identificació i representació quan escaiguin; justificants econòmics i annexos específics segons la prestació sol·licitada."
+    ],
+    "outcome": [
+      "Con el grado reconocido se determina el programa de atención y las prestaciones aplicables; consulta la disponibilidad y condiciones.",
+      "Amb el grau reconegut es determina el programa d’atenció i les prestacions aplicables; consulta la disponibilitat i les condicions."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-castilla-la-mancha",
+    "region": "Castilla-La Mancha",
+    "org": "Junta de Comunidades · Decreto 1/2019",
+    "url": "https://docm.jccm.es/docm/eli/es-cm/d/2019/01/08/1/dof/spa/pdf#page=1",
+    "title": [
+      "Reconocimiento de dependencia en Castilla-La Mancha",
+      "Reconeixement de dependència a Castella-la Manxa"
+    ],
+    "body": [
+      "El reconocimiento de la dependencia y el acceso a prestaciones se inician mediante una solicitud normalizada y una valoración funcional.",
+      "El reconeixement de la dependència i l’accés a prestacions s’inicien mitjançant una sol·licitud normalitzada i una valoració funcional."
+    ],
+    "step": [
+      "Contacta con los servicios sociales de tu municipio o la delegación provincial para identificar el formulario vigente y preparar el expediente.",
+      "Contacta amb els serveis socials del municipi o la delegació provincial per identificar el formulari vigent i preparar l’expedient."
+    ],
+    "access": [
+      "Presenta la solicitud normalizada en la sede de la Junta o por un registro habilitado. El decreto enlazado permite consultar el procedimiento.",
+      "Presenta la sol·licitud normalitzada a la seu de la Junta o per un registre habilitat. El decret enllaçat permet consultar el procediment."
+    ],
+    "documents": [
+      "Prepara el informe de salud y los datos de identificación y representación. Consulta qué justificantes necesita la administración si no puede verificarlos.",
+      "Prepara l’informe de salut i les dades d’identificació i representació. Consulta quins justificants necessita l’administració si no els pot verificar."
+    ],
+    "outcome": [
+      "Tras el reconocimiento, participa en la elaboración del programa individual de atención y consulta los servicios y prestaciones disponibles.",
+      "Després del reconeixement, participa en l’elaboració del programa individual d’atenció i consulta els serveis i prestacions disponibles."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-castilla-y-leon",
+    "region": "Castilla y León",
+    "org": "Junta de Castilla y León · Orden FAM/824/2007",
+    "url": "https://serviciossociales.jcyl.es/web/jcyl/binarios/191/764/ORDEN%20FAM_824_2007_versi%C3%B3n%20vigente%20desde%2001%2001%202022.pdf?blobheader=application%2Fpdf%3Bcharset%3DUTF-8&blobnocache=true#page=2",
+    "title": [
+      "Reconocimiento de dependencia en Castilla y León",
+      "Reconeixement de dependència a Castella i Lleó"
+    ],
+    "body": [
+      "La Gerencia Territorial de Servicios Sociales de tu provincia gestiona la solicitud de reconocimiento. El Centro de Acción Social (CEAS) es un punto de orientación cercano.",
+      "La Gerència Territorial de Serveis Socials de la teva província gestiona la sol·licitud de reconeixement. El Centre d’Acció Social (CEAS) és un punt d’orientació proper."
+    ],
+    "step": [
+      "Pide cita en el CEAS o contacta con la Gerencia Territorial para obtener el formulario actualizado y revisar los apoyos que necesitas.",
+      "Demana cita al CEAS o contacta amb la Gerència Territorial per obtenir el formulari actualitzat i revisar els suports que necessites."
+    ],
+    "access": [
+      "Registra el formulario en la Gerencia Territorial, una oficina habilitada o la sede electrónica de la Junta. Conserva el recibo.",
+      "Registra el formulari a la Gerència Territorial, una oficina habilitada o la seu electrònica de la Junta. Conserva el rebut."
+    ],
+    "documents": [
+      "Informe de salud normalizado, identidad y representación cuando procedan, y documentación económica si no puede consultarse de oficio.",
+      "Informe de salut normalitzat, identitat i representació quan escaiguin, i documentació econòmica si no es pot consultar d’ofici."
+    ],
+    "outcome": [
+      "La valoración y el programa de atención permiten concretar los apoyos compatibles con el grado. Consulta el formulario vigente con la Gerencia.",
+      "La valoració i el programa d’atenció permeten concretar els suports compatibles amb el grau. Consulta el formulari vigent amb la Gerència."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-comunitat-valenciana",
+    "region": "Comunitat Valenciana",
+    "org": "Generalitat Valenciana · normativa autonómica (BOE)",
+    "url": "https://boe.es/buscar/act.php?id=BOE-A-2026-15683",
+    "title": [
+      "Reconocimiento de dependencia en Comunitat Valenciana",
+      "Reconeixement de dependència a la Comunitat Valenciana"
+    ],
+    "body": [
+      "La solicitud del reconocimiento de dependencia se tramita a partir del municipio de empadronamiento. La valoración considera los apoyos necesarios en el entorno habitual.",
+      "La sol·licitud del reconeixement de dependència es tramita a partir del municipi d’empadronament. La valoració considera els suports necessaris a l’entorn habitual."
+    ],
+    "step": [
+      "Contacta con los servicios sociales de tu ayuntamiento para obtener el formulario, el informe de salud correspondiente y asesoramiento.",
+      "Contacta amb els serveis socials de l’ajuntament per obtenir el formulari, l’informe de salut corresponent i assessorament."
+    ],
+    "access": [
+      "Presenta la solicitud dirigida al municipio, preferentemente por registro electrónico municipal o de la Generalitat, conforme a las indicaciones del trámite.",
+      "Presenta la sol·licitud adreçada al municipi, preferentment per registre electrònic municipal o de la Generalitat, segons les indicacions del tràmit."
+    ],
+    "documents": [
+      "Formulario normalizado, informe de salud cuando sea exigible y acreditación de identidad y representación que corresponda.",
+      "Formulari normalitzat, informe de salut quan sigui exigible i acreditació d’identitat i representació que correspongui."
+    ],
+    "outcome": [
+      "Tras la valoración del grado, consulta la propuesta de PIA y las modalidades de apoyo que se puedan reconocer.",
+      "Després de la valoració del grau, consulta la proposta de PIA i les modalitats de suport que es puguin reconèixer."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-extremadura",
+    "region": "Extremadura",
+    "org": "Junta de Extremadura · SEPAD",
+    "url": "https://tramites.juntaex.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&DETALLE=6269000022267343707984&PAGE_CODE=CATALOGO",
+    "title": [
+      "Reconocimiento de dependencia en Extremadura",
+      "Reconeixement de dependència a Extremadura"
+    ],
+    "body": [
+      "El SEPAD gestiona la valoración de dependencia y la determinación de los apoyos que pueden integrar el programa de atención.",
+      "El SEPAD gestiona la valoració de dependència i la determinació dels suports que poden integrar el programa d’atenció."
+    ],
+    "step": [
+      "Descarga la solicitud oficial (anexo I) y pide el informe de salud que corresponda a la edad de la persona. Solicita orientación en servicios sociales.",
+      "Descarrega la sol·licitud oficial (annex I) i demana l’informe de salut que correspongui a l’edat de la persona. Demana orientació als serveis socials."
+    ],
+    "access": [
+      "Presenta el formulario y anexos mediante las vías de registro indicadas por la Junta. La solicitud está abierta todo el año.",
+      "Presenta el formulari i els annexos mitjançant les vies de registre indicades per la Junta. La sol·licitud està oberta tot l’any."
+    ],
+    "documents": [
+      "Solicitud, informe de salud según edad y acreditación de representación si procede. Revisa los demás anexos aplicables a tu situación.",
+      "Sol·licitud, informe de salut segons l’edat i acreditació de representació si escau. Revisa els altres annexos aplicables a la teva situació."
+    ],
+    "outcome": [
+      "Una vez realizada la valoración, consulta la resolución y las prestaciones o servicios del PIA.",
+      "Un cop feta la valoració, consulta la resolució i les prestacions o serveis del PIA."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-pais-vasco",
+    "region": "País Vasco",
+    "org": "Diputaciones Forales · Imserso",
+    "url": "https://sede.imserso.gob.es/web/imserso/autonomia-personal-dependencia/sistema-autonomia-atencion-dependencia-saad/organos-gestores-ca-direcciones-territoriales-imserso/euskadi",
+    "title": [
+      "Reconocimiento de dependencia en País Vasco",
+      "Reconeixement de dependència al País Basc"
+    ],
+    "body": [
+      "La gestión de la dependencia se organiza por territorio histórico: Araba/Álava, Bizkaia y Gipuzkoa. Cada diputación dispone de su propio circuito administrativo.",
+      "La gestió de la dependència s’organitza per territori històric: Araba/Àlaba, Bizkaia i Gipuzkoa. Cada diputació disposa del seu circuit administratiu."
+    ],
+    "step": [
+      "Contacta con servicios sociales municipales y solicita orientación para localizar la diputación correspondiente al domicilio. El enlace recoge los tres órganos gestores.",
+      "Contacta amb els serveis socials municipals i demana orientació per localitzar la diputació corresponent al domicili. L’enllaç recull els tres òrgans gestors."
+    ],
+    "access": [
+      "Solicita el formulario foral vigente y confirma el canal de presentación y seguimiento en tu territorio histórico.",
+      "Demana el formulari foral vigent i confirma el canal de presentació i seguiment al teu territori històric."
+    ],
+    "documents": [
+      "Confirma los requisitos de residencia, el informe sanitario y la acreditación de representación y situación económica que exija tu diputación.",
+      "Confirma els requisits de residència, l’informe sanitari i l’acreditació de representació i situació econòmica que exigeixi la teva diputació."
+    ],
+    "outcome": [
+      "La valoración y el PIA orientan las prestaciones. Las condiciones y compatibilidades pueden variar entre territorios; consulta la normativa foral.",
+      "La valoració i el PIA orienten les prestacions. Les condicions i compatibilitats poden variar entre territoris; consulta la normativa foral."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-la-rioja",
+    "region": "La Rioja",
+    "org": "Gobierno de La Rioja · Servicios Sociales",
+    "url": "https://www.larioja.org/larioja-client/cm/servicios-sociales/tkContent?idContent=1537918&locale=es",
+    "title": [
+      "Reconocimiento de dependencia en La Rioja",
+      "Reconeixement de dependència a La Rioja"
+    ],
+    "body": [
+      "La valoración de dependencia identifica las necesidades de apoyo y da paso a la determinación de los servicios o prestaciones que correspondan.",
+      "La valoració de dependència identifica les necessitats de suport i dona pas a la determinació dels serveis o prestacions que corresponguin."
+    ],
+    "step": [
+      "Consulta el formulario y solicita el informe de salud. El trabajador social de tu municipio puede orientar sobre los recursos y la propuesta de PIA.",
+      "Consulta el formulari i demana l’informe de salut. El treballador social del municipi pot orientar sobre els recursos i la proposta de PIA."
+    ],
+    "access": [
+      "Presenta la petición mediante registro habilitado o la sede electrónica autonómica. Conserva el justificante.",
+      "Presenta la petició mitjançant un registre habilitat o la seu electrònica autonòmica. Conserva el justificant."
+    ],
+    "documents": [
+      "Formulario, informe de salud y acreditación de residencia e identidad; añade representación y demás justificantes si proceden.",
+      "Formulari, informe de salut i acreditació de residència i identitat; afegeix representació i altres justificants si escauen."
+    ],
+    "outcome": [
+      "Con el reconocimiento y la propuesta de atención, valora junto a servicios sociales qué apoyos se ajustan a las necesidades de la persona.",
+      "Amb el reconeixement i la proposta d’atenció, valora amb els serveis socials quins suports s’ajusten a les necessitats de la persona."
     ]
   }
 ];
