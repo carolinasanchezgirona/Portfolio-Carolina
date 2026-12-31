@@ -345,12 +345,12 @@ export const entries = [
       "Pensió no contributiva d’incapacitat"
     ],
     "body": [
-      "Para personas de 18 a 64 años con un grado de discapacidad reconocido de al menos el 65 % e ingresos insuficientes. Antes de iniciar el trámite, revisa los requisitos de residencia, rentas familiares e incompatibilidades.",
-      "Per a persones de 18 a 64 anys amb un grau de discapacitat reconegut d’almenys el 65 % i ingressos insuficients. Abans d’iniciar el tràmit, revisa els requisits de residència, rendes familiars i incompatibilitats."
+      "La PNC de incapacidad se dirige a personas de 18 a 64 años con discapacidad de al menos el 65 % e ingresos insuficientes. Exige cinco años de residencia legal en España, dos consecutivos inmediatamente anteriores a la solicitud. No equivale a una pensión contributiva de incapacidad permanente.",
+      "La PNC d’incapacitat s’adreça a persones de 18 a 64 anys amb discapacitat d’almenys el 65 % i ingressos insuficients. Exigeix cinc anys de residència legal a Espanya, dos consecutius immediatament anteriors a la sol·licitud. No equival a una pensió contributiva d’incapacitat permanent."
     ],
     "phone": "",
-    "url": "https://imserso.es/es/web/sede-electronica/procedimiento-servicios/detalle/-/asset_publisher/Clv43EZRrpqn/content/pnc-de-invalidez/20123?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_Clv43EZRrpqn_assetEntryId=122959&redirect=%2Fprocedimientos-servicios%2Fprestaciones",
-    "reviewed": "2026-12-30",
+    "url": "https://www.imserso.es/documents/d/global/fpnc_2027",
+    "reviewed": "2026-12-31",
     "slug": "pnc-incapacidad",
     "categories": [
       0,
@@ -362,7 +362,31 @@ export const entries = [
       "Reuneix la resolució del grau i dades de convivència i ingressos. Localitza el gestor de la comunitat abans de registrar la petició."
     ],
     "age": "adult",
-    "owner": "public"
+    "owner": "public",
+    "requirements": [
+      "En 2027, ingresos personales inferiores a 10.045 € anuales y, si convives con familiares computables, cumplimiento de los límites de convivencia de la guía del Imserso.",
+      "El 2027, ingressos personals inferiors a 10.045 € anuals i, si convius amb familiars computables, compliment dels límits de convivència de la guia de l’Imserso."
+    ],
+    "access": [
+      "Solicita en papel o electrónicamente al órgano gestor de tu comunidad autónoma; en Ceuta y Melilla, al Imserso.",
+      "Sol·licita en paper o electrònicament a l’òrgan gestor de la comunitat autònoma; a Ceuta i Melilla, a l’Imserso."
+    ],
+    "documents": [
+      "Prepara identificación, acreditación de residencia legal, datos de convivencia e ingresos. Consulta el formulario territorial para los justificantes concretos. Añade la resolución del grado y, si procede, acreditación de necesidad de tercera persona.",
+      "Prepara identificació, acreditació de residència legal, dades de convivència i ingressos. Consulta el formulari territorial per als justificants concrets. Afegeix la resolució del grau i, si escau, acreditació de necessitat de tercera persona."
+    ],
+    "price": [
+      "Desde el 1 de enero de 2027: 10.045 € al año (717,50 € en 14 pagas) de cuantía íntegra. La cuantía individual depende de ingresos y convivencia; la mínima básica es 2.511,25 € al año si se reconoce el derecho. Complemento anual de 5.022,50 € si el grado es al menos del 75 % y se acredita necesidad de otra persona en actividades esenciales.",
+      "Des de l’1 de gener de 2027: 10.045 € l’any (717,50 € en 14 pagues) de quantia íntegra. La quantia individual depèn d’ingressos i convivència; la mínima bàsica és 2.511,25 € l’any si es reconeix el dret. Complement anual de 5.022,50 € si el grau és almenys del 75 % i s’acredita necessitat d’una altra persona en activitats essencials."
+    ],
+    "outcome": [
+      "Si se reconoce, comunica los cambios relevantes en 30 días y presenta la declaración de ingresos durante el primer trimestre de cada año.",
+      "Si es reconeix, comunica els canvis rellevants en 30 dies i presenta la declaració d’ingressos durant el primer trimestre de cada any."
+    ],
+    "appeal": [
+      "Si se deniega, revisa el motivo y las vías y plazos de reclamación de la resolución. Pide orientación a servicios sociales.",
+      "Si es denega, revisa el motiu i les vies i els terminis de reclamació de la resolució. Demana orientació als serveis socials."
+    ]
   },
   {
     "group": 3,
@@ -1067,5 +1091,170 @@ export const entries = [
       "Si hi ha perill immediat o una lesió greu, acompanya la persona i busca atenció urgent; no esperis a completar la lectura. Si el PDF no està disponible, consulta professionals sanitaris."
     ],
     "owner": "public"
+  },
+  {
+    "area": 3,
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "pnc-jubilacion",
+    "group": 0,
+    "tags": "",
+    "org": "Imserso",
+    "title": [
+      "Pensión no contributiva de jubilación (PNC)",
+      "Pensió no contributiva de jubilació (PNC)"
+    ],
+    "body": [
+      "Para personas de 65 años o más con ingresos insuficientes. Se requieren diez años de residencia legal en España desde los 16 años, dos consecutivos inmediatamente anteriores a la solicitud. Puede ser una alternativa si no se reúne cotización suficiente para la pensión contributiva.",
+      "Per a persones de 65 anys o més amb ingressos insuficients. Es requereixen deu anys de residència legal a Espanya des dels 16 anys, dos consecutius immediatament anteriors a la sol·licitud. Pot ser una alternativa si no es reuneix cotització suficient per a la pensió contributiva."
+    ],
+    "url": "https://www.imserso.es/documents/d/global/fpnc_2027",
+    "categories": [
+      0
+    ],
+    "profiles": "gv",
+    "step": [
+      "Comprueba los ingresos familiares y años de residencia y pide el formulario al órgano gestor territorial.",
+      "Comprova els ingressos familiars i anys de residència i demana el formulari a l’òrgan gestor territorial."
+    ],
+    "owner": "public",
+    "age": "senior",
+    "requirements": [
+      "En 2027, ingresos personales inferiores a 10.045 € anuales y, si convives con familiares computables, cumplimiento de los límites de convivencia de la guía del Imserso.",
+      "El 2027, ingressos personals inferiors a 10.045 € anuals i, si convius amb familiars computables, compliment dels límits de convivència de la guia de l’Imserso."
+    ],
+    "access": [
+      "Solicita en papel o electrónicamente al órgano gestor de tu comunidad autónoma; en Ceuta y Melilla, al Imserso.",
+      "Sol·licita en paper o electrònicament a l’òrgan gestor de la comunitat autònoma; a Ceuta i Melilla, a l’Imserso."
+    ],
+    "documents": [
+      "Prepara identificación, acreditación de residencia legal, datos de convivencia e ingresos. Consulta el formulario territorial para los justificantes concretos.",
+      "Prepara identificació, acreditació de residència legal, dades de convivència i ingressos. Consulta el formulari territorial per als justificants concrets."
+    ],
+    "price": [
+      "Desde el 1 de enero de 2027: 10.045 € al año (717,50 € en 14 pagas) de cuantía íntegra. La cuantía individual depende de ingresos y convivencia; la mínima básica es 2.511,25 € al año si se reconoce el derecho.",
+      "Des de l’1 de gener de 2027: 10.045 € l’any (717,50 € en 14 pagues) de quantia íntegra. La quantia individual depèn d’ingressos i convivència; la mínima bàsica és 2.511,25 € l’any si es reconeix el dret."
+    ],
+    "outcome": [
+      "Si se reconoce, comunica los cambios relevantes en 30 días y presenta la declaración de ingresos durante el primer trimestre de cada año.",
+      "Si es reconeix, comunica els canvis rellevants en 30 dies i presenta la declaració d’ingressos durant el primer trimestre de cada any."
+    ],
+    "appeal": [
+      "Si se deniega, revisa el motivo y las vías y plazos de reclamación de la resolución. Pide orientación a servicios sociales.",
+      "Si es denega, revisa el motiu i les vies i els terminis de reclamació de la resolució. Demana orientació als serveis socials."
+    ]
+  },
+  {
+    "area": 3,
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "equivalencia-dependencia-discapacidad",
+    "group": 2,
+    "tags": "",
+    "org": "BOE · Ley 4/2026, art. primero.Dos",
+    "title": [
+      "Equivalencia entre dependencia y discapacidad",
+      "Equivalència entre dependència i discapacitat"
+    ],
+    "body": [
+      "La Ley 4/2026 asimila el grado I de dependencia al 33 % de discapacidad y los grados II y III al 65 %. Solo tiene efectos en los ámbitos expresamente previstos por la ley u otras normas; no se aplica en materia tributaria. La valoración individual sigue disponible.",
+      "La Llei 4/2026 assimila el grau I de dependència al 33 % de discapacitat i els graus II i III al 65 %. Només té efectes en els àmbits expressament previstos per la llei o altres normes; no s’aplica en matèria tributària. La valoració individual continua disponible."
+    ],
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-20528&lang=es&p=20261003&tn=1",
+    "categories": [
+      1,
+      2
+    ],
+    "profiles": "mdscgih",
+    "step": [
+      "Pregunta al organismo responsable si acepta la resolución de dependencia para la prestación concreta. No presupongas que permite acceder a cualquier ayuda o certificado.",
+      "Pregunta a l’organisme responsable si accepta la resolució de dependència per a la prestació concreta. No pressuposis que permet accedir a qualsevol ajut o certificat."
+    ],
+    "owner": "public",
+    "requirements": [
+      "Reconocimiento oficial de dependencia de grado I, II o III y requisitos específicos del derecho que se pretende ejercer.",
+      "Reconeixement oficial de dependència de grau I, II o III i requisits específics del dret que es vol exercir."
+    ],
+    "access": [
+      "Presenta la resolución de dependencia y confirma si la normativa aplicable admite la asimilación.",
+      "Presenta la resolució de dependència i confirma si la normativa aplicable admet l’assimilació."
+    ],
+    "outcome": [
+      "Si necesitas acreditar un grado distinto o un derecho donde no rige la equivalencia, consulta la valoración ordinaria de discapacidad.",
+      "Si necessites acreditar un grau diferent o un dret on no regeix l’equivalència, consulta la valoració ordinària de discapacitat."
+    ]
+  },
+  {
+    "area": 3,
+    "phone": "948 17 45 17",
+    "reviewed": "2026-12-31",
+    "slug": "ceafa-red-nacional-alzheimer",
+    "group": 3,
+    "tags": "mc",
+    "org": "Confederación Española de Alzheimer y otras demencias (CEAFA)",
+    "title": [
+      "Asociaciones de Alzheimer y otras demencias en España",
+      "Associacions d’Alzheimer i altres demències a Espanya"
+    ],
+    "body": [
+      "Localiza asociaciones de familiares (AFA) de tu comunidad autónoma para buscar orientación y apoyos a la persona con demencia y a su entorno cuidador. La oferta concreta varía según la entidad.",
+      "Localitza associacions de familiars (AFA) de la teva comunitat autònoma per cercar orientació i suports a la persona amb demència i al seu entorn cuidador. L’oferta concreta varia segons l’entitat."
+    ],
+    "url": "https://www.ceafa.es/es/quienes-somos/asociaciones-alzheimer/consigue-ayuda",
+    "categories": [
+      9,
+      15
+    ],
+    "profiles": "mcg",
+    "step": [
+      "Selecciona la comunidad o busca por nombre de AFA. Pregunta por grupos de cuidadores, actividades, orientación y disponibilidad.",
+      "Selecciona la comunitat o cerca pel nom de l’AFA. Pregunta per grups de cuidadors, activitats, orientació i disponibilitat."
+    ],
+    "owner": "social",
+    "access": [
+      "Contacta con la asociación y pregunta si exige diagnóstico, derivación o inscripción.",
+      "Contacta amb l’associació i pregunta si exigeix diagnòstic, derivació o inscripció."
+    ],
+    "price": [
+      "El buscador es libre; las cuotas y precios dependen de la asociación.",
+      "El cercador és lliure; les quotes i preus depenen de l’associació."
+    ]
+  },
+  {
+    "area": 3,
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "autismo-espana-red-entidades",
+    "group": 3,
+    "tags": "t",
+    "org": "Autismo España",
+    "title": [
+      "Red nacional de entidades de autismo (TEA)",
+      "Xarxa estatal d’entitats d’autisme (TEA)"
+    ],
+    "body": [
+      "El directorio incluye entidades en todas las comunidades autónomas, Ceuta y Melilla. Permite buscar apoyos para niños, adolescentes y adultos autistas y sus familias. Los servicios, edades atendidas y requisitos dependen de cada entidad.",
+      "El directori inclou entitats a totes les comunitats autònomes, Ceuta i Melilla. Permet cercar suports per a infants, adolescents i adults autistes i les seves famílies. Els serveis, les edats ateses i els requisits depenen de cada entitat."
+    ],
+    "url": "https://autismo.org.es/nosotros/entidades-miembro/",
+    "categories": [
+      8,
+      9,
+      15
+    ],
+    "profiles": "idc",
+    "step": [
+      "Selecciona comunidad o provincia. Contacta con la entidad y pregunta por apoyos adecuados a tu edad, necesidades y objetivos de autonomía.",
+      "Selecciona comunitat o província. Contacta amb l’entitat i pregunta pels suports adequats a la teva edat, necessitats i objectius d’autonomia."
+    ],
+    "owner": "social",
+    "access": [
+      "Confirma requisitos, plazas y si atienden también en fase de sospecha diagnóstica.",
+      "Confirma requisits, places i si atenen també en fase de sospita diagnòstica."
+    ],
+    "price": [
+      "Consulta tarifas, cuotas y financiación con la entidad. El directorio es libre.",
+      "Consulta tarifes, quotes i finançament amb l’entitat. El directori és lliure."
+    ]
   }
 ];
