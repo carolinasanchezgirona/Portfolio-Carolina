@@ -1256,5 +1256,342 @@ export const entries = [
       "Consulta tarifas, cuotas y financiación con la entidad. El directorio es libre.",
       "Consulta tarifes, quotes i finançament amb l’entitat. El directori és lliure."
     ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "955 012 012",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-andalucia",
+    "region": "Andalucía",
+    "org": "Junta de Andalucía",
+    "url": "https://www.juntadeandalucia.es/temas/familias-igualdad/dependencia/solicitud.html",
+    "title": [
+      "Reconocimiento de dependencia en Andalucía",
+      "Reconeixement de dependència a Andalusia"
+    ],
+    "body": [
+      "Si necesitas ayuda habitual en las actividades básicas y resides en Andalucía, puedes solicitar el reconocimiento. Una visita permite valorar el grado y recoger las preferencias para el PIA; se notifica una resolución conjunta.",
+      "Si necessites ajuda habitual en les activitats bàsiques i resideixes a Andalusia, pots demanar el reconeixement. Una visita permet valorar el grau i recollir les preferències per al PIA; es notifica una resolució conjunta."
+    ],
+    "step": [
+      "Pide el informe de salud en el modelo oficial, cumplimenta el formulario y anota qué apoyos necesitas en casa.",
+      "Demana l’informe de salut en el model oficial, emplena el formulari i anota quins suports necessites a casa."
+    ],
+    "access": [
+      "Presentación electrónica con certificado digital o Cl@ve, o presencial en una oficina de registro. Los servicios sociales comunitarios orientan.",
+      "Presentació electrònica amb certificat digital o Cl@ve, o presencial en una oficina de registre. Els serveis socials comunitaris orienten."
+    ],
+    "documents": [
+      "Formulario, informe de condiciones de salud y acreditación de representación cuando proceda; consulta los documentos adicionales si no autorizas la consulta de datos.",
+      "Formulari, informe de condicions de salut i acreditació de representació quan escaigui; consulta els documents addicionals si no autoritzes la consulta de dades."
+    ],
+    "deadline": [
+      "Solicitud abierta todo el año. Consulta la situación del expediente en el portal oficial.",
+      "Sol·licitud oberta tot l’any. Consulta la situació de l’expedient al portal oficial."
+    ],
+    "outcome": [
+      "La resolución indica grado y PIA; revisa los servicios o prestaciones asignados (ayuda a domicilio, teleasistencia, centro de día, residencia o cuidados familiares, según corresponda).",
+      "La resolució indica grau i PIA; revisa els serveis o prestacions assignats (ajuda a domicili, teleassistència, centre de dia, residència o cures familiars, segons escaigui)."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1,
+      2
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-galicia",
+    "region": "Galicia",
+    "org": "Xunta de Galicia · BS210A",
+    "url": "https://sede.xunta.gal/es/detalle-procedemento?ano=2025&codtram=BS210A&numPubAno=1",
+    "title": [
+      "Reconocimiento de dependencia en Galicia",
+      "Reconeixement de dependència a Galícia"
+    ],
+    "body": [
+      "El procedimiento BS210A permite tramitar conjuntamente la valoración de dependencia, sus prestaciones y la discapacidad, o solicitar solo la valoración que necesites. Los requisitos de cada reconocimiento son distintos.",
+      "El procediment BS210A permet tramitar conjuntament la valoració de dependència, les seves prestacions i la discapacitat, o demanar només la valoració que necessitis. Els requisits de cada reconeixement són diferents."
+    ],
+    "step": [
+      "Abre el trámite BS210A y selecciona qué reconocimiento necesitas. Pide ayuda a servicios sociales si no sabes qué opción elegir.",
+      "Obre el tràmit BS210A i selecciona quin reconeixement necessites. Demana ajuda als serveis socials si no saps quina opció triar."
+    ],
+    "access": [
+      "Consulta los canales de presentación de la sede electrónica y la opción presencial del procedimiento BS210A.",
+      "Consulta els canals de presentació de la seu electrònica i l’opció presencial del procediment BS210A."
+    ],
+    "documents": [
+      "Consulta la lista oficial de documentos según solicites dependencia, discapacidad o ambas; prepara informes de salud y documentación de representación si es necesario.",
+      "Consulta la llista oficial de documents segons demanis dependència, discapacitat o totes dues; prepara informes de salut i documentació de representació si cal."
+    ],
+    "deadline": [
+      "Abierto todo el año.",
+      "Obert tot l’any."
+    ],
+    "outcome": [
+      "El PIA determina los servicios o prestaciones de dependencia adecuados; la valoración de discapacidad tiene sus propios efectos y requisitos.",
+      "El PIA determina els serveis o prestacions de dependència adequats; la valoració de discapacitat té els seus propis efectes i requisits."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-asturias",
+    "region": "Asturias",
+    "org": "Principado de Asturias · PSPM0006T01",
+    "url": "https://miprincipado.asturias.es/ast/-/dboid-6269000269979835407573",
+    "title": [
+      "Reconocimiento de dependencia en Asturias",
+      "Reconeixement de dependència a Astúries"
+    ],
+    "body": [
+      "El procedimiento reconoce la dependencia y el derecho a prestaciones del sistema. Está dirigido a personas residentes en Asturias que necesitan apoyos y cumplen los requisitos legales de residencia.",
+      "El procediment reconeix la dependència i el dret a prestacions del sistema. S’adreça a persones residents a Astúries que necessiten suports i compleixen els requisits legals de residència."
+    ],
+    "step": [
+      "Pide orientación al centro municipal de servicios sociales, prepara el formulario y acuerda tus preferencias de atención.",
+      "Demana orientació al centre municipal de serveis socials, prepara el formulari i acorda les teves preferències d’atenció."
+    ],
+    "access": [
+      "Presentación presencial en registros habilitados o telemática en la sede del Principado.",
+      "Presentació presencial als registres habilitats o telemàtica a la seu del Principat."
+    ],
+    "documents": [
+      "Formulario normalizado y justificantes del apartado de documentos de la sede. Aporta representación si actúas por otra persona.",
+      "Formulari normalitzat i justificants de l’apartat de documents de la seu. Aporta representació si actues per una altra persona."
+    ],
+    "deadline": [
+      "Abierto todo el año; la sede indica seis meses de plazo de resolución, no una garantía de fecha real de respuesta.",
+      "Obert tot l’any; la seu indica sis mesos de termini de resolució, no una garantia de data real de resposta."
+    ],
+    "outcome": [
+      "El equipo valora la situación y el entorno; el recurso se determina conforme a la valoración y capacidad económica.",
+      "L’equip valora la situació i l’entorn; el recurs es determina segons la valoració i capacitat econòmica."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-canarias",
+    "region": "Canarias",
+    "org": "Gobierno de Canarias",
+    "url": "https://www.gobiernodecanarias.org/bienestarsocial/dependencia/valoracion/",
+    "title": [
+      "Reconocimiento de dependencia en Canarias",
+      "Reconeixement de dependència a Canàries"
+    ],
+    "body": [
+      "El equipo sociosanitario valora las limitaciones y el entorno en el domicilio o centro donde vives. La resolución concreta el grado y servicios o prestaciones reconocidos.",
+      "L’equip sociosanitari valora les limitacions i l’entorn al domicili o centre on vius. La resolució concreta el grau i els serveis o prestacions reconeguts."
+    ],
+    "step": [
+      "Completa la solicitud y el informe de salud oficial; espera la llamada del 012 para concertar la valoración.",
+      "Completa la sol·licitud i l’informe de salut oficial; espera la trucada del 012 per concertar la valoració."
+    ],
+    "access": [
+      "Utiliza la sede electrónica enlazada en la guía o pide ayuda a servicios sociales municipales.",
+      "Utilitza la seu electrònica enllaçada a la guia o demana ajuda als serveis socials municipals."
+    ],
+    "documents": [
+      "Formulario, DNI o NIE, informe de salud, empadronamiento y documentos adicionales que correspondan.",
+      "Formulari, DNI o NIE, informe de salut, empadronament i documents addicionals que corresponguin."
+    ],
+    "deadline": [
+      "La guía oficial indica seis meses como plazo máximo de resolución. Consulta el estado en la sede o en el 012.",
+      "La guia oficial indica sis mesos com a termini màxim de resolució. Consulta l’estat a la seu o al 012."
+    ],
+    "outcome": [
+      "Si necesitas modificar el recurso asignado por un cambio de circunstancias, puedes pedir revisión del PIA.",
+      "Si necessites modificar el recurs assignat per un canvi de circumstàncies, pots demanar revisió del PIA."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-navarra",
+    "region": "Navarra",
+    "org": "Gobierno de Navarra · Ley Foral 1/2011",
+    "url": "https://www.lexnavarra.navarra.es/detalle.asp?d=1&r=9992#page=8",
+    "title": [
+      "Reconocimiento de dependencia en Navarra",
+      "Reconeixement de dependència a Navarra"
+    ],
+    "body": [
+      "La vía de acceso a la atención por dependencia comienza con una solicitud, un informe social y una valoración funcional. El Servicio Social de Base o Unidad de Barrio puede orientar y tramitar el expediente.",
+      "La via d’accés a l’atenció per dependència comença amb una sol·licitud, un informe social i una valoració funcional. El Servei Social de Base o Unitat de Barri pot orientar i tramitar l’expedient."
+    ],
+    "step": [
+      "Contacta con el Servicio Social de Base o Unidad de Barrio que te corresponde para obtener los formularios vigentes y concretar las necesidades de apoyo.",
+      "Contacta amb el Servei Social de Base o Unitat de Barri que et correspon per obtenir els formularis vigents i concretar les necessitats de suport."
+    ],
+    "access": [
+      "Presenta la petición en un registro habilitado; la ley foral contempla la tramitación mediante servicios sociales o centros de salud y salud mental.",
+      "Presenta la petició en un registre habilitat; la llei foral preveu la tramitació mitjançant serveis socials o centres de salut i salut mental."
+    ],
+    "documents": [
+      "Consulta los justificantes vigentes con el servicio social; la valoración incluye informes de salud y del entorno.",
+      "Consulta els justificants vigents amb el servei social; la valoració inclou informes de salut i de l’entorn."
+    ],
+    "outcome": [
+      "Participa en la elección entre las alternativas del PIA conforme a los recursos disponibles. La norma enlazada explica el procedimiento; solicita el formulario actualizado al gestor.",
+      "Participa en l’elecció entre les alternatives del PIA d’acord amb els recursos disponibles. La norma enllaçada explica el procediment; demana el formulari actualitzat al gestor."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-murcia",
+    "region": "Murcia",
+    "org": "Ayuntamiento de Murcia · información sobre el IMAS",
+    "url": "https://serviciossociales.murcia.es/Servicios-Prestaciones-Sociales-Sector-Prestacion/Dependencia-y-autonomia-personal-27/Reconocimiento-de-grado-y-prestaciones-del-sistema-de-la-dependencia-233",
+    "title": [
+      "Reconocimiento de dependencia en Murcia",
+      "Reconeixement de dependència a Múrcia"
+    ],
+    "body": [
+      "El Instituto Murciano de Acción Social (IMAS) resuelve el reconocimiento de dependencia y sus prestaciones en la Región de Murcia. El servicio social de tu municipio puede orientar sobre la solicitud y el informe social.",
+      "L’Institut Murcià d’Acció Social (IMAS) resol el reconeixement de dependència i les seves prestacions a la Regió de Múrcia. El servei social del teu municipi pot orientar sobre la sol·licitud i l’informe social."
+    ],
+    "step": [
+      "Consulta el formulario y la tasa o exención que corresponda antes de registrar la petición. Si vives fuera de Murcia ciudad, pregunta en tu propio ayuntamiento.",
+      "Consulta el formulari i la taxa o exempció que correspongui abans de registrar la petició. Si vius fora de Múrcia ciutat, pregunta al teu ajuntament."
+    ],
+    "access": [
+      "Registro del IMAS, ventanillas únicas de la Comunidad Autónoma u otros registros legalmente habilitados.",
+      "Registre de l’IMAS, finestretes úniques de la Comunitat Autònoma o altres registres legalment habilitats."
+    ],
+    "price": [
+      "La página municipal indica tasa de solicitud inicial T-172.1 y exención por determinados ingresos. Consulta importe y acreditación vigentes antes de pagar.",
+      "La pàgina municipal indica taxa de sol·licitud inicial T-172.1 i exempció per determinats ingressos. Consulta import i acreditació vigents abans de pagar."
+    ],
+    "deadline": [
+      "La solicitud está abierta de forma permanente.",
+      "La sol·licitud està oberta de manera permanent."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "912 667 713",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-ceuta",
+    "region": "Ceuta",
+    "org": "Imserso · Dirección Territorial",
+    "url": "https://credine.imserso.es/web/sede-electronica/procedimiento-servicios/detalle/-/asset_publisher/Clv43EZRrpqn/content/dependencia-reconocimiento-de-la-situacion-y-prestaciones/20123?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_Clv43EZRrpqn_assetEntryId=119478&redirect=%2Fweb%2Fsede-electronica%2Fprocedimientos-servicios%2Fdependencia-discapacidad",
+    "title": [
+      "Reconocimiento de dependencia en Ceuta",
+      "Reconeixement de dependència a Ceuta"
+    ],
+    "body": [
+      "En Ceuta el Imserso gestiona el reconocimiento de dependencia y las prestaciones del sistema. Este procedimiento no se utiliza para residentes en otras comunidades.",
+      "A Ceuta l’Imserso gestiona el reconeixement de dependència i les prestacions del sistema. Aquest procediment no s’utilitza per a residents d’altres comunitats."
+    ],
+    "step": [
+      "Descarga el formulario del Imserso, reúne los informes y adjúntalos al registro electrónico.",
+      "Descarrega el formulari de l’Imserso, aplega els informes i adjunta’ls al registre electrònic."
+    ],
+    "access": [
+      "Trámite electrónico con Cl@ve, también para representantes; consulta a la Dirección Territorial si necesitas asistencia.",
+      "Tràmit electrònic amb Cl@ve, també per a representants; consulta la Direcció Territorial si necessites assistència."
+    ],
+    "documents": [
+      "Formulario de solicitud, informe de salud, informe social cuando proceda y documentación de representación si corresponde.",
+      "Formulari de sol·licitud, informe de salut, informe social quan escaigui i documentació de representació si correspon."
+    ],
+    "deadline": [
+      "Abierto todo el año. La sede indica tres meses de plazo de resolución y recurso de alzada en un mes; consulta la notificación para saber cómo recurrir.",
+      "Obert tot l’any. La seu indica tres mesos de termini de resolució i recurs d’alçada en un mes; consulta la notificació per saber com recórrer."
+    ]
+  },
+  {
+    "group": 2,
+    "area": 2,
+    "tags": "",
+    "categories": [
+      1
+    ],
+    "profiles": "mdscgih",
+    "owner": "public",
+    "phone": "912 667 713",
+    "reviewed": "2026-12-31",
+    "slug": "dependencia-melilla",
+    "region": "Melilla",
+    "org": "Imserso · Dirección Territorial",
+    "url": "https://credine.imserso.es/web/sede-electronica/procedimiento-servicios/detalle/-/asset_publisher/Clv43EZRrpqn/content/dependencia-reconocimiento-de-la-situacion-y-prestaciones/20123?_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_Clv43EZRrpqn_assetEntryId=119478&redirect=%2Fweb%2Fsede-electronica%2Fprocedimientos-servicios%2Fdependencia-discapacidad",
+    "title": [
+      "Reconocimiento de dependencia en Melilla",
+      "Reconeixement de dependència a Melilla"
+    ],
+    "body": [
+      "En Melilla el Imserso gestiona el reconocimiento de dependencia y las prestaciones del sistema. Este procedimiento no se utiliza para residentes en otras comunidades.",
+      "A Melilla l’Imserso gestiona el reconeixement de dependència i les prestacions del sistema. Aquest procediment no s’utilitza per a residents d’altres comunitats."
+    ],
+    "step": [
+      "Descarga el formulario del Imserso, reúne los informes y adjúntalos al registro electrónico.",
+      "Descarrega el formulari de l’Imserso, aplega els informes i adjunta’ls al registre electrònic."
+    ],
+    "access": [
+      "Trámite electrónico con Cl@ve, también para representantes; consulta a la Dirección Territorial si necesitas asistencia.",
+      "Tràmit electrònic amb Cl@ve, també per a representants; consulta la Direcció Territorial si necessites assistència."
+    ],
+    "documents": [
+      "Formulario de solicitud, informe de salud, informe social cuando proceda y documentación de representación si corresponde.",
+      "Formulari de sol·licitud, informe de salut, informe social quan escaigui i documentació de representació si correspon."
+    ],
+    "deadline": [
+      "Abierto todo el año. La sede indica tres meses de plazo de resolución y recurso de alzada en un mes; consulta la notificación para saber cómo recurrir.",
+      "Obert tot l’any. La seu indica tres mesos de termini de resolució i recurs d’alçada en un mes; consulta la notificació per saber com recórrer."
+    ]
   }
 ];

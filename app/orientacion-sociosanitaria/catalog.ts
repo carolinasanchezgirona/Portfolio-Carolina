@@ -124,7 +124,8 @@ export function distance(a:number,b:number,e:Item){
  return 12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((e.lat-a)*r/2)**2+Math.cos(a*r)*Math.cos(e.lat*r)*Math.sin((e.lon-b)*r/2)**2)));
 }
 export function route(profile:string,region:string,age:string,status:string,today:string,place={province:"",county:"",town:""}){
- const order=[status==="new"?(region==="Cataluña"?"dependencia-catalunya":region==="Madrid"?"dependencia-madrid":"dependencia-espana"):status==="done"?"pia":"",profile==="i"?"apoyo-escolar":profile==="s"?"salud-mental":profile==="v"?"ingreso-minimo-vital":""];
+ const regional=catalog.find(e=>e.region===region&&e.slug.startsWith("dependencia-"));
+ const order=[status==="new"?(regional?.slug??"dependencia-espana"):status==="done"?"pia":"",profile==="i"?"apoyo-escolar":profile==="s"?"salud-mental":profile==="v"?"ingreso-minimo-vital":""];
  return catalog.filter(e=>(!e.region||e.region===region)&&(!e.age||e.age===age||(e.age==="senior"&&age==="over80"))&&e.profiles.includes(profile)
  &&(!e.town||e.town===place.town)
  &&(!e.county||e.county===place.county||catalog.some(x=>x.town===place.town&&x.county===e.county&&x.region===region))
