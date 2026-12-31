@@ -961,5 +961,111 @@ export const entries = [
       "Comprova el telèfon de contacte de l’expedient. Després de revisar els requisits, l’equip concerta la valoració a casa. Prepara exemples de suports i pregunta quins serveis serien compatibles amb la teva rutina."
     ],
     "owner": "public"
+  },
+  {
+    "group": 1,
+    "area": 3,
+    "tags": "s",
+    "org": "Ministerio de Sanidad · Comisionado de Salud Mental",
+    "title": [
+      "Autolesiones: guía breve para jóvenes",
+      "Autolesions: guia breu per a joves"
+    ],
+    "body": [
+      "Material psicoeducativo oficial publicado el 21 de diciembre de 2026 para infancia y adolescencia. Ayuda a comprender qué función puede cumplir la autolesión ante el malestar, reconocer necesidades, pedir apoyo y preparar un plan de crisis. No sustituye una evaluación clínica del riesgo, que debe considerar también la posibilidad de conducta suicida.",
+      "Material psicoeducatiu oficial publicat el 21 de desembre de 2026 per a infants i adolescents. Ajuda a comprendre quina funció pot tenir l’autolesió davant del malestar, reconèixer necessitats, demanar suport i preparar un pla de crisi. No substitueix una avaluació clínica del risc, que també ha de considerar la possibilitat de conducta suïcida."
+    ],
+    "phone": "",
+    "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/docs/autolesiones_jovenes.pdf",
+    "reviewed": "2026-12-31",
+    "slug": "autolesiones-guia-jovenes",
+    "categories": [
+      7,
+      6
+    ],
+    "profiles": "sic",
+    "step": [
+      "Descarga la guía en castellano y léela a tu ritmo, si lo deseas con una persona adulta de confianza. Si te haces daño o tienes ganas de hacerlo, habla con alguien que pueda ayudarte y pide una valoración profesional. El plan de crisis debe adaptarse a tus necesidades.",
+      "Descarrega la guia en castellà i llegeix-la al teu ritme, si vols amb una persona adulta de confiança. Si et fas mal o tens ganes de fer-te’n, parla amb algú que et pugui ajudar i demana una valoració professional. El pla de crisi s’ha d’adaptar a les teves necessitats."
+    ],
+    "requirements": [
+      "Acceso libre. No exige diagnóstico, derivación ni registro.",
+      "Accés lliure. No exigeix diagnòstic, derivació ni registre."
+    ],
+    "documents": [
+      "PDF oficial en castellano, sin necesidad de aportar datos personales.",
+      "PDF oficial en castellà, sense necessitat d’aportar dades personals."
+    ],
+    "price": [
+      "Descarga gratuita.",
+      "Descàrrega gratuïta."
+    ],
+    "deadline": [
+      "Disponible en línea sin plazo de solicitud; publicación anunciada el 21 de diciembre de 2026.",
+      "Disponible en línia sense termini de sol·licitud; publicació anunciada el 21 de desembre de 2026."
+    ],
+    "outcome": [
+      "Identifica a quién acudir, comparte el malestar y prepara con apoyo profesional un plan de seguridad. Las autolesiones requieren atención aunque las lesiones parezcan leves.",
+      "Identifica a qui acudir, comparteix el malestar i prepara amb suport professional un pla de seguretat. Les autolesions requereixen atenció encara que les lesions semblin lleus."
+    ],
+    "appeal": [
+      "Si no puedes acceder al PDF, pide orientación a un profesional sanitario o a una persona adulta de confianza. Ante peligro inmediato o una lesión grave, busca atención urgente; no esperes a leer la guía.",
+      "Si no pots accedir al PDF, demana orientació a un professional sanitari o a una persona adulta de confiança. Davant de perill immediat o una lesió greu, busca atenció urgent; no esperis a llegir la guia."
+    ],
+    "owner": "public"
+  },
+  {
+    "group": 1,
+    "area": 3,
+    "tags": "s",
+    "org": "Ministerio de Sanidad · Comisionado de Salud Mental",
+    "title": [
+      "Autolesiones: guía para familias y entorno educativo",
+      "Autolesions: guia per a famílies i entorn educatiu"
+    ],
+    "body": [
+      "Material psicoeducativo oficial publicado el 21 de diciembre de 2026 para familiares, profesorado, referentes sociales y profesionales. Ofrece pautas para comprender el sufrimiento, identificar señales de alerta, iniciar conversaciones sin estigmatizar y coordinar el acompañamiento. Es orientativo, no una obligación normativa ni un sustituto de la evaluación clínica del riesgo.",
+      "Material psicoeducatiu oficial publicat el 21 de desembre de 2026 per a familiars, professorat, referents socials i professionals. Ofereix pautes per comprendre el patiment, identificar senyals d’alerta, iniciar converses sense estigmatitzar i coordinar l’acompanyament. És orientatiu, no una obligació normativa ni un substitut de l’avaluació clínica del risc."
+    ],
+    "phone": "",
+    "url": "https://www.sanidad.gob.es/areas/calidadAsistencial/estrategias/saludMental/docs/autolesiones_entorno.pdf",
+    "reviewed": "2026-12-31",
+    "slug": "autolesiones-guia-familias-entorno",
+    "categories": [
+      7,
+      6,
+      11,
+      15
+    ],
+    "profiles": "sic",
+    "step": [
+      "Descarga la guía en castellano. Busca un momento tranquilo para escuchar, valida el malestar sin culpabilizar, pregunta qué apoyo necesita la persona joven y facilita una valoración profesional. Evita amenazas, castigos e interrogatorios.",
+      "Descarrega la guia en castellà. Busca un moment tranquil per escoltar, valida el malestar sense culpabilitzar, pregunta quin suport necessita la persona jove i facilita una valoració professional. Evita amenaces, càstigs i interrogatoris."
+    ],
+    "requirements": [
+      "Acceso libre para familiares, profesionales y cualquier persona adulta de referencia; sin derivación ni registro.",
+      "Accés lliure per a familiars, professionals i qualsevol persona adulta de referència; sense derivació ni registre."
+    ],
+    "documents": [
+      "PDF oficial en castellano, sin necesidad de aportar datos personales.",
+      "PDF oficial en castellà, sense necessitat d’aportar dades personals."
+    ],
+    "price": [
+      "Descarga gratuita.",
+      "Descàrrega gratuïta."
+    ],
+    "deadline": [
+      "Disponible en línea sin plazo de solicitud; publicación anunciada el 21 de diciembre de 2026.",
+      "Disponible en línia sense termini de sol·licitud; publicació anunciada el 21 de desembre de 2026."
+    ],
+    "outcome": [
+      "Acordad apoyos y seguimiento, coordinad con el centro educativo y los profesionales cuando proceda y respetad la privacidad sin prometer secreto ante un riesgo grave. No minimicéis el riesgo por la apariencia de las lesiones.",
+      "Acordeu suports i seguiment, coordineu-vos amb el centre educatiu i els professionals quan escaigui i respecteu la privacitat sense prometre secret davant d’un risc greu. No minimitzeu el risc per l’aparença de les lesions."
+    ],
+    "appeal": [
+      "Si hay peligro inmediato o una lesión grave, acompaña a la persona y busca atención urgente; no esperes a completar la lectura. Si el PDF no está disponible, consulta con profesionales sanitarios.",
+      "Si hi ha perill immediat o una lesió greu, acompanya la persona i busca atenció urgent; no esperis a completar la lectura. Si el PDF no està disponible, consulta professionals sanitaris."
+    ],
+    "owner": "public"
   }
 ];
