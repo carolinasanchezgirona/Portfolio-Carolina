@@ -74,6 +74,9 @@
 .consultoria-page .seo-facts strong{text-align:left;font-size:.91rem;line-height:1.4;overflow-wrap:normal;word-break:normal}
 .consultoria-page .seo-related a{color:#708793}
 .consultoria-page .consultoria-prices-action{margin-top:22px}
+#habilidades-decisionales{scroll-margin-top:100px}
+#habilidades-decisionales .consultoria-areas-grid{margin:22px 0}
+#habilidades-decisionales .seo-callout{margin:22px 0}
 
 @media(max-width:900px){
   .consultoria-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px}

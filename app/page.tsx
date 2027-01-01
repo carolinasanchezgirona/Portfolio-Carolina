@@ -121,9 +121,9 @@ export default function HomePage() {
               <div>
               <div className="editorial-accent" style={{background:"#809DA8"}} />
               <p className="editorial-card-kicker">Asesoramiento técnico especializado</p>
-              <h3>Consultoría neuropsicológica</h3>
+              <h3>Consultoría y peritajes neuropsicológicos</h3>
               <p className="editorial-card-hook">Cuando una cuestión jurídica necesita una valoración rigurosa del funcionamiento cognitivo.</p>
-              <p className="editorial-card-copy">Evaluaciones e informes neuropsicológicos, autonomía y necesidades de apoyo, y asesoramiento técnico a despachos de abogados, familias y particulares.</p>
+              <p className="editorial-card-copy">Evaluaciones de habilidades decisionales y necesidades de apoyo, deterioro cognitivo, demencias y capacidad testamentaria. Informes y asesoramiento técnico a despachos de abogados, familias y particulares.</p>
               <div className="editorial-card-bottom">
                 <p className="editorial-card-note">Presupuesto individual según el alcance del encargo.</p>
                 <a className="editorial-card-link" href="/consultoria-neuropsicologica-juridica/">Consultoría neuropsicológica jurídica →</a>

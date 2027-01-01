@@ -5,12 +5,12 @@ import "./consultoria.css";
 const url = "https://carolinasanchezgirona.com/consultoria-neuropsicologica-juridica/";
 
 export const metadata: Metadata = {
-  title: "Consultoría neuropsicológica jurídica | Barcelona y Maresme",
-  description: "Consultoría neuropsicológica para particulares, psicólogos y profesionales: evaluación en el ámbito jurídico y revisión técnica preliminar de casos.",
+  title: "Peritajes y consultoría neuropsicológica | Barcelona y Maresme",
+  description: "Peritajes neuropsicológicos en Arenys de Mar y Barcelona: demencias, toma de decisiones, necesidades de apoyo y capacidad testamentaria.",
   alternates: { canonical: "/consultoria-neuropsicologica-juridica/" },
   openGraph: {
-    title: "Consultoría neuropsicológica | Carolina Sánchez",
-    description: "Valoraciones cognitivas y funcionales e informes técnicos para profesionales jurídicos y particulares.",
+    title: "Peritajes neuropsicológicos y medidas de apoyo | Carolina Sánchez",
+    description: "Evaluación individualizada de habilidades decisionales, deterioro cognitivo, necesidades de apoyo y peritajes neuropsicológicos.",
     url,
     type: "website",
   },
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Consultoría neuropsicológica",
-  serviceType: "Evaluación neuropsicológica en el ámbito jurídico y consultoría técnica para profesionales",
+  name: "Consultoría y peritajes neuropsicológicos",
+  serviceType: "Evaluación neuropsicológica pericial, habilidades decisionales, necesidades de apoyo y consultoría técnica",
   provider: { "@id": "https://carolinasanchezgirona.com/#carolina-sanchez-girona" },
   areaServed: ["Arenys de Mar", "Maresme", "Barcelona", "Cataluña"],
   url,
@@ -30,6 +30,7 @@ const areas = [
   { title: "Medidas judiciales de apoyo", description: "Análisis del funcionamiento cognitivo y de las necesidades de apoyo para el ejercicio de la capacidad jurídica, considerando la voluntad y preferencias de la persona." },
   { title: "Deterioro cognitivo y demencias", description: "Evaluación de memoria, lenguaje, atención y funciones ejecutivas ante enfermedad de Alzheimer, otras demencias o sospecha de trastorno neurocognitivo." },
   { title: "Autonomía y toma de decisiones", description: "Exploración de comprensión, razonamiento y comunicación de decisiones en contextos concretos, con atención a los apoyos y factores que pueden influir en el rendimiento." },
+  { title: "Capacidad testamentaria", description: "Valoración neuropsicológica centrada en el acto y su fecha, incluida la revisión retrospectiva cuando exista evidencia suficiente; sin pronunciarse sobre la validez jurídica del testamento." },
   { title: "Informes neuropsicológicos", description: "Documentos técnicos que integran entrevista, antecedentes, pruebas estandarizadas, información funcional y limitaciones de la evaluación." },
   { title: "Asesoramiento a profesionales jurídicos", description: "Identificación de preguntas clínicas relevantes, revisión documental y orientación sobre la utilidad y el alcance de posibles valoraciones neuropsicológicas." },
 ];
@@ -37,7 +38,7 @@ const areas = [
 const steps = [
   { title: "Análisis de la demanda", description: "Delimitamos las preguntas técnicas y comprobamos la viabilidad del encargo." },
   { title: "Revisión documental", description: "Estudiamos la información clínica y los antecedentes pertinentes y disponibles." },
-  { title: "Evaluación individualizada", description: "Seleccionamos entrevistas, pruebas y medidas funcionales según el motivo de valoración y las características de la persona." },
+  { title: "Evaluación individualizada", description: "Seleccionamos entrevistas, pruebas y medidas funcionales; cuando procede, exploramos las decisiones concretas y registramos la respuesta a los ajustes y apoyos." },
   { title: "Integración e informe", description: "Contrastamos hallazgos, factores de confusión y límites de interpretación antes de emitir conclusiones y recomendaciones." },
 ];
 
@@ -50,11 +51,11 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
           <div className="consultoria-hero-grid">
             <div className="consultoria-hero-copy">
               <p className="editorial-eyebrow">Neuropsicología clínica · Asesoramiento técnico</p>
-              <h1>Consultoría neuropsicológica</h1>
-              <p className="seo-lead">Valoraciones neuropsicológicas en el ámbito jurídico y revisión técnica especializada de casos para particulares y profesionales.</p>
+              <h1>Consultoría y peritajes neuropsicológicos</h1>
+              <p className="seo-lead">Valoraciones cognitivas, funcionales y de las habilidades decisionales para familias, particulares y despachos de abogados. Especialización en deterioro cognitivo, demencias y necesidades de apoyo en Cataluña.</p>
               <div className="seo-actions">
                 <a className="editorial-btn editorial-btn-primary" href="mailto:contact@carolinasanchezgirona.com?subject=Consulta%20sobre%20valoraci%C3%B3n%20neuropsicol%C3%B3gica%20jur%C3%ADdica">Solicitar información</a>
-                <a className="editorial-btn editorial-btn-secondary" href="#servicios">Ver servicios</a>
+                <a className="editorial-btn editorial-btn-secondary" href="#habilidades-decisionales">Valoración de necesidades de apoyo</a>
                 <a className="consultoria-text-link" href="/tarifas-consultoria-neuropsicologica.pdf" download>Descargar tarifas (PDF)</a>
               </div>
             </div>
@@ -80,7 +81,8 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
               <p>Exploración del funcionamiento cognitivo y de su repercusión en situaciones concretas con implicaciones jurídicas.</p>
               <ul>
                 <li>Entrevista y revisión de antecedentes</li>
-                <li>Evaluación cognitiva y funcional individualizada</li>
+                <li>Evaluación cognitiva, funcional y de decisiones concretas</li>
+                <li><a href="#habilidades-decisionales">Necesidades de apoyo y habilidades decisionales</a></li>
                 <li>Conclusiones e informe técnico o pericial, según el encargo</li>
               </ul>
               <a href="mailto:contact@carolinasanchezgirona.com?subject=Valoraci%C3%B3n%20neuropsicol%C3%B3gica%20jur%C3%ADdica">Consultar una valoración <span aria-hidden="true">→</span></a>
@@ -109,6 +111,35 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
             <h2>Valoración rigurosa para preguntas concretas</h2>
             <p>Los cambios en memoria, juicio, lenguaje o funciones ejecutivas pueden tener repercusiones distintas según la situación personal y las decisiones implicadas. Una evaluación neuropsicológica rigurosa ayuda a describir capacidades preservadas, dificultades y su impacto funcional, sin reducir a la persona a un diagnóstico o una puntuación.</p>
             <p>El servicio se dirige a despachos de abogados, otros profesionales jurídicos, familias y particulares. Cada encargo se delimita de manera individual, respetando la independencia técnica, la confidencialidad y los derechos de la persona evaluada.</p>
+          </section>
+          <section id="habilidades-decisionales" className="consultoria-section" aria-labelledby="habilidades-decisionales-titulo">
+            <h2 id="habilidades-decisionales-titulo">Evaluación neuropsicológica de habilidades decisionales y necesidades de apoyo</h2>
+            <p>Ante un deterioro cognitivo o una demencia, es frecuente que surjan dudas sobre la gestión económica, la comprensión de documentos, la elección de vivienda o determinadas decisiones personales. La valoración analiza qué habilidades conserva la persona, qué dificultades presenta en cada acto y si puede decidir con información accesible, tiempo o apoyos ajustados.</p>
+            <div className="consultoria-areas-grid">
+              <div className="consultoria-area-card"><h3>Medidas de apoyo</h3><p>Exploración por ámbitos y actos concretos, para aportar evidencia técnica a una solicitud de asistencia o a la revisión de medidas existentes.</p></div>
+              <div className="consultoria-area-card"><h3>Gestión patrimonial</h3><p>Comprensión de obligaciones y consecuencias, razonamiento ante alternativas y respuesta a ayudas, con atención a riesgos de influencia indebida.</p></div>
+              <div className="consultoria-area-card"><h3>Autonomía personal</h3><p>Preferencias, participación en decisiones cotidianas, necesidades de comunicación y funcionamiento instrumental, diferenciando limitaciones cognitivas y físicas.</p></div>
+              <div className="consultoria-area-card"><h3>Peritaje testamentario</h3><p>Valoración centrada en el acto y el momento de otorgamiento. En evaluaciones retrospectivas, reconstrucción clínica a partir de documentación y fuentes disponibles, con sus límites.</p></div>
+            </div>
+            <h3>Qué incluye la valoración</h3>
+            <ul>
+              <li>Delimitación de la pregunta clínica o pericial y revisión documental pertinente.</li>
+              <li>Exploración neuropsicológica y funcional, entrevista directa y contraste de fuentes cuando sea adecuado.</li>
+              <li>Valoración de comprensión, apreciación, razonamiento y expresión de preferencias en cada decisión; observación de la respuesta a ajustes o apoyos.</li>
+              <li>Informe individualizado con hallazgos, capacidades preservadas, necesidades de apoyo, limitaciones y recomendaciones proporcionadas.</li>
+            </ul>
+            <div className="seo-callout">
+              <strong>Reforma del Código Civil de Cataluña</strong>
+              <span>La <a href="https://www.boe.es/eli/es-ct/l/2026/08/03/13" target="_blank" rel="noopener noreferrer">Ley 13/2026, de 3 de agosto</a>, fija el 4 de febrero de 2027 como fecha de entrada en vigor y desarrolla el régimen catalán de apoyos introducido en 2021. Distingue asistencia de acompañamiento, cooperación y representación y regula el plan de asistencia en la solicitud judicial. Se valora el apoyo necesario para cada acto, no una incapacidad global derivada del diagnóstico. La norma aplicable se determina según el caso, su fecha y el régimen transitorio.</span>
+            </div>
+            <h3>¿El informe decide si la persona puede firmar o administrar sus bienes?</h3>
+            <p>No. El informe aporta evidencia clínica y funcional, pero no declara incapacidad jurídica, no determina la validez de un testamento y no sustituye al notario, al tribunal ni al asesoramiento jurídico. En los procedimientos que lo exijan, un informe de parte tampoco sustituye automáticamente al dictamen acordado por el tribunal.</p>
+            <h3>Cómo solicitar una valoración</h3>
+            <p>La evaluación se presupuesta según el alcance, la documentación y las sesiones necesarias. Para una primera consulta sobre viabilidad, indica únicamente el tipo de encargo y los datos de contacto; no adjuntes documentación clínica o judicial sensible al correo. Si el encargo es viable, acordaremos un canal adecuado.</p>
+            <div className="seo-actions">
+              <a className="editorial-btn editorial-btn-primary" href="mailto:contact@carolinasanchezgirona.com?subject=Valoraci%C3%B3n%20de%20habilidades%20decisionales%20y%20apoyos">Consultar valoración pericial</a>
+              <a className="editorial-btn editorial-btn-secondary" href="/tarifas-consultoria-neuropsicologica.pdf" download>Tarifas y condiciones (PDF)</a>
+            </div>
           </section>
           <section id="ambitos" className="consultoria-section">
             <div className="consultoria-section-heading">
@@ -159,7 +190,7 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
         </article>
         <aside className="seo-sidebar" aria-label="Información práctica">
           <div className="seo-card">
-            <h2>Consultoría especializada</h2>
+            <h2>Consultoría y peritajes</h2>
             <ul className="seo-facts">
               <li><span>Dirigido a</span><strong>Particulares y profesionales</strong></li>
               <li><span>Especialidad</span><strong>Neuropsicología clínica</strong></li>
@@ -174,6 +205,8 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
             <h3>Servicios relacionados</h3>
             <div className="seo-related">
               <a href="/evaluacion-neuropsicologica/">Evaluación neuropsicológica</a>
+              <a href="/demencias/">Demencias y Alzheimer</a>
+              <a href="/profesionales-y-centros/">Colaboración con profesionales</a>
               <a href="/neuropsicologia/">Neuropsicología</a>
               <a href="/sobre-mi/">Trayectoria profesional</a>
             </div>

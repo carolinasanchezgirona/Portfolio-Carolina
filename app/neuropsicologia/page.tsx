@@ -67,6 +67,7 @@ export default function NeuropsychologyPage() {
             <ul>
               <li><strong>He notado olvidos.</strong> Consulta <a href="/problemas-de-memoria/">cuándo conviene valorar la memoria</a> y qué ejemplos puedes traer a la visita.</li>
               <li><strong>Me han pedido un informe.</strong> Revisa <a href="/evaluacion-neuropsicologica/">cómo se realiza la evaluación neuropsicológica</a> y <a href="/tarifas-evaluaciones/">qué incluye cada modalidad</a>.</li>
+              <li><strong>Necesito una valoración para un procedimiento jurídico.</strong> Consulta la <a href="/consultoria-neuropsicologica-juridica/#habilidades-decisionales">evaluación de habilidades decisionales y necesidades de apoyo</a>, diferenciada de la evaluación clínica.</li>
               <li><strong>Ya hay un diagnóstico de demencia.</strong> Puedo ayudarte con el <a href="/demencias/">seguimiento de los cambios cognitivos</a> y ofrecer <a href="/familiares-y-cuidadores-de-personas-con-demencia/">orientación a la familia</a>.</li>
             </ul>
           </section>
