@@ -2,7 +2,7 @@
 import {identify,collapse,sitePath,displayName} from "./sites";
 import ResultsMap from "./results-map";
 import Tools from "./tools";
-import {target,registries,loadServices} from "./registry";
+import {target,registries,loadServices,distinctServices,editorialProfile} from "./registry";
 import {useEffect,useState,useMemo} from "react";
 import {catalog,categories,codes,distance,search,names,profiles,provinces,roots,route,territory,type Item} from "./catalog";
 import {question} from "./questions";
@@ -120,7 +120,7 @@ export default function Directory({ca}:{ca:boolean}){
    const priority=(e:Item)=>Number(Boolean(f.region&&e.region))+Number(Boolean(f.town&&e.town))*2;
    return Number(!!a.e.end&&a.e.end<today)-Number(!!b.e.end&&b.e.end<today)||b.rank-a.rank||priority(b.e)-priority(a.e);
  }).map(x=>x.e);
- const services=results.filter(e=>group===-1||e.group===group);
+ const services=distinctServices(results.filter(e=>group===-1||e.group===group));
  const visible=ungrouped?services:collapse(services,byId);
  function members(e:Item){return ungrouped?[e]:byId.get(e.slug)||[e]}
  const displayed=(e:Item)=>members(e)[0];
@@ -133,6 +133,10 @@ export default function Directory({ca}:{ca:boolean}){
  const chosen=combined.filter(e=>comparison.includes(e.slug));
  const current=visible.find(e=>e.slug===map);
  const href=(e:Item)=>members(e).length>1?sitePath(displayed(e),l):e.registry?"#"+e.slug:roots[l]+e.slug+"/";
+ const editorialLink=(e:Item)=>{
+   const slug=editorialProfile(e);
+   return slug?<a href={roots[l]+slug+"/"}>{t("Guía de acceso al centro","Guia d’accés al centre")}</a>:null;
+ };
  const active=panel==="service"?external.find(e=>e.slug===selected):undefined;
  const ownerName=(e:Item)=>e.owner==="public"?"Pública":e.owner==="private"?"Privada":e.owner==="social"?t("Iniciativa social","Iniciativa social"):t("Sin confirmar","Sense confirmar");
  const link=(e:Item)=><a href={href(e)}>{e.title[l]}</a>;
@@ -172,6 +176,7 @@ export default function Directory({ca}:{ca:boolean}){
  {panel==="service"&&<section className={styles.library}>
  <a href="#buscar">← {t("Volver al buscador","Torna al cercador")}</a>
  {active?<><h2>{active.title[l]}</h2>
+ {editorialLink(active)}
  {byId.has(active.slug)&&<a href={sitePath(byId.get(active.slug)![0],l)}>{t("Todos los servicios del centro","Tots els serveis del centre")} →</a>}
  <p>{active.body[l]} · {territory(active,l)}</p>
  {active.address&&<p>{active.address}</p>}
@@ -296,6 +301,7 @@ export default function Directory({ca}:{ca:boolean}){
 
  <div className={styles.actions}>
  <button aria-expanded={quick===e.slug} onClick={()=>preview(quick===e.slug?"":e.slug)}>{quick===e.slug?t("Ocultar pasos","Amaga passos"):t("Ver pasos","Veure passos")} {quick===e.slug?"−":"+"}</button>
+ {editorialLink(e)}
  <a href={href(e)}>{t("Ficha completa","Fitxa completa")} →</a>
  </div>
  {quick===e.slug&&<div className={styles.steps}>
@@ -362,6 +368,7 @@ export default function Directory({ca}:{ca:boolean}){
  <p>Carolina Sánchez Girona · COPC 24892</p>
  <details><summary>{t("Registros de centros y licencias","Registres de centres i llicències")}</summary>
  <p>{t("Datos abiertos seleccionados, normalizados y traducidos por tipo de servicio. Cada conjunto conserva la licencia indicada. La fecha es de importación, no de comprobación telefónica.","Dades obertes seleccionades, normalitzades i traduïdes per tipus de servei. Cada conjunt conserva la llicència indicada. La data és d’importació, no de comprovació telefònica.")}</p>
+ <p>{t("Madrid · Selección de residencias y centros de día. Se omiten viviendas, clubes y recursos de acogida. Algunas direcciones y teléfonos se reservan por privacidad. La búsqueda por radio requiere coordenadas verificadas.","Madrid · Selecció de residències i centres de dia. S’ometen habitatges, clubs i recursos d’acollida. Algunes adreces i telèfons es reserven per privacitat. La cerca per radi requereix coordenades verificades.")}</p>
  {Object.entries(registries).map(([code,[,name,url,license]])=><p key={code}><a href={url}>{name}</a> · <a href={license}>{code==="gal"?"CC BY-SA 4.0":code==="cat"?t("Licencia","Llicència"):"CC BY 4.0"}</a> · {external.find(e=>e.registry===code)?.reviewed}</p>)}
  </details>
  <p>{t("Acceso gratuito y sin posiciones de pago. Cada ficha identifica la administración o entidad de origen y su fecha de revisión. Contrastamos cambios con la fuente competente y apartamos datos contradictorios. La autorización de un centro no acredita disponibilidad ni calidad comparativa.","Accés gratuït i sense posicions de pagament. Cada fitxa identifica l’administració o entitat d’origen i la data de revisió. Contrastem canvis amb la font competent i apartem dades contradictòries. L’autorització d’un centre no acredita disponibilitat ni qualitat comparativa.")}</p>

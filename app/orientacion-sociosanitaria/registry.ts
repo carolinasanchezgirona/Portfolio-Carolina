@@ -1,6 +1,7 @@
 import {normalize,provinces,type Item} from "./catalog";
 
 export const registries={
+ mad:["Madrid","Comunidad de Madrid · Registro de centros de atención social","https://datos.comunidad.madrid/dataset/atencion_social_registro_centros","https://creativecommons.org/licenses/by/4.0/"],
  cat:["Cataluña","Generalitat de Catalunya · RESES","https://analisi.transparenciacatalunya.cat/d/ivft-vegh","https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/"],
  cyl:["Castilla y León","Junta de Castilla y León","https://datos.gob.es/es/catalogo/a07002862-centros-de-caracter-social1","https://creativecommons.org/licenses/by/4.0/"],
  ar:["Aragón","Gobierno de Aragón","https://datos.gob.es/es/catalogo/a02002834-datos-del-registro-de-entidades-centros-y-servicios-sociales","https://creativecommons.org/licenses/by/4.0/"],
@@ -34,6 +35,10 @@ export function decode(code:Code,data:{imported:string;items:unknown[][]}):Item[
      [string,string,keyof typeof modes,keyof typeof target,string,string,string,string,string,string,number|null,number?,number?];
    if(!/^[A-Z0-9]+$/.test(id)||seen.has(id)||!name||!town||!provinces[region].includes(province)||
     !Object.hasOwn(modes,mode)||!Object.hasOwn(target,profile))throw Error(code);
+   if(code==="mad"&&(!/^C[0-9]+$/.test(id)||row.length!==11||!["res","day"].includes(mode)||
+      !["older","intellectual","physical","mental"].includes(profile)||typeof address!=="string"||
+      typeof phone!=="string"||phone!==""&&!/^[89][0-9]{8}$/.test(phone)||
+      capacity!==null&&(!Number.isInteger(capacity)||capacity<=0||capacity>=3000)))throw Error(code);
    seen.add(id);
    const m=modes[mode],p=target[profile];
    const body=[m[0]+" · "+p[0],m[1]+" · "+p[1]];
@@ -58,4 +63,19 @@ export async function loadServices(signal:AbortSignal){
    items:results.flatMap(result=>result.status==="fulfilled"?result.value:[]),
    failed:codes.filter((_,i)=>results[i].status==="rejected").map(key=>registries[key][0])
  };
+}
+
+
+// Editorial profiles remain accessible if the Madrid download fails or a filter excludes its records.
+const vallecas=new Map<string,string>([
+ ...["C1179","C2664"].map((id):[string,string]=>[id,"residencia-mayores-vallecas"]),
+ ...["C4835","C4836"].map((id):[string,string]=>[id,"residencia-centro-dia-ensanche-vallecas"]),
+ ...["C3213","C3214"].map((id):[string,string]=>[id,"residencia-centro-dia-amavir-vallecas"])
+]);
+export function editorialProfile(e:Item){
+ return e.registry==="mad"?vallecas.get(e.register||""):undefined;
+}
+export function distinctServices(items:Item[]){
+ const represented=new Set(items.map(editorialProfile).filter(Boolean));
+ return represented.size?items.filter(e=>!represented.has(e.slug)):items;
 }
