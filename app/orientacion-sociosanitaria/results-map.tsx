@@ -1,5 +1,6 @@
 "use client";
 import {useState,useRef,useEffect} from "react";
+import {icgc} from "./registry";
 import type {Item} from "./catalog";
 import {municipality} from "./sites";
 import css from "./directory.module.css";
@@ -47,7 +48,7 @@ export default function ResultsMap({items,l,href}:{items:Item[];l:number;href:(e
  }
  const selected=clusters.get(picked);
  return <section>
- <p>{pts.length} / {items.length} {t("resultados con ubicación. Verde indica coordenadas del registro y ocre indica el núcleo municipal aproximado.","resultats amb ubicació. El verd indica coordenades del registre i l’ocre indica el nucli municipal aproximat.")}</p>
+ <p>{pts.length} / {items.length} {t("resultados con ubicación. Verde indica la ubicación aproximada del centro y ocre el núcleo municipal.","resultats amb ubicació. El verd indica la ubicació aproximada del centre i l’ocre el nucli municipal.")}</p>
  <div className={css.controls}>
  {[[0,0,1,"+",t("Acercar","Apropa")],[0,0,-1,"−",t("Alejar","Allunya")],[-130,0,0,"←","O"],[0,-130,0,"↑","N"],[0,130,0,"↓","S"],[130,0,0,"→","E"]].map(([a,b,c,label,name])=><button key={label} aria-label={String(name)} onClick={()=>shift(+a,+b,+c)}>{label}</button>)}
  <button onClick={()=>{move([]);pick("")}}>{t("Encuadrar","Enquadra")}</button>
@@ -63,6 +64,8 @@ export default function ResultsMap({items,l,href}:{items:Item[];l:number;href:(e
  <div aria-live="polite">{selected?<><h3>{selected[0].e.town} · {selected.length}</h3>
  <button onClick={()=>{move([selected[0].x,selected[0].y,Math.min(17,z+3)]);pick("")}}>{t("Ampliar zona","Amplia la zona")}</button>
  <ul className={css.locations}>{selected.map(({e})=><li key={e.slug}><a href={href(e)}>{e.title[l]}</a> · {e.town} {e.lat==null?t("(municipio)","(municipi)"):""}</li>)}</ul></>:<p>{t("Selecciona un punto para ver las fichas.","Selecciona un punt per veure les fitxes.")}</p>}</div>
+ {items.some(e=>e.registry==="cat"&&e.lat!=null)&&<small><a href={icgc}>Administració Local de Catalunya · ICGC · Adreces · CC BY 4.0</a></small>}
+ {items.some(e=>e.registry==="pv")&&<small><a href="https://opendata.euskadi.eus/catalogo/-/recursos-sociosanitarios-de-euskadi/">Open Data Euskadi · 2024 · CC BY 4.0</a></small>}
  {items.some(e=>e.registry==="cv"&&e.lat!=null)&&<small><a href="https://dadesobertes.gva.es/es/dataset/centros-inclusivos-de-la-comunitat-valenciana">Generalitat Valenciana · Centros inclusivos · CC BY</a> · {t("Coordenadas convertidas a WGS84","Coordenades convertides a WGS84")}</small>}
  {items.some(e=>e.registry==="mad"&&e.lat!=null)&&<small><a href="https://www.comunidad.madrid/geoportal/idem">Comunidad de Madrid · IDEM</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t("Ubicación aproximada del portal","Ubicació aproximada del portal")}</small>}
  {items.some(e=>e.region==="Cataluña")&&<small><a href="https://analisi.transparenciacatalunya.cat/d/wpyq-we8x">ICGC · Capitals de municipi</a></small>}

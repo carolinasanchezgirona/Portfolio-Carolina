@@ -2,12 +2,24 @@
 import {identify,collapse,sitePath,displayName} from "./sites";
 import ResultsMap from "./results-map";
 import Tools from "./tools";
-import {target,registries,loadServices,distinctServices,editorialProfile} from "./registry";
+import {icgc,target,registries,loadServices,distinctServices,editorialProfile} from "./registry";
 import {useEffect,useState,useMemo} from "react";
 import {catalog,categories,codes,distance,search,names,profiles,provinces,roots,route,territory,type Item} from "./catalog";
 import {question} from "./questions";
 import styles from "./directory.module.css";
 
+// Regional directories are links, never counted as imported centres or vacancies.
+const regionalLinks:Record<string,[string,string,string]>={
+ Asturias:["https://socialasturias.asturias.es/buscador-de-recursos","Busca «residencia» o «centro de día» en Socialasturias y comprueba el concejo.","Cerca «residencia» o «centro de día» a Socialasturias i comprova el municipi."],
+ "Illes Balears":["https://www.caib.es/sites/equipamentssocials/ca/mapa/","Consulta los proyectos de residencias y centros de día del Govern. Confirma la apertura antes de pedir plaza.","Consulta els projectes de residències i centres de dia del Govern. Confirma l’obertura abans de demanar plaça."],
+ Canarias:["https://www.gobiernodecanarias.org/derechossociales/dependencia/servicios/index.html","Busca en la red de dependencia por isla y tipo de servicio.","Cerca a la xarxa de dependència per illa i tipus de servei."],
+ Cantabria:["https://www.serviciossocialescantabria.org/index.php?page=centros_de_atencion","Elige el municipio en el listado de centros de atención de Cantabria.","Tria el municipi al llistat de centres d’atenció de Cantàbria."],
+ Murcia:["https://regiondemurciasocial.carm.es/areas-personas-mayores","En Murcia Social, consulta Personas Mayores y la relación de residencias del IMAS en el apartado de traslados.","A Murcia Social, consulta Personas Mayores i la relació de residències de l’IMAS a l’apartat de trasllats."],
+ Navarra:["https://www.navarra.es/es/derechos-sociales/personas-mayores/plazas-residenciales-concertadas-en-centros-privados","Localiza por municipio residencias privadas con plazas concertadas en el listado del Gobierno de Navarra.","Localitza per municipi residències privades amb places concertades al llistat del Govern de Navarra."],
+ "La Rioja":["https://www.larioja.org/servicios-sociales/es/haz-gestiones/centros/entidades-centros-servicios/residencias-comunidad-autonoma/residencias-cuya-entidad-titular-gobierno-rioja","Consulta las residencias de titularidad del Gobierno de La Rioja.","Consulta les residències de titularitat del Govern de La Rioja."],
+ Ceuta:["https://imserso.es/centros/centros-personas-mayores/servicio-centro-dia-noche","Consulta la unidad de estancias diurnas del Imserso en Ceuta y cómo solicitar el servicio.","Consulta la unitat d’estades diürnes de l’Imserso a Ceuta i com demanar el servei."],
+ Melilla:["https://imserso.es/centros/centros-personas-mayores/servicio-centro-dia-noche","Consulta los servicios de día y de noche del Imserso en Melilla y cómo solicitarlos.","Consulta els serveis de dia i de nit de l’Imserso a Melilla i com demanar-los."]
+};
 const empty={q:"",region:"",province:"",town:"",county:"",kind:"",profile:"",age:"",status:"",owner:"",fund:"",radius:"",only:false};
 const toggle=(a:string[],id:string)=>a.includes(id)?a.filter(s=>s!==id):[...a,id];
 const alphabetical=[0,1].map(l=>[...catalog].sort((a,b)=>a.title[l].localeCompare(b.title[l],l?"ca":"es")));
@@ -140,12 +152,22 @@ export default function Directory({ca}:{ca:boolean}){
  const active=panel==="service"?external.find(e=>e.slug===selected):undefined;
  const ownerName=(e:Item)=>e.owner==="public"?"Pública":e.owner==="private"?"Privada":e.owner==="social"?t("Iniciativa social","Iniciativa social"):t("Sin confirmar","Sense confirmar");
  const coverage=(region:string)=>{
+   const source=regionalLinks[region];
+   if(source)return <p><strong>{t("Centros de mayores en ","Centres per a gent gran a ")}{region}</strong><br/>
+     {t("Sin listado local integrado. ","Sense llistat local integrat. ")}{t(source[1],source[2])}{" "}
+     <a referrerPolicy="no-referrer" href={source[0]}>{t("Consultar la fuente oficial","Consulta la font oficial")} ↗</a>
+     <small className={styles.printUrl}>{source[0]}</small></p>;
+   if(region==="País Vasco")return <p>{t("Residencias para mayores del catálogo de 2024. Confirma con el centro que los datos siguen vigentes.","Residències per a gent gran del catàleg de 2024. Confirma amb el centre que les dades continuen vigents.")} <a href={registries.pv[2]}>Open Data Euskadi ↗</a></p>;
+   if(region==="Extremadura")return <p>{t("Selección de residencias y centros de día de 2025 contrastada con el listado de mayo de 2026.","Selecció de residències i centres de dia de 2025 contrastada amb el llistat de maig de 2026.")} <a href="https://saludextremadura.ses.es/filescms/sepad/uploaded_files/CustomContentResources/TOTAL%20CENTROS%20ACREDITADOS%28F%29_2766.pdf" referrerPolicy="no-referrer">SEPAD (PDF) ↗</a></p>;
+   if(region==="Cataluña")return <p>{t("Solo se calcula la distancia si la dirección coincide con un punto del callejero. Para ver también los demás centros, busca por municipio sin radio.","Només es calcula la distància si l’adreça coincideix amb un punt de la guia de carrers. Per veure també els altres centres, cerca per municipi sense radi.")}</p>;
    if(region==="Andalucía")return <p>{t("Selección de residencias para mayores. Para buscar también centros de día, elige la provincia y el tipo de recurso en el mapa de la Junta.","Selecció de residències per a gent gran. Per cercar també centres de dia, tria la província i el tipus de recurs al mapa de la Junta.")} <a href="https://www.juntadeandalucia.es/agenciadeserviciossocialesydependencia/maparecursos/index_recursos.php" referrerPolicy="no-referrer">{t("Mapa de dependencia","Mapa de dependència")} ↗</a></p>;
    if(region==="Castilla-La Mancha")return <p>{t("Red pública de 2025. Elige un municipio y llama antes de desplazarte. Pertenecer a la red no indica quién gestiona el centro.","Xarxa pública de 2025. Tria un municipi i truca abans de desplaçar-t’hi. Pertànyer a la xarxa no indica qui gestiona el centre.")}</p>;
    if(region==="Comunitat Valenciana")return <p>{t("Residencias y centros de día para mayores. El mapa y el radio solo incluyen servicios con ubicación disponible.","Residències i centres de dia per a gent gran. El mapa i el radi només inclouen serveis amb ubicació disponible.")} <a href="https://geocentrossociales.gva.es/" referrerPolicy="no-referrer">{t("Visor de la Generalitat","Visor de la Generalitat")} ↗</a></p>;
    return null;
  };
  const provenance=(e:Item)=>{
+   if(e.registry==="cat"&&e.lat!=null)return <small>{t("Ubicación aproximada del edificio o parcela según la dirección de RESES.","Ubicació aproximada de l’edifici o parcel·la segons l’adreça del RESES.")} <a href={icgc}>Administració Local de Catalunya · ICGC · CC BY 4.0</a></small>;
+   if(e.registry==="pv"||e.registry==="ex")return <small>{t("Referencia interna. Confirma la vigencia de los datos antes de desplazarte.","Referència interna. Confirma la vigència de les dades abans de desplaçar-t’hi.")} <a href={registries[e.registry][3]}>CC BY 4.0</a></small>;
    if(e.registry==="and")return <small>Información obtenida del Portal de la Junta de Andalucía. {e.register?.startsWith("A")&&t("Listado de 2022 contrastado con el mapa. Confirma los servicios actuales con el centro.","Llistat de 2022 contrastat amb el mapa. Confirma els serveis actuals amb el centre.")} <a href={registries.and[2]} referrerPolicy="no-referrer">{t("Comprobar en el mapa de servicios sociales","Comprova-ho al mapa de serveis socials")} ↗</a> · <a href={registries.and[3]}>CC BY 3.0 ES</a></small>;
    if(e.registry==="cmd"||e.registry==="cmr")return <small>{t("Referencia interna. Datos de 2025. Confirma que el centro sigue prestando el servicio.","Referència interna. Dades de 2025. Confirma que el centre continua prestant el servei.")} <a href={registries[e.registry][3]}>CC BY-SA 3.0 ES</a></small>;
    if(e.registry==="cv")return <small>{t("Número de centro en la fuente","Número de centre a la font")} · {e.register?.slice(1)} · <a href={registries.cv[3]}>CC BY</a></small>;
@@ -192,7 +214,7 @@ export default function Directory({ca}:{ca:boolean}){
  {byId.has(active.slug)&&<a href={sitePath(byId.get(active.slug)![0],l)}>{t("Todos los servicios del centro","Tots els serveis del centre")} →</a>}
  <p>{active.body[l]} · {territory(active,l)}</p>
  {active.address&&<p>{active.address}</p>}
- {(active.registry==="mad"||active.registry==="cv")&&active.lat!=null&&active.lon!=null&&<a referrerPolicy="no-referrer" href={"https://www.openstreetmap.org/?mlat="+active.lat+"&mlon="+active.lon+"#map=17/"+active.lat+"/"+active.lon}>{t("Ver ubicación aproximada del portal","Veure ubicació aproximada del portal")} ↗</a>}
+ {(active.registry==="mad"||active.registry==="cv"||active.registry==="cat"||active.registry==="pv")&&active.lat!=null&&active.lon!=null&&<a referrerPolicy="no-referrer" href={"https://www.openstreetmap.org/?mlat="+active.lat+"&mlon="+active.lon+"#map=17/"+active.lat+"/"+active.lon}>{t("Ver ubicación aproximada","Veure ubicació aproximada")} ↗</a>}
  {active.phone&&<a href={"tel:+34"+active.phone}>{active.phone}</a>}
  <p>{t("Referencia","Referència")} · {active.register} · {ownerName(active)}</p>
  <p>{t("Capacidad registrada","Capacitat registrada")} · {active.capacity??t("Sin confirmar","Sense confirmar")}</p>
@@ -272,9 +294,10 @@ export default function Directory({ca}:{ca:boolean}){
  <option value="az">A – Z</option><option value="recent">{t("Última revisión","Última revisió")}</option></select>
  </div>
  {(centersOnly||!f.kind||["3","4"].includes(f.kind))&&coverage(f.region)}
- {["Comunitat Valenciana","Castilla-La Mancha","Andalucía"].includes(f.region)&&
- (f.owner||f.fund||(f.radius&&f.region!=="Comunitat Valenciana"))&&
- <p>{t("Hay centros sin estos datos que quedan fuera de la búsqueda.","Hi ha centres sense aquestes dades que queden fora de la cerca.")} <button onClick={()=>{setCatalog({...catalogFilters,owner:"",fund:"",radius:f.region==="Comunitat Valenciana"?f.radius:""});more(6)}}>{t("Quitar filtros sin datos y conservar la zona","Treu els filtres sense dades i conserva la zona")}</button></p>}
+ {f.radius&&f.region==="Cataluña"&&<button onClick={()=>{change({radius:""});more(6)}}>{t("Quitar el radio y mantener la zona","Treu el radi i mantén la zona")}</button>}
+ {["Comunitat Valenciana","Castilla-La Mancha","Andalucía","Extremadura","País Vasco"].includes(f.region)&&
+ (f.owner||f.fund||(f.radius&&!["Comunitat Valenciana","País Vasco"].includes(f.region)))&&
+ <p>{t("Hay centros sin estos datos que quedan fuera de la búsqueda.","Hi ha centres sense aquestes dades que queden fora de la cerca.")} <button onClick={()=>{setCatalog({...catalogFilters,owner:"",fund:"",radius:["Comunitat Valenciana","País Vasco"].includes(f.region)?f.radius:""});more(6)}}>{t("Quitar filtros sin datos y conservar la zona","Treu els filtres sense dades i conserva la zona")}</button></p>}
  {services.length!==visible.length&&<p>{services.length} {t("fichas antes de agrupar. Cada servicio conserva sus plazas y referencia.","fitxes abans d’agrupar. Cada servei conserva les places i la referència.")}</p>}
  {overview&&<ResultsMap key={JSON.stringify([f,group,specialty,ungrouped,centersOnly,visible.length])} items={visible.filter(e=>e.registry||e.address)} href={href} l={l}/>}
   <div className={styles.categories}>
@@ -354,6 +377,7 @@ export default function Directory({ca}:{ca:boolean}){
  {preferences.includes("support")&&<p>{t("Anota en qué tareas y franjas horarias falta supervisión y acuerda un apoyo de sustitución.","Anota en quines tasques i franges horàries falta supervisió i acorda un suport de substitució.")}</p>}
  {preferences.includes("residence")&&<p><a href="#guias">{t("Preparar la visita y calcular el coste","Prepara la visita i calcula el cost")}</a></p>}
  <ol>{list.map(e=><li key={e.slug}>{link(e)} · {territory(e,l)}<p>{e.body[l]} {e.step[l]}</p><a href={e.url} referrerPolicy="no-referrer">{e.org} ↗</a><small className={styles.printUrl}>{e.url}</small></li>)}</ol>
+ {(preferences.includes("residence")||preferences.includes("relief"))&&coverage(f.region)}
  {nearby.length>0&&<><h3>{t("Servicios del municipio","Serveis del municipi")} ({nearby.length})</h3>
  <p>{t("Consulta la disponibilidad y los requisitos con cada servicio.","Consulta la disponibilitat i els requisits amb cada servei.")}</p>
  <ul>{nearby.sort((a,b)=>Number(b.categories.includes(preferences.includes("residence")?3:4))-Number(a.categories.includes(preferences.includes("residence")?3:4))).slice(0,6).map(e=><li key={e.slug}>{link(e)} · {e.body[l]} {e.phone}</li>)}</ul>
@@ -391,6 +415,8 @@ export default function Directory({ca}:{ca:boolean}){
  <p>{t("Madrid · Coordenadas del registro contrastadas con el callejero por municipio, vía y portal. Las distancias se miden en línea recta y pueden diferir del recorrido real.","Madrid · Coordenades del registre contrastades amb el carrerer per municipi, via i portal. Les distàncies es mesuren en línia recta i poden diferir del recorregut real.")} <a href="https://www.comunidad.madrid/geoportal/idem">Comunidad de Madrid · IDEM · Aproximaciones postales</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
  <p>Información obtenida del Portal de la Junta de Andalucía. {t("Se conserva esta atribución en los derivados. Se contrastan los textos provinciales y el listado de 2022 con el mapa de servicios sociales. Las fichas no garantizan respiro familiar.","Es conserva aquesta atribució en els derivats. Es contrasten els textos provincials i el llistat de 2022 amb el mapa de serveis socials. Les fitxes no garanteixen respir familiar.")}</p>
  <p>{t("Castilla-La Mancha · Listados de 2025 con referencias internas. Comunitat Valenciana · Coordenadas del registro convertidas a WGS84. Algunas ubicaciones se omiten por privacidad.","Castella-la Manxa · Llistats de 2025 amb referències internes. Comunitat Valenciana · Coordenades del registre convertides a WGS84. Algunes ubicacions s’ometen per privacitat.")}</p>
+ <p><a href={icgc}>Administració Local de Catalunya · Institut Cartogràfic i Geològic de Catalunya · Adreces municipals</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t("Octubre de 2026. Coordenadas convertidas a WGS84 tras contrastar municipio, vía, número y código postal. El punto municipal no interviene en la distancia.","Octubre de 2026. Coordenades convertides a WGS84 després de contrastar municipi, via, número i codi postal. El punt municipal no intervé en la distància.")}</p>
+ <p>{t("País Vasco · Coordenadas redondeadas y capacidades de febrero de 2024. Extremadura · Datos de marzo de 2025 contrastados con el listado del SEPAD de mayo de 2026. Ambas selecciones usan referencias internas.","País Basc · Coordenades arrodonides i capacitats de febrer de 2024. Extremadura · Dades de març de 2025 contrastades amb el llistat del SEPAD de maig de 2026. Ambdues seleccions fan servir referències internes.")}</p>
  {Object.entries(registries).map(([code,[,name,url,license]])=><p key={code}><a href={url}>{name}</a> · <a href={license}>{code==="and"?"CC BY 3.0 ES":code==="cv"?"CC BY":code==="cmd"||code==="cmr"?"CC BY-SA 3.0 ES":code==="gal"?"CC BY-SA 4.0":code==="cat"?t("Licencia","Llicència"):"CC BY 4.0"}</a> · {external.find(e=>e.registry===code)?.reviewed}</p>)}
  </details>
  <p>{t("Acceso gratuito y sin posiciones de pago. Cada ficha identifica la administración o entidad de origen y su fecha de revisión. Contrastamos cambios con la fuente competente y apartamos datos contradictorios. La autorización de un centro no acredita disponibilidad ni calidad comparativa.","Accés gratuït i sense posicions de pagament. Cada fitxa identifica l’administració o entitat d’origen i la data de revisió. Contrastem canvis amb la font competent i apartem dades contradictòries. L’autorització d’un centre no acredita disponibilitat ni qualitat comparativa.")}</p>

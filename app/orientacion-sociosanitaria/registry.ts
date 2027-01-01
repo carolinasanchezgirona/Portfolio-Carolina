@@ -9,6 +9,8 @@ export const registries={
  cv:["Comunitat Valenciana","Generalitat Valenciana · Centros inclusivos","https://dadesobertes.gva.es/es/dataset/centros-inclusivos-de-la-comunitat-valenciana","https://dadesobertes.gva.es/es/dataset/centros-inclusivos-de-la-comunitat-valenciana"],
  cmr:["Castilla-La Mancha","JCCM · Residencias · 2025","https://datosabiertos.castillalamancha.es/conjunto-datos/red-publica-de-residencias-para-personas-mayores-en-castilla-la-mancha","https://creativecommons.org/licenses/by-sa/3.0/es/"],
  cmd:["Castilla-La Mancha","JCCM · Centros de día · 2025","https://datosabiertos.castillalamancha.es/conjunto-datos/red-publica-de-centros-de-dia-para-personas-mayores-en-castilla-la-mancha","https://creativecommons.org/licenses/by-sa/3.0/es/"],
+ ex:["Extremadura","Junta de Extremadura · 2025","https://datos.gob.es/es/catalogo/a11002926-residencias-de-mayores-en-extremadura","https://creativecommons.org/licenses/by/4.0/"],
+ pv:["País Vasco","Open Data Euskadi · 2024","https://opendata.euskadi.eus/catalogo/-/recursos-sociosanitarios-de-euskadi/","https://creativecommons.org/licenses/by/4.0/"],
  and:["Andalucía","Portal de la Junta de Andalucía","https://ws058.juntadeandalucia.es/mss/centros.jsp","https://www.juntadeandalucia.es/informacion/legal.html"],
 } as const;
 type Code=keyof typeof registries;
@@ -60,10 +62,23 @@ export function decode(code:Code,data:{imported:string;items:unknown[][]}):Item[
         typeof phone!=="string"||(phone!==""&&!/^[89][0-9]{8}$/.test(phone))||
         (capacity!==null&&(code!=="cv"||!Number.isInteger(capacity)||capacity<=0||capacity>=3000)))throw Error(code);
    }
+   if(code==="ex"||code==="pv"){
+     const basque=code==="pv";
+     if(!id.startsWith(code.toUpperCase())||!/^(EX|PV)[A-F0-9]{12}$/.test(id)||profile!=="older"||
+       owner!==""||typeof address!=="string"||typeof phone!=="string"||
+       (phone!==""&&!/^[89][0-9]{8}$/.test(phone))||(!address&&!phone))throw Error(code);
+     if(basque){
+       if(mode!=="res"||row.length!==13||!address||phone||capacity===null||!Number.isInteger(capacity)||
+          capacity<=0||capacity>=3000||typeof lat!=="number"||typeof lon!=="number"||
+          !(lat>42.4&&lat<43.5&&lon> -3.55&&lon< -1.7))throw Error(code);
+     }else if(row.length!==11||!["res","day"].includes(mode)||capacity!==null)throw Error(code);
+   }
    seen.add(id);
    const m=modes[mode],p=target[profile];
    const body=[m[0]+" · "+p[0],m[1]+" · "+p[1]];
-   const keywords=normalize([name,...body,town,county,province,region,region==="Cataluña"?"Catalunya":"",code==="cv"?"Comunidad Valenciana "+(province==="Alicante"?"Alacant":province==="Castellón"?"Castelló":""):"",address.match(/\b\d{5}\b/)?.[0],id,
+   const keywords=normalize([name,...body,town,county,province,region,
+    code==="pv"?("Euskadi "+(province==="Bizkaia"?"Vizcaya":province==="Álava"?"Araba":"Guipúzcoa")):"",
+    region==="Cataluña"?"Catalunya":"",code==="cv"?"Comunidad Valenciana "+(province==="Alicante"?"Alacant":province==="Castellón"?"Castelló":""):"",address.match(/\b\d{5}\b/)?.[0],id,
     m[2]===3?"residencias residencies":m[2]===4?"centros de dia centres de dia":"viviendas habitatges",
     profile==="older"?"mayores geriatrica gent gran":profile==="memory"?"demencia":""
    ].join(" ")).replace(/[^a-z0-9]+/g," ");
@@ -73,19 +88,46 @@ export function decode(code:Code,data:{imported:string;items:unknown[][]}):Item[
     org,url:code==="and"?andalusianSource(id,province):code==="gal"?"https://ruepss.xunta.gal/XiacWeb/centros/publico/aCentroPublico.do?{actionForm.id_cent}="+id:url};
  });
 }
-export async function loadServices(signal:AbortSignal){
- const codes=Object.keys(registries) as Code[];
- const results=await Promise.allSettled(codes.map(async code=>{
-   const res=await fetch("/centros/"+code+".json",{signal,credentials:"omit",referrerPolicy:"no-referrer"});
-   if(!res.ok)throw Error(code);
-   return decode(code,await res.json());
- }));
- return {
-   items:results.flatMap(result=>result.status==="fulfilled"?result.value:[]),
-   failed:codes.filter((_,i)=>results[i].status==="rejected").map(key=>key==="cmr"||key==="cmd"?registries[key][1]:registries[key][0])
- };
+// Keep address matches outside RESES so that the original import can be refreshed independently.
+export const icgc="https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Adreces";
+export function locateCatalonia(items:Item[],data:unknown){
+ if(!data||typeof data!=="object"||!("points" in data)||!data.points||
+    typeof data.points!=="object"||Array.isArray(data.points))throw Error("cat-geo");
+ const points=data.points as Record<string,unknown>;
+ return items.map(e=>{
+   if(e.registry!=="cat"||!e.register||!e.address||e.categories.includes(12)||
+      !Object.hasOwn(points,e.register))return e;
+   const point=points[e.register];
+   if(!Array.isArray(point)||point.length!==4)return e;
+   const [town,address,lat,lon]=point;
+   if(e.town!==town||e.address!==address||typeof lat!=="number"||typeof lon!=="number"||
+      !(lat>40.49&&lat<42.87&&lon>0.1&&lon<3.36))return e;
+   return {...e,lat,lon};
+ });
 }
 
+export async function loadServices(signal:AbortSignal){
+ const codes=Object.keys(registries) as Code[];
+ async function download(key:string){
+   const res=await fetch("/centros/"+key+".json",{signal,credentials:"omit",referrerPolicy:"no-referrer"});
+   if(!res.ok)throw Error(key);
+   return res.json();
+ }
+ const geo=download("cat-geo").catch(()=>null);
+ let missingPoints=false;
+ const results=await Promise.allSettled(codes.map(async code=>{
+   const items=decode(code,await download(code));
+   if(code!=="cat")return items;
+   try{return locateCatalonia(items,await geo)}
+   catch{missingPoints=true;return items}
+ }));
+ const failed:string[]=codes.filter((_,i)=>results[i].status==="rejected").map(key=>key==="cmr"||key==="cmd"?registries[key][1]:registries[key][0]);
+ if(missingPoints)failed.push("ICGC · Adreces de Catalunya");
+ return {
+   items:results.flatMap(result=>result.status==="fulfilled"?result.value:[]),
+   failed
+ };
+}
 
 // Editorial profiles remain accessible if the Madrid download fails or a filter excludes its records.
 const vallecas=new Map<string,string>([
