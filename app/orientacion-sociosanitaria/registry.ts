@@ -5,9 +5,17 @@ export const registries={
  cat:["Cataluña","Generalitat de Catalunya · RESES","https://analisi.transparenciacatalunya.cat/d/ivft-vegh","https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/"],
  cyl:["Castilla y León","Junta de Castilla y León","https://datos.gob.es/es/catalogo/a07002862-centros-de-caracter-social1","https://creativecommons.org/licenses/by/4.0/"],
  ar:["Aragón","Gobierno de Aragón","https://datos.gob.es/es/catalogo/a02002834-datos-del-registro-de-entidades-centros-y-servicios-sociales","https://creativecommons.org/licenses/by/4.0/"],
- gal:["Galicia","Xunta de Galicia · RUEPSS","https://abertos.xunta.gal/catalogo/saude-servicios-sociais/-/dataset/0299/centros-para-persoas-maiores","https://creativecommons.org/licenses/by-sa/4.0/"]
+ gal:["Galicia","Xunta de Galicia · RUEPSS","https://abertos.xunta.gal/catalogo/saude-servicios-sociais/-/dataset/0299/centros-para-persoas-maiores","https://creativecommons.org/licenses/by-sa/4.0/"],
+ cv:["Comunitat Valenciana","Generalitat Valenciana · Centros inclusivos","https://dadesobertes.gva.es/es/dataset/centros-inclusivos-de-la-comunitat-valenciana","https://dadesobertes.gva.es/es/dataset/centros-inclusivos-de-la-comunitat-valenciana"],
+ cmr:["Castilla-La Mancha","JCCM · Residencias · 2025","https://datosabiertos.castillalamancha.es/conjunto-datos/red-publica-de-residencias-para-personas-mayores-en-castilla-la-mancha","https://creativecommons.org/licenses/by-sa/3.0/es/"],
+ cmd:["Castilla-La Mancha","JCCM · Centros de día · 2025","https://datosabiertos.castillalamancha.es/conjunto-datos/red-publica-de-centros-de-dia-para-personas-mayores-en-castilla-la-mancha","https://creativecommons.org/licenses/by-sa/3.0/es/"],
+ and:["Andalucía","Portal de la Junta de Andalucía","https://ws058.juntadeandalucia.es/mss/centros.jsp","https://www.juntadeandalucia.es/informacion/legal.html"],
 } as const;
 type Code=keyof typeof registries;
+const provincial="https://www.juntadeandalucia.es/organismos/serviciossocialesfamiliaseigualdad/areas/pensiones/centros-informacion/paginas/centros-";
+function andalusianSource(id:string,province:string){
+ return id.startsWith("P")?provincial+normalize(province)+".html":"https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/06/RED_DE_CENTROS_DE_RESPIRO_FAMILIAR.pdf";
+}
 const modes={
  res:["Residencia","Residència",3],
  house:["Hogar residencia","Llar residència",3],
@@ -41,17 +49,28 @@ export function decode(code:Code,data:{imported:string;items:unknown[][]}):Item[
       !["older","intellectual","physical","mental"].includes(profile)||typeof address!=="string"||
       typeof phone!=="string"||phone!==""&&!/^[89][0-9]{8}$/.test(phone)||
       capacity!==null&&(!Number.isInteger(capacity)||capacity<=0||capacity>=3000)))throw Error(code);
+   if(["cv","and","cmr","cmd"].includes(code)){
+     const validId=code==="cv"?new RegExp("^"+(mode==="res"?"R":"D")+"[0-9]+$").test(id):
+       code==="and"?/^[AP][0-9]+$/.test(id):id.startsWith(code.toUpperCase())&&/^CM[RD][0-9A-F]{12}$/.test(id);
+     const validPoint=code==="cv"&&row.length===13&&!!address&&typeof lat==="number"&&lat>37.8&&lat<40.9&&
+       typeof lon==="number"&&lon> -1.6&&lon<0.6;
+     if(!validId||profile!=="older"||!["res","day"].includes(mode)||owner!==""||
+        (code==="cmd"&&mode!=="day")||((code==="and"||code==="cmr")&&mode!=="res")||
+        (row.length!==11&&!validPoint)||typeof address!=="string"||(code==="and"&&address!=="")||
+        typeof phone!=="string"||(phone!==""&&!/^[89][0-9]{8}$/.test(phone))||
+        (capacity!==null&&(code!=="cv"||!Number.isInteger(capacity)||capacity<=0||capacity>=3000)))throw Error(code);
+   }
    seen.add(id);
    const m=modes[mode],p=target[profile];
    const body=[m[0]+" · "+p[0],m[1]+" · "+p[1]];
-   const keywords=normalize([name,...body,town,county,province,region,region==="Cataluña"?"Catalunya":"",address.match(/\b\d{5}\b/)?.[0],id,
+   const keywords=normalize([name,...body,town,county,province,region,region==="Cataluña"?"Catalunya":"",code==="cv"?"Comunidad Valenciana "+(province==="Alicante"?"Alacant":province==="Castellón"?"Castelló":""):"",address.match(/\b\d{5}\b/)?.[0],id,
     m[2]===3?"residencias residencies":m[2]===4?"centros de dia centres de dia":"viviendas habitatges",
     profile==="older"?"mayores geriatrica gent gran":profile==="memory"?"demencia":""
    ].join(" ")).replace(/[^a-z0-9]+/g," ");
    return {slug:"centro-"+code+"-"+id.toLowerCase(),register:id,specialty:profile,registry:code,keywords:" "+keywords+" ",
     title:[name,name],group:1,area:4,region,province,town,county,address,phone,owner,capacity:capacity??undefined,lat,lon,
     body,step:mode==="home"?housing:phone?visit:contact,profiles:p[2],tags:"",categories:[m[2]],reviewed:data.imported,
-    org,url:code==="gal"?"https://ruepss.xunta.gal/XiacWeb/centros/publico/aCentroPublico.do?{actionForm.id_cent}="+id:url};
+    org,url:code==="and"?andalusianSource(id,province):code==="gal"?"https://ruepss.xunta.gal/XiacWeb/centros/publico/aCentroPublico.do?{actionForm.id_cent}="+id:url};
  });
 }
 export async function loadServices(signal:AbortSignal){
@@ -63,7 +82,7 @@ export async function loadServices(signal:AbortSignal){
  }));
  return {
    items:results.flatMap(result=>result.status==="fulfilled"?result.value:[]),
-   failed:codes.filter((_,i)=>results[i].status==="rejected").map(key=>registries[key][0])
+   failed:codes.filter((_,i)=>results[i].status==="rejected").map(key=>key==="cmr"||key==="cmd"?registries[key][1]:registries[key][0])
  };
 }
 

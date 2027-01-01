@@ -139,6 +139,18 @@ export default function Directory({ca}:{ca:boolean}){
  };
  const active=panel==="service"?external.find(e=>e.slug===selected):undefined;
  const ownerName=(e:Item)=>e.owner==="public"?"Pública":e.owner==="private"?"Privada":e.owner==="social"?t("Iniciativa social","Iniciativa social"):t("Sin confirmar","Sense confirmar");
+ const coverage=(region:string)=>{
+   if(region==="Andalucía")return <p>{t("Selección de residencias para mayores. Para buscar también centros de día, elige la provincia y el tipo de recurso en el mapa de la Junta.","Selecció de residències per a gent gran. Per cercar també centres de dia, tria la província i el tipus de recurs al mapa de la Junta.")} <a href="https://www.juntadeandalucia.es/agenciadeserviciossocialesydependencia/maparecursos/index_recursos.php" referrerPolicy="no-referrer">{t("Mapa de dependencia","Mapa de dependència")} ↗</a></p>;
+   if(region==="Castilla-La Mancha")return <p>{t("Red pública de 2025. Elige un municipio y llama antes de desplazarte. Pertenecer a la red no indica quién gestiona el centro.","Xarxa pública de 2025. Tria un municipi i truca abans de desplaçar-t’hi. Pertànyer a la xarxa no indica qui gestiona el centre.")}</p>;
+   if(region==="Comunitat Valenciana")return <p>{t("Residencias y centros de día para mayores. El mapa y el radio solo incluyen servicios con ubicación disponible.","Residències i centres de dia per a gent gran. El mapa i el radi només inclouen serveis amb ubicació disponible.")} <a href="https://geocentrossociales.gva.es/" referrerPolicy="no-referrer">{t("Visor de la Generalitat","Visor de la Generalitat")} ↗</a></p>;
+   return null;
+ };
+ const provenance=(e:Item)=>{
+   if(e.registry==="and")return <small>Información obtenida del Portal de la Junta de Andalucía. {e.register?.startsWith("A")&&t("Listado de 2022 contrastado con el mapa. Confirma los servicios actuales con el centro.","Llistat de 2022 contrastat amb el mapa. Confirma els serveis actuals amb el centre.")} <a href={registries.and[2]} referrerPolicy="no-referrer">{t("Comprobar en el mapa de servicios sociales","Comprova-ho al mapa de serveis socials")} ↗</a> · <a href={registries.and[3]}>CC BY 3.0 ES</a></small>;
+   if(e.registry==="cmd"||e.registry==="cmr")return <small>{t("Referencia interna. Datos de 2025. Confirma que el centro sigue prestando el servicio.","Referència interna. Dades de 2025. Confirma que el centre continua prestant el servei.")} <a href={registries[e.registry][3]}>CC BY-SA 3.0 ES</a></small>;
+   if(e.registry==="cv")return <small>{t("Número de centro en la fuente","Número de centre a la font")} · {e.register?.slice(1)} · <a href={registries.cv[3]}>CC BY</a></small>;
+   return null;
+ };
  const link=(e:Item)=><a href={href(e)}>{e.title[l]}</a>;
  const finance=(e:Item)=>e.fund==="partial"?t("Residencia parcial o total, día total","Residència parcial o total, dia total"):e.fund==="total"?t("Plazas de financiación total","Places de finançament total"):t("Por verificar","Per verificar");
  const all=(a:(string|undefined)[])=>Array.from(new Set(a.filter((s):s is string=>!!s))).sort((a,b)=>a.localeCompare(b,ca?"ca":"es"));
@@ -180,13 +192,14 @@ export default function Directory({ca}:{ca:boolean}){
  {byId.has(active.slug)&&<a href={sitePath(byId.get(active.slug)![0],l)}>{t("Todos los servicios del centro","Tots els serveis del centre")} →</a>}
  <p>{active.body[l]} · {territory(active,l)}</p>
  {active.address&&<p>{active.address}</p>}
- {active.registry==="mad"&&active.lat!=null&&active.lon!=null&&<a referrerPolicy="no-referrer" href={"https://www.openstreetmap.org/?mlat="+active.lat+"&mlon="+active.lon+"#map=17/"+active.lat+"/"+active.lon}>{t("Ver ubicación aproximada del portal","Veure ubicació aproximada del portal")} ↗</a>}
+ {(active.registry==="mad"||active.registry==="cv")&&active.lat!=null&&active.lon!=null&&<a referrerPolicy="no-referrer" href={"https://www.openstreetmap.org/?mlat="+active.lat+"&mlon="+active.lon+"#map=17/"+active.lat+"/"+active.lon}>{t("Ver ubicación aproximada del portal","Veure ubicació aproximada del portal")} ↗</a>}
  {active.phone&&<a href={"tel:+34"+active.phone}>{active.phone}</a>}
  <p>{t("Referencia","Referència")} · {active.register} · {ownerName(active)}</p>
  <p>{t("Capacidad registrada","Capacitat registrada")} · {active.capacity??t("Sin confirmar","Sense confirmar")}</p>
  <p>{t("La capacidad no indica vacantes. Confirma la vigencia, las plazas concertadas y los precios directamente con el servicio.","La capacitat no indica vacants. Confirma la vigència, les places concertades i els preus directament amb el servei.")}</p>
  {question(active,l).slice(1).map(([q,a])=><section key={q}><h2>{q}</h2><p>{a}</p></section>)}
  <a href={active.url} referrerPolicy="no-referrer">{active.org} ↗</a> · {t("Importación","Importació")} {active.reviewed}
+ {provenance(active)}
  <div className={styles.actions}><button onClick={()=>window.print()}>{print}</button>
  <button aria-pressed={liked.includes(active.slug)} onClick={()=>favorite(active.slug)}>{t("Favorito","Preferit")}</button></div></>:<p role="status">{loading?t("Cargando…","Carregant…"):t("Ficha no disponible. Comprueba el registro de origen.","Fitxa no disponible. Comprova el registre d’origen.")}</p>}
  </section>}
@@ -258,6 +271,10 @@ export default function Directory({ca}:{ca:boolean}){
  <option value="">{f.radius?t("Distancia","Distància"):t("Relevancia","Rellevància")}</option>
  <option value="az">A – Z</option><option value="recent">{t("Última revisión","Última revisió")}</option></select>
  </div>
+ {(centersOnly||!f.kind||["3","4"].includes(f.kind))&&coverage(f.region)}
+ {["Comunitat Valenciana","Castilla-La Mancha","Andalucía"].includes(f.region)&&
+ (f.owner||f.fund||(f.radius&&f.region!=="Comunitat Valenciana"))&&
+ <p>{t("Hay centros sin estos datos que quedan fuera de la búsqueda.","Hi ha centres sense aquestes dades que queden fora de la cerca.")} <button onClick={()=>{setCatalog({...catalogFilters,owner:"",fund:"",radius:f.region==="Comunitat Valenciana"?f.radius:""});more(6)}}>{t("Quitar filtros sin datos y conservar la zona","Treu els filtres sense dades i conserva la zona")}</button></p>}
  {services.length!==visible.length&&<p>{services.length} {t("fichas antes de agrupar. Cada servicio conserva sus plazas y referencia.","fitxes abans d’agrupar. Cada servei conserva les places i la referència.")}</p>}
  {overview&&<ResultsMap key={JSON.stringify([f,group,specialty,ungrouped,centersOnly,visible.length])} items={visible.filter(e=>e.registry||e.address)} href={href} l={l}/>}
   <div className={styles.categories}>
@@ -287,7 +304,8 @@ export default function Directory({ca}:{ca:boolean}){
  <div className={styles.meta}><small>{categories[l][e.categories[0]]}</small>
  <button title={t("Favorito","Preferit")} aria-label={t("Favorito","Preferit")+" · "+e.title[l]} aria-pressed={liked.includes(e.slug)} onClick={()=>favorite(e.slug)}>{icon("M6 3h12v18l-6-4-6 4z")}</button></div>
  <h3>{members(e).length>1?<a href={href(e)}>{displayName(displayed(e))}</a>:link(e)}</h3>
- <small>{territory(e,l)} · {e.org}</small>
+ <small>{territory(e,l)} · {e.registry==="and"?"Información obtenida del Portal de la Junta de Andalucía":e.org}</small>
+ {e.registry==="and"&&e.register?.startsWith("A")&&<small>{t("Listado de 2022 contrastado con el mapa","Llistat de 2022 contrastat amb el mapa")}</small>}
  {e.end&&today&&e.end<today&&<strong>{t("Convocatoria cerrada","Convocatòria tancada")}</strong>}
  {members(e).length>1?<><strong>{members(e).length} {t("servicios en el centro","serveis al centre")}</strong>
  {members(e).map(x=><small key={x.slug}><a href={"#"+x.slug}>{x.body[l]}</a> · {x.register} · {x.capacity??"—"} {t("plazas","places")}</small>)}</>:<p>{e.body[l]}</p>}
@@ -307,7 +325,7 @@ export default function Directory({ca}:{ca:boolean}){
  </div>
  {quick===e.slug&&<div className={styles.steps}>
  {question(e,l).slice(1).map(([q,a])=><div key={q}><strong>{q}</strong><p>{a}</p></div>)}
- <a href={e.url} referrerPolicy="no-referrer">{e.org} ↗</a> · {e.reviewed}</div>}
+ <a href={e.url} referrerPolicy="no-referrer">{e.org} ↗</a> · {e.reviewed}{provenance(e)}</div>}
  </article>)}</div>
  {visible.length>limit&&<button className={styles.more} onClick={()=>{more(limit+6);requestAnimationFrame(()=>document.getElementById("item-"+limit)?.focus({preventScroll:true}))}}>{t("Ver más recursos","Veure més recursos")} · {limit} / {visible.length}</button>}
  <a className={styles.back} href="#directorio">{t("Volver arriba","Torna a dalt")} ↑</a>
@@ -371,7 +389,9 @@ export default function Directory({ca}:{ca:boolean}){
  <p>{t("Datos abiertos seleccionados, normalizados y traducidos por tipo de servicio. Cada conjunto conserva la licencia indicada. La fecha es de importación, no de comprobación telefónica.","Dades obertes seleccionades, normalitzades i traduïdes per tipus de servei. Cada conjunt conserva la llicència indicada. La data és d’importació, no de comprovació telefònica.")}</p>
  <p>{t("Madrid · Selección de residencias y centros de día. Se omiten viviendas, clubes y recursos de acogida. Algunas direcciones y teléfonos se reservan por privacidad. La búsqueda por radio requiere coordenadas verificadas.","Madrid · Selecció de residències i centres de dia. S’ometen habitatges, clubs i recursos d’acollida. Algunes adreces i telèfons es reserven per privacitat. La cerca per radi requereix coordenades verificades.")}</p>
  <p>{t("Madrid · Coordenadas del registro contrastadas con el callejero por municipio, vía y portal. Las distancias se miden en línea recta y pueden diferir del recorrido real.","Madrid · Coordenades del registre contrastades amb el carrerer per municipi, via i portal. Les distàncies es mesuren en línia recta i poden diferir del recorregut real.")} <a href="https://www.comunidad.madrid/geoportal/idem">Comunidad de Madrid · IDEM · Aproximaciones postales</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
- {Object.entries(registries).map(([code,[,name,url,license]])=><p key={code}><a href={url}>{name}</a> · <a href={license}>{code==="gal"?"CC BY-SA 4.0":code==="cat"?t("Licencia","Llicència"):"CC BY 4.0"}</a> · {external.find(e=>e.registry===code)?.reviewed}</p>)}
+ <p>Información obtenida del Portal de la Junta de Andalucía. {t("Se conserva esta atribución en los derivados. Se contrastan los textos provinciales y el listado de 2022 con el mapa de servicios sociales. Las fichas no garantizan respiro familiar.","Es conserva aquesta atribució en els derivats. Es contrasten els textos provincials i el llistat de 2022 amb el mapa de serveis socials. Les fitxes no garanteixen respir familiar.")}</p>
+ <p>{t("Castilla-La Mancha · Listados de 2025 con referencias internas. Comunitat Valenciana · Coordenadas del registro convertidas a WGS84. Algunas ubicaciones se omiten por privacidad.","Castella-la Manxa · Llistats de 2025 amb referències internes. Comunitat Valenciana · Coordenades del registre convertides a WGS84. Algunes ubicacions s’ometen per privacitat.")}</p>
+ {Object.entries(registries).map(([code,[,name,url,license]])=><p key={code}><a href={url}>{name}</a> · <a href={license}>{code==="and"?"CC BY 3.0 ES":code==="cv"?"CC BY":code==="cmd"||code==="cmr"?"CC BY-SA 3.0 ES":code==="gal"?"CC BY-SA 4.0":code==="cat"?t("Licencia","Llicència"):"CC BY 4.0"}</a> · {external.find(e=>e.registry===code)?.reviewed}</p>)}
  </details>
  <p>{t("Acceso gratuito y sin posiciones de pago. Cada ficha identifica la administración o entidad de origen y su fecha de revisión. Contrastamos cambios con la fuente competente y apartamos datos contradictorios. La autorización de un centro no acredita disponibilidad ni calidad comparativa.","Accés gratuït i sense posicions de pagament. Cada fitxa identifica l’administració o entitat d’origen i la data de revisió. Contrastem canvis amb la font competent i apartem dades contradictòries. L’autorització d’un centre no acredita disponibilitat ni qualitat comparativa.")}</p>
  <a href="mailto:contact@carolinasanchezgirona.com?subject=Directorio">{t("Comunicar un error sin datos personales","Comunica un error sense dades personals")}</a>
