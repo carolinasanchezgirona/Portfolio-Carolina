@@ -21,8 +21,9 @@ export default function ResultsMap({items,l,href}:{items:Item[];l:number;href:(e
    if(!ref.current)return;
    const ro=new ResizeObserver(([entry])=>resize(entry.contentRect.width));
    ro.observe(ref.current);return ()=>ro.disconnect();
- },[items.length]);
+ },[items]);
  const pts=items.flatMap(point);
+ if(!pts.length)return <p>{t("Sin coordenadas para esta selección. Consulta los resultados en la lista.","Sense coordenades per a aquesta selecció. Consulta els resultats a la llista.")}</p>;
  const height=380;
  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
@@ -62,6 +63,7 @@ export default function ResultsMap({items,l,href}:{items:Item[];l:number;href:(e
  <div aria-live="polite">{selected?<><h3>{selected[0].e.town} · {selected.length}</h3>
  <button onClick={()=>{move([selected[0].x,selected[0].y,Math.min(17,z+3)]);pick("")}}>{t("Ampliar zona","Amplia la zona")}</button>
  <ul className={css.locations}>{selected.map(({e})=><li key={e.slug}><a href={href(e)}>{e.title[l]}</a> · {e.town} {e.lat==null?t("(municipio)","(municipi)"):""}</li>)}</ul></>:<p>{t("Selecciona un punto para ver las fichas.","Selecciona un punt per veure les fitxes.")}</p>}</div>
- <small><a href="https://analisi.transparenciacatalunya.cat/d/wpyq-we8x">ICGC · Capitals de municipi</a></small>
+ {items.some(e=>e.registry==="mad"&&e.lat!=null)&&<small><a href="https://www.comunidad.madrid/geoportal/idem">Comunidad de Madrid · IDEM</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t("Ubicación aproximada del portal","Ubicació aproximada del portal")}</small>}
+ {items.some(e=>e.region==="Cataluña")&&<small><a href="https://analisi.transparenciacatalunya.cat/d/wpyq-we8x">ICGC · Capitals de municipi</a></small>}
  </section>
 }

@@ -35,7 +35,9 @@ export function decode(code:Code,data:{imported:string;items:unknown[][]}):Item[
      [string,string,keyof typeof modes,keyof typeof target,string,string,string,string,string,string,number|null,number?,number?];
    if(!/^[A-Z0-9]+$/.test(id)||seen.has(id)||!name||!town||!provinces[region].includes(province)||
     !Object.hasOwn(modes,mode)||!Object.hasOwn(target,profile))throw Error(code);
-   if(code==="mad"&&(!/^C[0-9]+$/.test(id)||row.length!==11||!["res","day"].includes(mode)||
+   if(code==="mad"&&(!/^C[0-9]+$/.test(id)||
+      !(row.length===11||row.length===13&&typeof address==="string"&&!!address.trim()&&typeof lat==="number"&&typeof lon==="number"&&
+        lat>39.8&&lat<41.2&&lon> -4.7&&lon< -3.0)||!["res","day"].includes(mode)||
       !["older","intellectual","physical","mental"].includes(profile)||typeof address!=="string"||
       typeof phone!=="string"||phone!==""&&!/^[89][0-9]{8}$/.test(phone)||
       capacity!==null&&(!Number.isInteger(capacity)||capacity<=0||capacity>=3000)))throw Error(code);
