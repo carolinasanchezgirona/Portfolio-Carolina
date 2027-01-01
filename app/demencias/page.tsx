@@ -107,6 +107,10 @@ export default function DementiaPage() {
           </section>
 
           <section>
+            <h2>Decisiones personales y necesidades de apoyo</h2>
+            <p>Si la familia o un profesional jurídico necesita conocer qué decisiones puede adoptar la persona, qué dificultades presenta y con qué apoyos puede participar, existe una valoración específica, diferenciada del seguimiento clínico de la demencia. <a href="/consultoria-neuropsicologica-juridica/#habilidades-decisionales">Consultar evaluación neuropsicológica de habilidades decisionales y necesidades de apoyo.</a></p>
+          </section>
+          <section>
             <h2>Intervención y estimulación cognitiva</h2>
             <p>
               En fases leves o moderadas puede plantearse intervención cognitiva dirigida a mantener capacidades, favorecer estrategias compensatorias y preservar el mayor nivel posible de autonomía. La selección de actividades debe ajustarse al perfil cognitivo, a la historia de la persona y a objetivos funcionales concretos.
