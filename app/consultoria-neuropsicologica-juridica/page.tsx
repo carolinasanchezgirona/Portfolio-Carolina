@@ -57,7 +57,7 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
               </div>
             </div>
             <figure className="consultoria-hero-photo">
-              <img src="/consultoria-neuropsicologica-hd.webp" alt="Balanza de justicia y modelo anatómico de cerebro, como representación de la neuropsicología pericial" width="1448" height="1086" loading="eager" decoding="async" />
+              <img src="/images/peritaje-portada.webp" alt="Modelo anatómico de cerebro, balanza de justicia y documentación en un despacho" width="1200" height="900" loading="eager" decoding="async" />
             </figure>
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
             <h2 id="habilidades-decisionales-titulo">Evaluación neuropsicológica de habilidades decisionales y necesidades de apoyo</h2>
             <p>Ante un deterioro cognitivo o una demencia, es frecuente que surjan dudas sobre la gestión económica, la comprensión de documentos, la elección de vivienda o determinadas decisiones personales. La valoración analiza qué habilidades conserva la persona, qué dificultades presenta en cada acto y si puede decidir con información accesible, tiempo o apoyos ajustados.</p>
             </div>
-            <figure className="consultoria-photo"><img src="/images/neuro-familia.webp" alt="Escena ilustrativa de dos mujeres de distintas generaciones conversando sobre decisiones cotidianas" width="706" height="718" loading="lazy" decoding="async" /></figure>
+            <figure className="consultoria-photo"><img src="/images/peritaje-decisiones.webp" alt="Escena ilustrativa de una mujer mayor que expresa sus preferencias durante una conversación familiar" width="960" height="720" loading="lazy" decoding="async" /></figure>
           </div>
             <div className="consultoria-areas-grid">
               <div className="consultoria-area-card"><h3>Medidas de apoyo</h3><p>Exploración por ámbitos y actos concretos, para aportar evidencia técnica a una solicitud de asistencia o a la revisión de medidas existentes, respetando la voluntad y preferencias de la persona.</p></div>
@@ -120,7 +120,7 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
               <div className="consultoria-area-card"><h3>Peritaje testamentario</h3><p>Valoración centrada en el acto y el momento de otorgamiento. En evaluaciones retrospectivas, reconstrucción clínica a partir de documentación y fuentes disponibles, con sus límites. No determina la validez jurídica del testamento.</p></div>
             </div>
             <div className="consultoria-focus-method">
-              <figure className="consultoria-photo"><img src="/images/neuro-evaluacion.webp" alt="Material de evaluación neuropsicológica con una tarea de papel y lápiz" width="706" height="718" loading="lazy" decoding="async" /></figure>
+              <figure className="consultoria-photo"><img src="/images/peritaje-evaluacion.webp" alt="Material ilustrativo de trabajo neuropsicológico: papel, lápiz y figuras geométricas" width="960" height="720" loading="lazy" decoding="async" /></figure>
               <div className="consultoria-focus-copy">
                 <h3>Qué incluye la valoración</h3>
             <ul>
@@ -153,7 +153,7 @@ export default function ConsultoriaNeuropsicologicaJuridicaPage() {
       <div className="editorial-wrap seo-layout">
         <article className="seo-copy">
           <section>
-            <figure className="consultoria-editorial-photo"><img src="/images/neuro-entrevista.webp" alt="Escena ilustrativa de entrevista clínica entre una profesional y un paciente" width="706" height="718" loading="lazy" decoding="async" /></figure>
+            <figure className="consultoria-editorial-photo"><img src="/images/peritaje-entrevista.webp" alt="Escena ilustrativa de una entrevista neuropsicológica con un hombre mayor" width="960" height="720" loading="lazy" decoding="async" /></figure>
             <h2>Valoración rigurosa para preguntas concretas</h2>
             <p>Los cambios en memoria, juicio, lenguaje o funciones ejecutivas pueden tener repercusiones distintas según la situación personal y las decisiones implicadas. Una evaluación neuropsicológica rigurosa ayuda a describir capacidades preservadas, dificultades y su impacto funcional, sin reducir a la persona a un diagnóstico o una puntuación.</p>
             <p>El servicio se dirige a despachos de abogados, otros profesionales jurídicos, familias y particulares. Cada encargo se delimita de manera individual, respetando la independencia técnica, la confidencialidad y los derechos de la persona evaluada.</p>
