@@ -101,3 +101,42 @@
   .consultoria-service-footer{align-items:flex-start;flex-direction:column}
   .consultoria-service-card h3{font-size:1.5rem}
 }
+
+/* Imágenes editoriales, respiración y lectura por bloques. */
+.consultoria-hero-photo{aspect-ratio:4/3;max-height:430px}
+.consultoria-service-top{justify-content:flex-start;text-transform:uppercase;letter-spacing:.11em}
+.consultoria-service-top span:first-child{font-size:.72rem;letter-spacing:.09em;text-align:left}
+.consultoria-service-price{display:grid;gap:5px;margin:auto 0 15px;padding:15px 0 0}
+.consultoria-service-price strong{color:var(--e-ink);font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.2;font-family:var(--font-newsreader),Georgia,serif;font-weight:600}
+.consultoria-service-price span{font-size:.85rem;line-height:1.5;color:var(--e-ink-soft)}
+.consultoria-service-card>a{margin-top:0}
+.consultoria-focus{padding:clamp(48px,6vw,84px) 0;background:#fff}
+.consultoria-focus>.editorial-wrap{max-width:1180px}
+.consultoria-focus-intro,.consultoria-focus-method{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(26px,5vw,68px)}
+.consultoria-focus-method{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);margin:clamp(36px,5vw,66px) 0}
+.consultoria-focus-copy{min-width:0}
+.consultoria-focus h2{margin:0 0 18px;font-size:clamp(1.95rem,3.35vw,2.95rem);line-height:1.14;letter-spacing:-.025em}
+.consultoria-focus h3{margin:0 0 13px;font-size:clamp(1.28rem,2.2vw,1.8rem);line-height:1.24}
+.consultoria-focus p,.consultoria-focus li,.consultoria-focus .seo-callout span{margin:0;color:var(--e-ink-soft);font-size:.96rem;line-height:1.7}
+.consultoria-photo,.consultoria-editorial-photo{margin:0;min-width:0;border-radius:14px;overflow:hidden;background:#EDEDED;aspect-ratio:4/3}
+.consultoria-photo img,.consultoria-editorial-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.consultoria-focus-method .consultoria-photo{aspect-ratio:4/3}
+.consultoria-editorial-photo{aspect-ratio:16/8;margin-bottom:26px}
+.consultoria-focus #habilidades-decisionales-titulo{overflow-wrap:break-word}
+#habilidades-decisionales .consultoria-areas-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:32px 0 0}
+.consultoria-focus .consultoria-area-card{padding:24px 20px;border-color:#d6d4ce;background:#F2EFE7}
+.consultoria-focus .consultoria-area-card h3{font-size:1.24rem;margin:0 0 10px}
+.consultoria-focus .consultoria-area-card p{font-size:.9rem;line-height:1.6}
+.consultoria-focus-method ul{margin:16px 0 0;padding-left:22px;display:grid;gap:11px}
+.consultoria-focus .seo-callout{margin:0 0 26px;padding:24px 28px;border-radius:0 9px 9px 0}
+.consultoria-focus .seo-callout a{color:var(--e-teal);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.consultoria-question{padding:16px 0;border-bottom:1px solid #d6d4ce}
+.consultoria-question summary{cursor:pointer;font-size:1.05rem;font-weight:650;line-height:1.5;color:var(--e-ink)}
+.consultoria-question p{padding:12px 0 3px}
+.consultoria-focus .seo-actions{margin-top:24px}
+@media(min-width:701px){.consultoria-page #ambitos .consultoria-areas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){#habilidades-decisionales .consultoria-areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.consultoria-page #ambitos .consultoria-areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.consultoria-focus-intro,.consultoria-focus-method{grid-template-columns:1fr;gap:22px}.consultoria-focus-method .consultoria-photo{order:2}.consultoria-photo{aspect-ratio:16/10;max-height:330px}.consultoria-editorial-photo{aspect-ratio:16/10}.consultoria-focus .seo-callout{padding:20px}.consultoria-page #ambitos .consultoria-areas-grid{grid-template-columns:1fr}}
+@media(max-width:480px){#habilidades-decisionales .consultoria-areas-grid{grid-template-columns:1fr}.consultoria-focus .seo-actions .editorial-btn{width:100%}}
+
+.consultoria-focus .consultoria-privacy-note{margin-top:20px;font-size:.86rem}
