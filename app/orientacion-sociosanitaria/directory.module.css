@@ -165,3 +165,19 @@
 .detail section:nth-of-type(2){padding:1.1rem 1.35rem;margin:1rem 0}
 .library nav a{height:100%;background:#eef5f2;border:1px solid #d5e5e0;border-radius:.75rem;padding:1rem}
 @media(max-width:600px){.hero{grid-template-columns:1fr;padding:1rem;gap:0}.heroPhoto{display:none}.side{padding:1rem}.grid article{padding:1.1rem}.detail section:nth-of-type(2){padding:.9rem 1rem}}
+
+.territories {margin-top:1rem}
+.territories summary {cursor:pointer;color:var(--teal);font-weight:650;padding:.75rem 0}
+.territories>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:.6rem}
+.territories button {display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:.2rem;padding:.8rem}
+.territories button small {color:inherit;font-weight:400}
+.coverage {margin:1rem 0;padding:1rem 1.15rem;border-left:.25rem solid var(--teal);background:var(--pale);border-radius:.5rem}
+.visit {padding:1rem;border:1px solid var(--edge);border-radius:.85rem;margin:.75rem 0}
+.visit legend {font-weight:650;padding:0 .4rem}
+.visit .check {min-height:44px;cursor:pointer;padding-block:.3rem}
+.visit .check input {height:1.2rem;min-height:1.2rem;width:1.2rem;margin:0}
+@media print {
+ .territories {display:none}
+ .visit .check {min-height:0}
+ .visit .check input {display:inline-block}
+}
