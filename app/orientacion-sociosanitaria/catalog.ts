@@ -57,7 +57,7 @@ export const catalog = checked(entries as Resource[]).map(e=>({
 }));
 export type Item=typeof catalog[number];
 export function territory(e:Item,l:number){
- return [e.town,e.county,e.province===e.town?"":e.province,e.region===e.province?"":e.region==="Cataluña"&&l?"Catalunya":e.region].filter(Boolean).join(" · ") || (l?"Espanya":"España");
+ return [e.town,e.county,e.province===e.town?"":e.province,e.region===e.province||e.region===e.town?"":e.region==="Cataluña"&&l?"Catalunya":e.region].filter(Boolean).join(" · ") || (l?"Espanya":"España");
 }
 export function normalize(s:string){
  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
